@@ -34,43 +34,59 @@ main>[inert]{visibility:hidden}
 input[type=number]{display:block;width:100%;margin:3px 0 0;background:#fffaf0;border-radius:6px;border:1px solid #ccbea4;text-align:center;font:700 clamp(16px,4.6vw,21px)/1.2 Arial,sans-serif;cursor:text;appearance:textfield;-moz-appearance:textfield;font-variant-numeric:tabular-nums}
 input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{appearance:none}
 input[aria-invalid=true]{color:var(--red);border-color:var(--red);background:#ffecdf}
-#actions{margin:9px 0 7px;display:flex;gap:7px}
-#go,#inspect,#backTo{border-radius:24px;border:1px solid var(--blue);padding-inline:9px}
-#go{flex:1;background:var(--blue);color:white;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px}
+#actions{margin:7px 0;display:flex;gap:6px}
+#go,#backTo,#presets,#adjust,#closeTune{border-radius:24px;border:1px solid var(--blue);padding-inline:13px;white-space:nowrap}
+#go,#backTo,#closeTune{background:var(--blue);color:white;display:flex;align-items:center;justify-content:center;gap:6px;font-size:15px}
+#go{flex:1}
 #go svg{width:20px;height:20px}
 #go:disabled{background:#807f75;border-color:#807f75;cursor:default}
-#inspect{font-size:12px}
-#summary{font-size:clamp(12px,3.4vw,15px);line-height:1.44;font-variant-numeric:tabular-nums}
-#warning{font-weight:bold;color:var(--red);font-size:13px;margin:1px 0 4px}
-.rule{display:grid;grid-template-columns:1fr auto;align-items:center;gap:2px;min-height:23px;border-top:1px solid #d7cbb3}
-.rule b{font-weight:650;letter-spacing:-.02em}
-.rule small{font-size:12px;font-weight:750;color:var(--ok);margin-right:4px}
-.rule em{font-style:normal;color:var(--red);font-weight:720}
-.rule.pass em{color:var(--ok)}
-#reverse{font-size:12px;line-height:1.45;padding:4px 0 0;border-top:1px solid #d7cbb3;font-weight:550}
-#note{margin:3px 0 0;font-size:12px;color:#5f594c;line-height:1.35;text-wrap:balance}
-#reverse{text-wrap:balance}
+#summary{font-size:clamp(12px,3.4vw,15px);line-height:1.36;font-variant-numeric:tabular-nums;text-align:left}
+#warning{font-weight:750;color:var(--red);font-size:clamp(14px,3.9vw,17px);margin:0 0 4px}
+.rule{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;padding:3px 0;border-top:1px solid #d7cbb3;letter-spacing:-.02em}
+.rule b{font-weight:600;white-space:nowrap}
+.rule em{font-style:normal;color:var(--red);font-weight:750;white-space:nowrap}
+.rule em:before{content:"";display:inline-block;width:7px;height:7px;background:var(--dot,#ae4533);margin:0 5px 2px 0;border-radius:50%}
+.rule i{font-style:normal;color:inherit;font-size:12px}
+.rule.tight{color:#a04508;--dot:#df721e}
+.rule.close{color:#78540c;--dot:#d9a410}
+.rule.pass{color:var(--ok);--dot:#347c5e}
+.rule b{color:var(--ink)}
+.rule:not(.blocked) em{color:inherit}
+#reverse{font-size:12px;line-height:1.45;padding:4px 0 0;border-top:1px solid #d7cbb3;font-weight:550;text-wrap:balance}
+#note{margin:4px 0 0;font-size:12px;color:#594c32;line-height:1.4;border-left:2px solid #b38545;padding:1px 0 1px 7px}
 #mode small{font-size:12px;margin-left:6px;color:var(--ok);font-weight:700}
 #mode [aria-pressed=true] small{color:#f2d9a5}
-#checks{margin-top:7px;border-top:1px solid var(--rule)}
+#inspect{display:flex;align-items:center;justify-content:space-between;gap:5px;border-top:1px solid var(--rule);margin-top:6px;font-size:13px}
+#inspect span{display:flex;align-items:center;gap:6px}
+#inspect span:after{content:"";display:block;width:6px;height:6px;transform:rotate(45deg);border-top:1.5px solid currentColor;border-right:1.5px solid currentColor;margin-right:4px}
 #checks label{cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:clamp(12px,3.3vw,15px);font-weight:560;line-height:1.4;text-wrap:balance}
 #checks input{appearance:none;position:relative;flex:0 0 44px;width:44px;height:44px;cursor:pointer;margin-left:-8px}
 #checks input:before{content:"";position:absolute;inset:13px;border:1.6px solid var(--blue);background:#fffaf0;border-radius:4px}
 #checks input:checked:before{background:var(--blue)}
 #checks input:checked:after{content:"";position:absolute;left:20px;top:16px;width:4px;height:8px;border:solid white;border-width:0 2px 2px 0;transform:rotate(45deg)}
 #checks label:has(:checked){color:var(--ok)}
-#checks h2{font-size:20px;margin:0}#checks p{font-size:13px;margin:10px 0}
-#inspect,#backTo,#checks h2,#checks p{display:none}
-main.compact #inspect,main.compact #backTo,main.compact #checks p,main.compact #checks h2{display:block}
-main.compact #checks{display:none}
-main.compact #checks.open{display:flex;flex-direction:column;justify-content:center;position:absolute;inset:0 var(--sides) var(--endpad) 0;padding:0 14px;background:var(--paper);margin:0;z-index:10}
-#backTo{margin-top:18px;color:white;background:var(--blue)}
-@media(max-height:710px),(max-width:325px){main{padding:7px 12px}header{gap:5px;margin-bottom:6px}#actions,#mode{margin:6px 0}#checks{margin-top:4px}}
-@media(max-height:600px){header{padding-top:1px;gap:3px}h1{font-size:23px}#actions,#mode{margin:4px 0}}
-@media(max-width:330px){#fields label{font-size:12px;letter-spacing:-.04em}#mode button{font-size:12px}#mode small{margin-left:3px}#inspect{padding:0 7px}#go{gap:4px;font-size:14px}#go svg{width:17px}#fields{gap:4px}#summary{letter-spacing:-.015em}}
-#room{touch-action:none;user-select:none;cursor:grab}
-#room.dragging{cursor:grabbing}
-#room[aria-disabled="true"]{cursor:default}
+#checks,#tune{position:absolute;inset:0 var(--sides) var(--endpad) 0;padding:0 18px;background:var(--paper);display:flex;flex-direction:column;justify-content:center;z-index:10}
+h2{font-size:22px;line-height:1.25;margin:0}
+#checks p,#tune p{font-size:13px;margin:8px 0 14px}
+#backTo{margin-top:18px}
+#keys{border-top:1px solid var(--rule)}
+#keys>div{display:grid;grid-template-columns:1fr 44px 64px 44px;align-items:center;gap:4px;padding:5px 0;border-bottom:1px solid var(--rule)}
+#keys button{background:#fffaf0;border:1px solid var(--rule);border-radius:50%;font:500 24px/1 Arial;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+#keys button:active{background:var(--blue);color:white}
+#keys b{font-size:15px}
+#keys output{text-align:center;font:700 18px Arial;font-variant-numeric:tabular-nums}
+#tune #feedback{font-size:13px;line-height:1.6;min-height:45px;margin:5px 0 12px;font-weight:600;white-space:pre-line}
+#rail{display:flex;align-items:center;gap:9px;min-height:44px;font-size:12px;font-weight:650}
+#rail input{flex:1;accent-color:var(--blue);width:80px;cursor:pointer;touch-action:pan-y}
+#keys button{border-radius:22px}#rail span:first-child{margin-right:3px}
+@media(max-height:710px),(max-width:325px){main{padding:7px 12px}header{gap:5px;margin-bottom:6px}#actions,#mode{margin:6px 0}}
+@media(max-height:605px),(min-width:361px) and (max-width:440px) and (min-height:646px) and (max-height:789px){header{padding-top:1px;gap:3px}h1{font-size:23px}#actions,#mode{margin:4px 0}#inspect{margin-top:4px}.rule{padding:2px 0}}
+@media(max-width:330px),(min-width:361px) and (max-width:440px) and (min-height:646px) and (max-height:789px){#fields label{font-size:12px;letter-spacing:-.04em}#mode button{font-size:12px}#mode small{margin-left:3px}#go{gap:4px;font-size:14px}#go svg{width:17px}#fields{gap:4px}#summary{letter-spacing:-.015em}#actions button{padding-inline:9px}#actions #go svg{display:none}#keys>div{gap:1px}#keys b{font-size:13px}#tune,#checks{padding:0 12px}}
+#room{touch-action:pan-y;user-select:none}
+#scene{touch-action:pan-y;overflow:hidden}#bodyHit{position:absolute;top:0;left:0;transform-origin:0 0;cursor:grab;touch-action:none;user-select:none}
+#corner,#pulse,#measure,#drawing text{pointer-events:none}
+#room.dragging,#room.dragging + #bodyHit{cursor:grabbing}
+#room[aria-disabled="true"] + #bodyHit{cursor:default;touch-action:pan-y}
 #pulse{opacity:0;pointer-events:none;fill:#bb3118;transform-box:fill-box;transform-origin:center}
 @media(prefers-reduced-motion:no-preference){
  #pulse.flash{animation:bump .38s ease-out both}
@@ -85,7 +101,15 @@ main.compact #checks.open{display:flex;flex-direction:column;justify-content:cen
 #presetMenu button span{font-size:13px;font-weight:500;font-variant-numeric:tabular-nums}
 #presetMenu button:hover{border-color:var(--blue)}
 #presetMenu #cancelPreset{background:var(--blue);color:white;justify-content:center;margin-top:4px;min-height:44px;border-color:var(--blue)}
-@media(max-width:330px){#presets{padding-inline:10px}main.compact #go svg{display:none}}
+@media(max-width:330px),(min-width:361px) and (max-width:440px) and (min-height:646px) and (max-height:789px){#presets{padding-inline:10px}main.compact #go svg{display:none}}
+@media (min-width:1041px) and (min-height:800px){
+ body{align-items:start}
+ main{height:calc(100dvh - 124px);max-width:calc(62dvh - 76px)}
+}
+@media (min-width:361px) and (max-width:440px) and (min-height:646px) and (max-height:789px){
+  html:not(.framed) main{--sides:68px;--endpad:122px;padding:5px var(--sides) var(--endpad) 9px}
+  html:not(.framed) main:after{content:"";position:absolute;right:15px;width:23px;top:14px;bottom:124px;border-left:1px solid var(--rule);opacity:.6;background:repeating-linear-gradient(0deg,var(--rule) 0 1px,transparent 1px 8px) left/5px 100% no-repeat}
+}
 </style>
 <main>
 <header>
@@ -100,6 +124,7 @@ main.compact #checks.open{display:flex;flex-direction:column;justify-content:cen
 </defs>
 <g id="drawing"></g><circle id="pulse" r="6"/>
 </svg>
+<div id="bodyHit" aria-hidden="true" hidden></div>
 <div hidden id="invalid"><span>尺寸待修正</span></div>
 </div>
 <div id="mode" role="group" aria-label="立柜方式">
@@ -115,15 +140,24 @@ main.compact #checks.open{display:flex;flex-direction:column;justify-content:cen
 <div id="actions">
 <button id="presets" aria-controls="presetMenu" aria-expanded="false">预设</button>
 <button id="go"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17C3 7 11 2 20 6M15 2l5 4-5 4M4 21H21"/></svg><span>试着立起来</span></button>
-<button id="inspect" aria-controls="checks" aria-expanded="false">检查 0/3</button>
+<button id="adjust" aria-controls="tune" aria-expanded="false">微调 ±</button>
 </div>
 <section id="summary" aria-live="polite" aria-atomic="true">
 <div id="warning"></div>
 <div id="compare"></div>
 <div id="reverse"></div>
-<p id="note">按理想净空计算，实际请再留 3～5 厘米操作余量。</p>
+<p id="note" hidden>按说明拆下可拆柜脚，选高处避开灯槽。<br>定制柜可问厂家能否分段组装。</p>
 </section>
-<section id="checks" aria-label="现场检查">
+<button id="inspect" aria-controls="checks" aria-expanded="false">现场还要看这三处<span>0 / 3</span></button>
+<section id="tune" hidden role="dialog" aria-modal="true" aria-labelledby="tuneTitle">
+<h2 id="tuneTitle">微调尺寸</h2>
+<p>每次 1 厘米，长按可连续调整。</p>
+<div id="keys"></div>
+<label id="rail"><span>净高</span><span>200</span><input type="range" id="heightRange" min="200" max="300" step="1" aria-label="净高，200 至 300 厘米"><span>300</span></label>
+<p id="feedback" aria-live="polite"></p>
+<button id="closeTune">看模拟结果</button>
+</section>
+<section id="checks" hidden role="dialog" aria-modal="true" aria-label="现场检查">
 <h2>现场检查</h2><p>逐项核对，勾选不会改变计算结果。</p>
 <label><input type="checkbox">吊顶、灯具、窗帘盒是否更低</label>
 <label><input type="checkbox">柜脚、底座、踢脚线是否已算进柜高</label>
@@ -160,7 +194,7 @@ function text(x,y,str,color='#223e59',anchor='middle',weight=650){
 }
 function draw(a){
  angle=a;
- const g=$('drawing');
+ const g=$('drawing'),handle=$('bodyHit');handle.hidden=!valid||C<=B;
  room.setAttribute('aria-disabled',String(!valid||C<=B));
  room.setAttribute('aria-valuemax',valid?(end/rad).toFixed(1):'0');
  room.setAttribute('aria-valuenow',(a/rad).toFixed(1));
@@ -169,6 +203,8 @@ function draw(a){
   g.innerHTML='<path stroke="#877859" stroke-dasharray="3 3" d="M4 30H'+(w-4)+'M4 '+(h-22)+'H'+(w-4)+'"/>'+text(w/2,20,'旋转需 —')+text(w-8,h-6,'净高 —','#183452','end')+text(7,h-6,'倾角 —','#183452','start');return;
  }
  const d=B*s,b=H*s,r=R*s,top=cy-C*s;
+ handle.style.width=Math.max(44,b)+'px';handle.style.height=Math.max(44,d)+'px';
+ handle.style.transform='translate('+cx+'px,'+cy+'px) rotate('+(-a)+'rad) translate('+Math.min(0,(b-44)/2)+'px,'+(-d+Math.min(0,(d-44)/2))+'px)';
  const x=cx+b*Math.cos(a)-d*Math.sin(a),y=cy-b*Math.sin(a)-d*Math.cos(a);
  const hit=done&&R>=C-EPS;
  const mark=hit?'#a64230':'#80532e';
@@ -219,27 +255,39 @@ function render(){
  });
  valid=!err;$('invalid').hidden=valid;go.disabled=!valid;
  $('back').setAttribute('aria-pressed',String(!side));$('side').setAttribute('aria-pressed',String(side));
- $('warning').textContent=err;$('warning').hidden=!err;
+ $('note').hidden=true;$('warning').textContent=err;$('warning').hidden=!err;
  $('back').textContent='背面着地立起';$('side').textContent='侧面着地立起';
  $('compare').textContent='';$('reverse').textContent='';$('reverse').hidden=true;
  if(!valid){setup();draw(0);return}
  [H,D,W,C]=fields.map(f=>f.valueAsNumber);
  B=side?W:D;R=Math.hypot(H,B);peak=Math.atan2(H,B);
  end=C<=B?0:R<C-EPS?Math.PI/2:Math.abs(R-C)<=EPS?peak:Math.max(0,Math.asin(C/R)-Math.atan2(B,H));
- if(W!==D){const tag=document.createElement('small');tag.textContent='推荐';$(D<W?'back':'side').append(tag)}
- if(H>C){$('warning').hidden=false;$('warning').textContent='立好后本身就超高，放不进去'}
+ const best=C-Math.hypot(H,Math.min(D,W));
+ if(W!==D&&best>=-EPS){
+  const tag=document.createElement('small');tag.textContent='推荐';$(D<W?'back':'side').append(tag)
+ }
+ if(best< -EPS){$('warning').hidden=false;$('warning').textContent=H>C?'立好后本身就超高，放不进去':'两种立法都过不去'}
  const calc=(b,name)=>{
   const q=Math.hypot(H,b),delta=C-q;
-  const d=Math.abs(delta)<.05?'不足 0.1':Math.abs(delta).toFixed(1);
-  const result=Math.abs(delta)<=EPS?'刚好触顶':C<b?'平放就已超高':delta<0?'会卡住，差 '+d+' 厘米':'能立起，余 '+d+' 厘米';
-  return '<div class="rule '+(delta>EPS?'pass':'')+'"><b>'+name+'需 '+q.toFixed(1)+' 厘米</b><em>'+result+'</em></div>';
+  const d=Math.abs(delta)<=EPS?'0.0':Math.abs(delta)<.05?'不足 0.1':Math.abs(delta).toFixed(1);
+  let status, result,extra='';
+  if(delta< -EPS){
+   status='blocked';result='会卡住，差 '+d+' 厘米';
+   if(C<b)extra='平放就已超高'
+  }else if(delta<3-EPS){
+   status='tight';result=(Math.abs(delta)<=EPS?'刚好触顶':'理论刚够')+'，余 '+d+' 厘米';extra='现场很可能蹭顶'
+  }else if(delta<5-EPS){
+   status='close';result='能立起，余 '+d+' 厘米';extra='偏紧，慢慢立'
+  }else{status='pass';result='能立起，余 '+d+' 厘米'}
+  return '<div class="rule '+status+'"><b>'+name+'需 '+q.toFixed(1)+' 厘米</b><em>'+result+'</em>'+(extra?'<i>'+extra+'</i>':'')+'</div>';
  };
  $('compare').innerHTML=calc(D,'背面')+calc(W,'侧面');
- if(Math.hypot(H,Math.max(D,W))>C+EPS){
-  const maxH=(b,name)=>C>b?name+'最多可立柜高约 '+Math.sqrt(C*C-b*b).toFixed(1)+' 厘米':name+'着地，这个方向无法立起';
-  $('reverse').textContent=C>D&&C>W?'当前净高下，'+maxH(D,'背面立')+'，侧面立约 '+Math.sqrt(C*C-W*W).toFixed(1)+' 厘米。':maxH(D,'背面')+'。'+maxH(W,'侧面')+'。';
+ if(Math.hypot(H,Math.max(D,W))>C+EPS||best<3-EPS){
+  const maxH=b=>Math.sqrt(C*C-b*b).toFixed(1);
+  $('reverse').textContent=C>D&&C>W?'柜高上限　背面约 '+maxH(D)+'，侧面约 '+maxH(W)+' 厘米':C<=D&&C<=W?'平放时已没有旋转空间。':(C>D?'背面':'侧面')+'可立柜高约 '+maxH(Math.min(D,W))+' 厘米。'+(C>D?'侧面':'背面')+'着地，这个方向无法立起。';
   $('reverse').hidden=false;
  }
+ $('note').hidden=best>=3-EPS;
  setup();draw(Math.min(48*rad,end*.76));
 }
 function finish(){
@@ -256,8 +304,8 @@ function polar(e){
  const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(room.getScreenCTM().inverse());
  return Math.atan2(cy-p.y,p.x-cx);
 }
-room.addEventListener('pointerdown',e=>{
- if(!valid||C<=B||!e.isPrimary||e.button!==0)return;
+scene.addEventListener('pointerdown',e=>{
+ if(e.target.id!=='bodyHit'||!valid||C<=B||!e.isPrimary||e.button!==0)return;
  stop();
  const zone=R>=C-EPS?Math.min(7*rad,end*.24):0, edge=end-zone;
  const raw=angle<=edge?angle:edge+2*zone*(1-Math.sqrt(Math.max(0,(end-angle)/zone)));
@@ -284,37 +332,66 @@ room.addEventListener('keydown',e=>{
  if(typeof a!=='number')return;
  e.preventDefault();if(a>=end){if(!done)finish()}else{done=false;stop();draw(Math.max(0,a))}
 });
-function choose(open){
- if(open)stop();
- $('presetMenu').hidden=!open;
- $('presets').setAttribute('aria-expanded',String(open));
- for(const child of root.children)if(child!==$('presetMenu'))child.inert=open;
- if(open)$('presetMenu').querySelector('button').focus();else $('presets').focus();
+let holdTimer=0;
+function releaseKey(){clearTimeout(holdTimer);holdTimer=0}
+function displayPanel(panel,trigger,open,first){
+ releaseKey();if(open)stop();
+ panel.hidden=!open;
+ trigger.setAttribute('aria-expanded',String(open));
+ for(const child of root.children)if(child!==panel)child.inert=open;
+ if(open){first.focus({preventScroll:true});if(panel===$('tune'))syncTune()}
+ else trigger.focus({preventScroll:true});
 }
-function lift(){
+function choose(open){displayPanel($('presetMenu'),$('presets'),open,$('presetMenu').querySelector('button'))}
+function toggleChecks(open){displayPanel($('checks'),$('inspect'),open,checks[0])}
+function tune(open){displayPanel($('tune'),$('adjust'),open,$('keys').querySelector('button'))}
+function syncTune(){
+ const values=fields.map(f=>f.valueAsNumber);
+ document.querySelectorAll('#keys output').forEach((el,i)=>{el.value=fields[i].getAttribute('aria-invalid')==='true'?'—':values[i]});
+ $('heightRange').value=Number.isFinite(values[3])?values[3]:245;
+ const label=valid?Array.from($('compare').children,(row,i)=>(i?'侧面':'背面')+'　'+row.querySelector('em').textContent).join('\n'):$('warning').textContent;
+ $('feedback').textContent=label;
+}
+function bump(i,by){
+ const f=fields[i];
+ let n=f.valueAsNumber;
+ if(!Number.isFinite(n))n=+f.defaultValue;
+ f.value=Math.min(999,Math.max(10,Math.round((n+by)*10)/10));
+ render();syncTune();
+}
+['柜高','柜深','柜宽','净高'].forEach((name,i)=>{
+ const row=document.createElement('div');
+ row.innerHTML='<b>'+name+'</b><button aria-label="'+name+'减少一厘米">−</button><output aria-label="'+name+'，厘米"></output><button aria-label="'+name+'增加一厘米">+</button>';
+ $('keys').append(row);
+ row.querySelectorAll('button').forEach((btn,j)=>{
+  let held=false;
+  btn.addEventListener('pointerdown',e=>{
+   if(!e.isPrimary||e.button!==0)return;
+   held=false;releaseKey();btn.setPointerCapture(e.pointerId);
+   function repeat(){held=true;bump(i,j?1:-1);holdTimer=setTimeout(repeat,115)}
+   holdTimer=setTimeout(repeat,410);
+  });
+  for(const ev of ['pointerup','pointercancel','lostpointercapture'])btn.addEventListener(ev,releaseKey);
+  btn.onclick=e=>{if(!held||e.detail===0)bump(i,j?1:-1);held=false};
+  btn.oncontextmenu=e=>e.preventDefault();
+ })
+});
+window.addEventListener('blur',releaseKey);
+$('heightRange').oninput=e=>{fields[3].value=e.target.value;render();syncTune()};
+$('adjust').onclick=()=>tune(true);
+$('closeTune').onclick=()=>tune(false);
+function lift(duration=1580){
  if(!valid)return;
  release();$('pulse').classList.remove('flash');
  if(busy||matchMedia('(prefers-reduced-motion: reduce)').matches||C<=B){finish();return}
  busy=true;done=false;go.lastElementChild.textContent='直接看结果';
  const t0=performance.now();
- function tick(t){const p=Math.min(1,Math.max(0,(t-t0)/1880));if(p===1){finish();return}draw(end*(1-Math.cos(Math.PI*p))/2);raf=requestAnimationFrame(tick)}
+ function tick(t){const p=Math.min(1,Math.max(0,(t-t0)/duration));if(p===1){finish();return}draw(end*(1-Math.cos(Math.PI*p))/2);raf=requestAnimationFrame(tick)}
  draw(0);raf=requestAnimationFrame(tick);
 }
-function toggleChecks(open){
- if(open)stop();
- $('checks').classList.toggle('open',open);
- $('inspect').setAttribute('aria-expanded',String(open));
- for(const child of root.children)if(child!==$('checks'))child.inert=open;
- if(open)checks[0].focus();else $('inspect').focus();
-}
-function adapt(){
- const short=innerHeight<650||innerWidth<=340||(!document.documentElement.classList.contains('framed')&&innerWidth>=380&&innerWidth<=440&&innerHeight<820);
- root.classList.toggle('compact',short);
- if(!short&&$('checks').classList.contains('open'))toggleChecks(false);
- setup();draw(angle);
-}
+function adapt(){setup();draw(angle)}
 fields.forEach(f=>{f.addEventListener('input',render);f.addEventListener('focus',()=>f.select());f.addEventListener('keydown',e=>{if(e.key==='Enter'){f.blur();lift()}})});
-checks.forEach(c=>c.onchange=()=>{$('inspect').textContent='检查 '+checks.filter(k=>k.checked).length+'/3'});
+checks.forEach(c=>c.onchange=()=>{$('inspect').querySelector('span').textContent=checks.filter(k=>k.checked).length+' / 3'});
 $('presets').onclick=()=>choose(true);
 $('cancelPreset').onclick=()=>choose(false);
 for(const btn of document.querySelectorAll('[data-size]'))btn.onclick=()=>{
@@ -324,16 +401,36 @@ for(const btn of document.querySelectorAll('[data-size]'))btn.onclick=()=>{
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('presetMenu').hidden)choose(false)});
 $('inspect').onclick=()=>toggleChecks(true);
 $('backTo').onclick=()=>toggleChecks(false);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('checks').classList.contains('open'))toggleChecks(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('checks').hidden)toggleChecks(false);if(!$('tune').hidden)tune(false)}});
 $('back').onclick=()=>{side=false;render()};
 $('side').onclick=()=>{side=true;render()};
 $('reset').onclick=()=>{fields.forEach(f=>f.value=f.defaultValue);side=false;checks.forEach(c=>c.checked=false);checks[0].onchange();render()};
-go.onclick=lift;
-window.addEventListener('message',e=>{if(e.data==='pudong-pause'||e.data?.type==='pudong-pause')stop()});
-document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
+go.onclick=()=>lift();
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let introTimer=0,introPending=true,paused=false;
+function cancelIntro(){introPending=false;clearTimeout(introTimer)}
+function intro(){
+ clearTimeout(introTimer);
+ if(!introPending||paused||document.hidden||!valid)return;
+ if(reduce.matches){cancelIntro();finish();return}
+ draw(0);introTimer=setTimeout(()=>{if(!paused&&!document.hidden&&introPending){cancelIntro();lift(1050)}},600)
+}
+function pause(v){
+ paused=v;
+ if(v){clearTimeout(introTimer);releaseKey();stop()}
+ else intro()
+}
+reduce.addEventListener('change',()=>{if(reduce.matches&&(introPending||busy)){cancelIntro();finish()}});
+for(const evt of ['pointerdown','keydown','input'])document.addEventListener(evt,cancelIntro,{capture:true,passive:true});
+window.addEventListener('message',e=>{
+ const key=typeof e.data==='string'?e.data:e.data?.type;
+ if(key==='pudong-pause')pause(true);
+ if(key==='pudong-resume')pause(false);
+});
+document.addEventListener('visibilitychange',()=>pause(document.hidden));
 window.addEventListener('resize',adapt);
 new ResizeObserver(()=>{setup();draw(angle)}).observe(scene);
-render();adapt();
+render();adapt();intro();
 })();
 </script>
 </html>

@@ -28,7 +28,7 @@ figure svg{width:100%;height:100%;display:block}
 .stat>div+div{padding-left:4cqw;border-left:1px solid}
 strong{font:900 min(16cqw,9.8cqh)/.99 Arial,sans-serif;letter-spacing:-.06em}
 strong span{font-size:.57em;letter-spacing:-.04em}
-.ask{font-weight:750;margin-bottom:1.9cqh}
+.ask{font-size:clamp(12px,3.76cqw,18px);font-weight:750;line-height:1.4;margin-bottom:1.9cqh}.ask span{display:inline-block}
 .actions{gap:2.1cqw}
 .actions button,.solid{background:var(--ink);color:var(--paper);padding-inline:3.4cqw;border-radius:8px;font-weight:750;display:flex;align-items:center;justify-content:space-between;gap:4px;height:clamp(44px,7.25cqh,62px);flex:1}
 .actions .paper{background:var(--paper);color:var(--ink)}
@@ -36,14 +36,22 @@ strong span{font-size:.57em;letter-spacing:-.04em}
 .actions .square{min-width:44px;flex:0 0 44px;justify-content:center;padding:0}
 footer{text-align:center;margin-top:1.55cqh;line-height:1.45}
 #lead{font-size:clamp(16px,5.55cqw,26px);line-height:1.3;letter-spacing:-.03em;margin-top:.6cqh}
-#result .stat{border-top:1px solid;padding:1cqh 0}
-#result strong{font-size:min(12.1cqw,6.55cqh);letter-spacing:-.058em}
+#result{font-size:clamp(12px,3.7cqw,17px)}
+#result>*,.mix>*{flex-shrink:0}
+#answer{font-size:clamp(12px,3.78cqw,17px);line-height:1.4;margin-top:.45cqh;text-wrap:balance}
+.basis{display:flex;align-items:center;gap:8px;padding-top:.75cqh;border-top:1px solid;font-size:clamp(12px,3.45cqw,16px);font-weight:700}
+#kind{color:var(--paper);background:var(--ink);padding:2px 6px;line-height:1.25}
+#original{padding:2px 6px;line-height:1.25;background:var(--paper);color:#605649;font-weight:500}
+#result .stat{padding:.55cqh 0}
+#result .stat>div{flex-direction:row;align-items:center;gap:2cqw}
+#result .stat>div+div{padding-left:2.6cqw}#result .actions button{height:clamp(44px,6.7cqh,56px)}
+#result strong{font-size:min(11.3cqw,6.45cqh);letter-spacing:-.058em}
 #result .stat b{font-size:clamp(12px,3.48cqw,16px);font-weight:700}
 .legend{justify-content:flex-start;gap:1.8cqw;line-height:1.3}
 .legend i{width:10px;height:10px;background:var(--ink);display:inline-block;margin-right:4px}
 .legend span:first-child i{background:var(--paper)}
 .legend b{margin-left:auto;font-weight:500}
-.row{font-size:clamp(12px,3.8cqw,17px);line-height:1.4;margin:.5cqh 0}
+.row{font-size:clamp(12px,3.8cqw,17px);line-height:1.32;margin:.32cqh 0}
 .track{display:grid;grid-template-columns:repeat(10,1fr);gap:.7cqw}
 .parcel{position:relative;height:min(8.9cqw,5.1cqh);perspective:120px}
 .crate{position:relative;height:100%;transform-style:preserve-3d;transition:transform .34s cubic-bezier(.22,.85,.24,1) var(--lag)}
@@ -52,13 +60,23 @@ footer{text-align:center;margin-top:1.55cqh;line-height:1.45}
 .tile:last-child,.difficult .crate{transform:rotateY(180deg)}
 .part{clip-path:inset(0 0 0 var(--slice,100%));color:var(--ink)}
 .mix{display:flex;flex-direction:column;padding:1.2cqh 3.6cqw .9cqh;background:var(--paper);border-radius:11px;line-height:1.4}
-.mix .line{border:0;padding:0}.line output{font:bold 1.19em Arial,sans-serif}
+.mix .line{border:0;padding:0}
+.scale{position:relative;display:flex;flex-direction:column}
+.scale:before,.scale:after{position:absolute;pointer-events:none;top:13px;content:"";height:18px;width:2px;border-radius:2px;z-index:0}
+.scale:before{left:10.5px;background:var(--ink)}
+.scale:after{left:calc(41.66667% + .92px);background:#968d7c}
+.scale input{z-index:1}
+.ends{display:flex;justify-content:space-between;align-items:center;font-size:clamp(12px,3.47cqw,15px);color:#625949;margin:-3px 0 .5cqh}
+#anchor{font-weight:700;color:var(--ink)}
+#share:focus-visible{outline-color:var(--ink);outline-offset:-1px}
+#proof caption{text-align:left;font-weight:bold;line-height:1.35;padding:2px 0}
+.line output{font:bold 1.19em Arial,sans-serif}
 input[type=range]{width:100%;height:44px;--pos:100%;background:transparent;accent-color:var(--ink);border-radius:4px;touch-action:pan-y}
 input::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:linear-gradient(to right,var(--ink) var(--pos),#d7c9ac var(--pos))}
 input::-webkit-slider-thumb{appearance:none;width:23px;height:23px;border-radius:50%;background:var(--red);border:2px solid var(--ink);margin-top:-9px}
 input::-moz-range-thumb{width:21px;height:21px;background:var(--red);border:2px solid;border-radius:50%}
 input::-moz-range-track{height:5px;background:#bba}
-#hint{font-size:clamp(12px,3.58cqw,16px);font-weight:600}
+#hint{font-size:clamp(12px,3.58cqw,16px);font-weight:600;line-height:1.4;min-height:2.8em}#hint span{display:block}
 #proof{width:100%;border-collapse:collapse;line-height:1.45;font-size:clamp(12px,3.55cqw,17px);margin-top:.65cqh}
 td,th{border-top:1px solid #cdbea4;padding:.36cqh 0;text-align:right;white-space:nowrap}
 td:first-child,th:first-child{text-align:left}
@@ -69,23 +87,46 @@ td:first-child,th:first-child{text-align:left}
 dialog{color:var(--ink);background:var(--paper);max-width:min(92vw,440px);border:1px solid;border-radius:14px;padding:20px;line-height:1.65;font-size:clamp(14px,4cqw,18px)}
 dialog h2{font-size:1.22em}dialog p{margin:12px 0 18px}dialog button{width:100%;justify-content:center!important}
 dialog::backdrop{background:#21160f94}
-@keyframes turn{0%{background:var(--paper)}100%{background:transparent}}
+@keyframes turn{0%,40%{background:var(--paper)}100%{background:transparent}}
 .cross strong{animation:turn .55s ease-out}
 @container (width > 420px){#detail{display:none}}
 @container (height < 630px){
  article{padding-block:4px 6px;font-size:clamp(12px,3.9cqw,15px)}
  #result{justify-content:space-evenly}
  #result .stat{padding:.65cqh 0}
- #result .stat>div{flex-direction:row;align-items:center;gap:2cqw}
  #result .stat strong{font-size:5.55cqh}
- #result .stat>div+div{padding-left:2.5cqw}
  .mix{padding-block:5px}.row{margin:0}.parcel{height:4.6cqh}
  #proof{line-height:1.25;margin-top:2px}td,th{padding:1px 0}
  .actions{gap:5px}
  #result #lead{margin-top:1px}
 }
 @container (width < 328px){#detail{min-width:46px;padding:0 4px}.actions{gap:5px}#align{padding:0;letter-spacing:-.02em}}
-@container (height < 590px){article:has(#proof:not([hidden])) h1{font-size:4.3cqh}.mix{line-height:1.24}#hint{font-size:12px}}
+@container (height < 695px){
+ article:has(#result:not([hidden])){padding-block:3px 4px}
+ article:has(#result:not([hidden])) h1{font-size:min(7.8cqw,4.8cqh)}
+ #result:has(#proof:not([hidden])) .mix{padding-block:5px}
+ #proof{line-height:1.25;margin-top:2px}td,th{padding:1px 0}
+ .mix .line{line-height:1.28}
+ #result .row{margin:1px 0}
+}
+@container (height < 630px){
+ article:has(#result:not([hidden])) h1{font-size:4.2cqh}
+ #result{font-size:12px}
+ #result .basis{padding-top:3px}
+ #answer{font-size:12px;line-height:1.3}
+ #result .mix{line-height:1.24}
+ #hint{font-size:12px}
+ #result #lead{font-size:17px}
+ #result:has(#proof:not([hidden])) .legend{display:none}
+ #result:has(#proof:not([hidden])) .bars .row{font-size:12px}
+ #result:has(#proof:not([hidden])) .parcel{height:4.3cqh}
+}
+@container (height < 590px){
+ article:has(#result:not([hidden])) h1{font-size:22px}
+ #result .ends{margin-bottom:1px}
+ #result .mix{padding-block:4px}
+ #proof caption{padding:1px 0}
+}
 @media (min-width:380px) and (max-width:420px) and (min-height:790px){
  body{place-items:start;position:relative}
  main{width:calc(100% - 54px);height:calc(100dvh - 120px)}
@@ -94,6 +135,24 @@ dialog::backdrop{background:#21160f94}
 }
 .paused *{animation-play-state:paused!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important;transition:none!important}}
+@media (min-width:361px) and (max-width:440px) and (min-height:646px) and (max-height:789px){
+ body{place-items:start}
+ main{width:calc(100vw - 64px);height:calc(100dvh - 120px)}
+ dialog{width:calc(100vw - 80px);margin:auto auto 24vh 8px;padding:14px}
+}
+@media (min-width:1041px) and (min-height:800px){
+ body{align-items:start}
+ main{height:calc(100dvh - 124px);max-width:calc(62dvh - 76px)}
+}
+@media (min-width:361px) and (max-width:440px) and (min-height:646px) and (max-height:789px){dialog{margin:auto auto 23vh 8px}}
+@media(min-width:1041px) and (min-height:800px){main{max-width:450px}}
+@container (height < 535px){
+ article:has(#result:not([hidden])) h1{display:none}
+ #result .bars .parcel{height:17px}
+ #result:has(#proof:not([hidden])) .bars{display:none}
+ #result .basis{padding-block:0}
+}
+
 </style></head><body><main>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg"><defs>
 <path id="arrow" d="M3 12h18m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.5"/>
@@ -106,34 +165,38 @@ dialog::backdrop{background:#21160f94}
 <figure aria-hidden="true"><svg viewBox="0 0 400 320" id="station" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round"></svg></figure>
 <div class="line"><span>上周准时率</span><span>每站各送 100 单</span></div>
 <div class="stat"><div>甲站<strong>87<span>%</span></strong></div><div>乙站<strong>73<span>%</span></strong></div></div>
-<p class="ask">午饭要送到同一栋楼，你选哪站？</p>
+<p class="ask">午饭送到公司，<span>这栋楼离两个站一样近，你选哪站？</span></p>
 <div class="actions">
 <button class="paper" data-choice="甲">选甲站<svg viewBox="0 0 24 24"><use href="#arrow"/></svg></button>
 <button data-choice="乙">选乙站<svg viewBox="0 0 24 24"><use href="#arrow"/></svg></button></div>
 </section>
 <section id="result" hidden>
-<h2 id="lead" aria-live="polite"></h2>
+<div class="feedback"><h2 id="lead" aria-live="polite"></h2>
+<p id="answer">这栋楼对两站都算近单：乙站 100%，甲站 90%。</p></div>
+<div><div class="basis"><span id="kind">上周准时率</span><span id="original" hidden>原始 87% / 73%</span></div>
 <div class="stat" id="scores"><div><b>甲站</b><strong id="a">87.0<span>%</span></strong></div><div><b>乙站</b><strong id="b">73.0<span>%</span></strong></div></div>
-<div class="bars">
+</div><div class="bars">
 <div class="legend"><span><i></i>近单</span><span><i></i>远单</span><b>每箱占 10%</b></div>
 <div class="row"><b>甲站</b><span id="amountA"></span></div><div class="track" id="trackA" aria-hidden="true"></div>
 <div class="row"><b>乙站</b><span id="amountB"></span></div><div class="track" id="trackB" aria-hidden="true"></div>
 </div>
 <div class="mix">
-<div class="line">乙站远单占比　← 向左拖动<output id="ratio" for="share">90%</output></div>
+<div class="line"><span>乙站远单占比　<span id="drag"></span></span><output id="ratio" for="share">90%</output></div>
+<div class="scale">
 <input type="range" id="share" min="10" max="90" step="1" value="90" aria-label="乙站远单占比">
-<p id="hint"></p>
-<table id="proof" hidden aria-label="上周分组准时单数与准时率"><thead><tr><th>原始单量</th><th>甲站</th><th>乙站</th></tr></thead><tbody>
+<div class="ends"><span id="anchor">10% · 和甲站一样</span><span>90% · 上周</span></div></div>
+<p id="hint" aria-live="polite"><span id="hintA"></span><span id="hintB"></span></p>
+<table id="proof" hidden aria-label="上周分组准时单数与准时率"><caption>上周原始单量（不随滑块变化）</caption><thead><tr><th>准时 / 总单</th><th>甲站</th><th>乙站</th></tr></thead><tbody>
 <tr><td>近单</td><td>81/90　90%</td><td>10/10　100%</td></tr>
 <tr><td>远单</td><td>6/10　60%</td><td>63/90　70%</td></tr></tbody></table>
 </div>
-<div class="actions"><button id="align">两站接单结构一样（各半）</button><button id="detail" class="paper" aria-controls="proof" aria-expanded="false">看明细</button>
+<div class="actions"><button id="align">两站远近单各半</button><button id="detail" class="paper" aria-controls="proof" aria-expanded="false">看明细</button>
 <button id="retry" class="square paper" aria-label="重新选择"><svg stroke="currentColor" fill="none" stroke-width="2.2" viewBox="0 0 24 24"><path d="M3 4v7h7M3.3 10.5A9 9 0 1 1 4 16"/></svg></button></div>
 <p id="take">看到一个总数，先问里面混了什么。</p>
 </section>
 <footer>演示数据，用于说明辛普森悖论</footer>
 </article>
-<dialog id="about"><h2>什么是辛普森悖论？</h2><p>分组看，乙站在近单和远单上都更准时。合起来看，甲站却因近单多而领先，这种反转叫辛普森悖论。滑块假设各组准时率不变，一般只调乙站，按「各半」才同时改两站。</p><button class="solid" id="close">关闭</button></dialog></main>
+<dialog id="about"><h2>什么是辛普森悖论？</h2><p>乙站近单、远单都更准时，合起来却因远单多而落后，这种反转叫辛普森悖论。如果离两站远近不同，就要各比各的那一组。推演保持各组准时率不变，拖动只调乙站，点「各半」同时改两站。</p><button class="solid" id="close">关闭</button></dialog></main>
 <script>
 'use strict';
 const $=s=>document.getElementById(s);
@@ -198,7 +261,7 @@ $('station').innerHTML=h;
 }
 draw();
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-let paused=false,af=0,flat=false,picked,leader,detail=false;
+let paused=false,af=0,flat=false,picked,atTen=false,detail=false;
 const boxMarkup='<div class="crate"><div class="tile" style="color:var(--paper)"><svg viewBox="0 0 30 33"><use href="#box"/></svg></div><div class="tile" style="color:var(--ink)"><svg viewBox="0 0 30 33"><use href="#box"/></svg></div></div>';
 for(const key of ['A','B'])for(let i=0;i<10;i++){
  const item=document.createElement('div');
@@ -226,13 +289,22 @@ function refresh(ease=true){
    item.style.setProperty('--slice',(amount===10?100:100-10*amount)+'%')
   });
  }
- const win=target[0]>target[1]?'甲':'乙';
- if(ease&&leader&&win!==leader&&!reduce.matches&&!paused){
-   $('scores').classList.remove('cross');void $('scores').offsetWidth;$('scores').classList.add('cross')
+ $('kind').textContent=x===90?'上周准时率':'推演';
+ $('original').hidden=x===90;
+ $('anchor').textContent=flat?'10% · 甲站上周占比':'10% · 和甲站一样';
+ const same=x===10;
+ $('drag').textContent=flat?'· 远近各半':same?'· 已对齐':'← 拖到左端';
+ if(!same)$('scores').classList.remove('cross');
+ if(ease&&same&&!atTen&&!reduce.matches&&!paused){
+   void $('scores').offsetWidth;$('scores').classList.add('cross')
  }
- leader=win;
- $('hint').textContent=flat?'两站远近单各半，乙站领先 10 个百分点。':x===90?'乙站近单、远单都更准时，但远单占了九成。':'甲站远单固定 10%。乙站低于约 43.3% 即反超。';
- $('align').textContent=flat?'还原两站接单结构':'两站接单结构一样（各半）';
+ atTen=same;
+ const message=flat?['两站远近单各半，乙站 85%，甲站 75%，','乙站领先 10 个点。']
+   :same?['接单结构一样时，乙站 97%，甲站 87%，','乙站领先 10 个点。']
+   :x===90?['远单更难送，乙站接了九成远单。','分开比，两组它都更准。']
+   :['甲站远单固定 10%。','拖到最左边，让乙站也接一成远单。'];
+ $('hintA').textContent=message[0];$('hintB').textContent=message[1];
+ $('align').textContent=flat?'还原上周数据':'两站远近单各半';
  $('align').setAttribute('aria-pressed',String(flat));
  const nodes=[$('a'),$('b')],before=nodes.map(n=>parseFloat(n.textContent)),t0=performance.now();
  cancelAnimationFrame(af);
@@ -244,7 +316,7 @@ function refresh(ease=true){
  frame(t0)
 }
 document.querySelectorAll('[data-choice]').forEach(el=>el.onclick=()=>{
- picked=el;flat=false;detail=false;leader=null;
+ picked=el;flat=false;detail=false;atTen=false;
  $('lead').textContent=el.dataset.choice==='甲'?'直觉中招：87% 骗过你了':'眼光毒辣：你没被总数带偏';
  $('share').value=90;$('question').hidden=true;$('result').hidden=false;
  proof();refresh(false);$('share').focus({preventScroll:true})
