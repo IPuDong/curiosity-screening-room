@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>哪家工厂更靠谱？｜直觉盲区</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#ff5737}body{color:#191813;display:grid;place-items:center;font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(100vw,66.67svh,520px);height:min(100svh,215vw,1118px);container-type:size;position:relative;--ink:#191813;--paper:#fff5df;--red:#ff5737}
+article{position:absolute;inset:0;padding:5.7cqw 6.4cqw 4.3cqw;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;font-size:clamp(11px,3.4cqw,15px);font-weight:800;line-height:1.25;letter-spacing:1px;white-space:pre}
+.eye{width:7.1cqw;height:4.4cqw;overflow:visible}
+h1,h2,p,figure{margin:0}h1{margin:4cqw 0 0;font-size:8.32cqw;white-space:nowrap;letter-spacing:-.31cqw;line-height:1.25;font-weight:1000;-webkit-text-stroke:.12cqw}
+#scene{display:flex;flex-direction:column;min-height:0;flex:1}section{display:flex;flex-direction:column;min-height:0;flex:1}section[hidden],button[hidden]{display:none}
+figure{display:flex;justify-content:center;align-items:center;min-height:0;flex:1;margin:0 -6.4cqw}figure svg{height:100%;width:100%;overflow:visible;max-height:91cqw}
+.info{display:flex;justify-content:space-between;align-items:center;border-bottom:.48cqw solid;font-size:clamp(10px,3.38cqw,18px);font-weight:800;padding-bottom:1.55cqw;line-height:1.4}
+.info span:last-child{font-weight:600}
+.pair{display:grid;grid-template-columns:1fr 1fr;position:relative;gap:3.2cqw}
+.pair>div{display:flex;flex-direction:column;align-items:flex-start}
+.numline{padding-top:2.9cqw;padding-bottom:1.25cqw}
+.numline::before{content:'';position:absolute;left:50%;top:16%;bottom:9%;border-left:.35cqw solid var(--ink)}
+.numline>div+div{padding-left:2.3cqw}
+.label{font-size:clamp(11px,3.9cqw,21px);font-weight:850;line-height:1.25}
+.value{font:900 16.1cqw/.99 Arial,sans-serif;letter-spacing:-1.1cqw;display:flex;align-items:baseline;text-indent:-.7cqw}
+.value span{font-size:8.95cqw;letter-spacing:-.6cqw;margin-left:1.07cqw}
+.ask{font-size:clamp(11px,4.25cqw,22px);font-weight:800;margin:2.7cqh 0 1.75cqh;line-height:1.45;letter-spacing:-.08cqw}
+button{appearance:none;border:0;cursor:pointer;background:var(--ink);color:var(--paper);line-height:1.2;font-family:inherit;font-weight:800;font-size:clamp(13px,4.3cqw,23px);min-height:max(42px,13.2cqw);padding:0 4.7cqw;display:flex;gap:1.7cqw;align-items:center;justify-content:space-between;touch-action:manipulation;transition:transform .15s ease;border-radius:1.45cqw}
+button.white{background:var(--paper);color:var(--ink)}button svg{width:5.3cqw;height:5.3cqw;flex:none}
+button:active{transform:scale(.97)}button:focus-visible{outline:.68cqw solid var(--paper);outline-offset:.9cqw}button.white:focus-visible{outline-color:var(--ink)}
+footer{font-size:clamp(10px,2.82cqw,15px);font-weight:600;letter-spacing:.02em;text-align:center;line-height:1.35;margin-top:2.6cqw}
+#result{padding-top:3.7cqh;justify-content:space-between}
+.lead{display:flex;align-items:center;justify-content:space-between;gap:1.5cqw;padding-bottom:1.9cqw;border-bottom:.5cqw solid}
+.lead h2{margin:0;font-size:clamp(14px,5.35cqw,29px);letter-spacing:-.14cqw;line-height:1.25;font-weight:950}
+#chosen{font-weight:700;font-size:clamp(10px,3.25cqw,18px)}
+#result .numline{padding-top:2cqw}
+#result .value{font-size:13.8cqw}
+#result .value span{font-size:8cqw}
+.chart{display:flex;flex-direction:column;gap:2.7cqh}
+.bars{display:flex;gap:3.2cqw;flex-direction:column}
+.track{display:grid;grid-template-columns:repeat(10,1fr);gap:.82cqw;align-items:end}
+.parcel{aspect-ratio:1/1.24;perspective:15cqw;min-width:0;border-radius:.45cqw}
+.crate{display:block;position:relative;transform-style:preserve-3d;height:100%;transition:transform .6s cubic-bezier(.22,.85,.24,1) var(--lag)}
+.tile{position:absolute;inset:0;backface-visibility:hidden}
+.tile svg{width:100%;height:100%;display:block}
+.difficult .crate,.tile:last-child{transform:rotateY(180deg)}
+.legend{display:flex;gap:4cqw;align-items:center;font-weight:700;font-size:clamp(10px,3.3cqw,18px)}
+.legend i{height:2.65cqw;width:2.65cqw;background:var(--ink);display:inline-block;margin-right:1.25cqw}
+.legend span:first-child i{background:var(--paper)}
+.legend span:last-child{margin-left:auto}
+.rowtext{display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:clamp(11px,3.78cqw,19px);margin:0 0 1cqw;line-height:1.4}
+.rowtext b{font-weight:900}
+.proof{display:grid;grid-template-columns:1fr 1.5fr 1.5fr;border-bottom:.37cqw solid var(--ink);align-items:center}
+.proof>*{padding:1.07cqw 0;border-top:.29cqw solid;text-align:right;line-height:1.33;font-size:clamp(11px,3.77cqw,20px);font-weight:800;white-space:nowrap}
+.proof .th{font-size:clamp(10px,3.15cqw,17px);font-weight:600}
+.proof>*:nth-child(3n+1){text-align:left}
+.proof small{font-size:clamp(10px,3.12cqw,16px);font-weight:500;margin-right:1.2cqw}
+.explain{font-size:clamp(11px,3.85cqw,20px);line-height:1.54;letter-spacing:-.04cqw;font-weight:600}
+.explain strong{font-weight:950}
+.actions{display:flex;gap:2cqw}
+.actions .wide{flex:1;white-space:nowrap;padding:0 3.8cqw}
+.actions .restart{padding:0;justify-content:center;width:max(42px,13.2cqw)}
+#result .restart svg{height:6cqw;width:6cqw}
+defs{pointer-events:none}
+@keyframes enter{from{transform:translateY(2cqw);opacity:.3}}
+@keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes climb{0%{transform:translate(0,0);opacity:0}23%{opacity:1}78%{opacity:1}100%{transform:translate(-8px,-15px);opacity:0}}
+section[id="result"]:not([hidden]){animation:enter .31s both}
+.fume{animation:breathe 4.5s ease-in-out infinite}.spark{animation:climb 2.5s linear infinite}
+@media(prefers-reduced-motion:reduce){*,section:not([hidden]),.fume,.spark{transition:none!important;animation:none!important}}
+@container (aspect-ratio > 5/9){
+ #result{padding-top:2.7cqh}.chart{gap:1.65cqh}.bars{gap:2.2cqw}
+ .numline .value{font-size:14cqw}#result .numline .value{font-size:11.25cqw}
+ .parcel{aspect-ratio:1/1.06}.proof>*{padding:.85cqw 0}
+ .ask{margin:1.5cqh 0 1.2cqh}
+ .bars>div{display:grid;grid-template-columns:10cqw 1fr;gap:1.5cqw;align-items:center}
+ .bars .rowtext span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .bars .rowtext{margin:0}
+ .explain{line-height:1.36}
+ #result{padding-top:1.6cqh}
+ .legend{line-height:1.2}
+ footer{margin-top:1.9cqw;line-height:1.24}
+ #result .numline{padding:1cqw 0}
+ .proof>*{padding:.67cqw 0}
+ .lead{padding-bottom:1.08cqw}
+}
+</style>
+</head>
+<body>
+<main>
+<svg aria-hidden="true" style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg"><defs>
+<path id="arrow" d="M3 12h18m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.5"/>
+<g id="box" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"><path d="M1.2 6.4 15 1l13.8 5.4v20L15 32 1.2 26.4Z" fill="currentColor"/><path d="m1.2 6.4 13.8 5.5 13.8-5.5M15 11.9V32" fill="none" stroke="var(--red)"/><path d="m5.5 4.8 4-1.6 13.7 5.5v7.5l-3.9 1.6v-7.6Z" fill="var(--red)" stroke="none"/><path stroke="var(--red)" d="m4.2 20 7 2.8m-7 .4 5 2"/></g>
+</defs></svg>
+<article>
+<header><span>02  /  直觉盲区</span><svg class="eye" viewBox="0 0 34 20" aria-hidden="true"><path d="M0 10Q17 -9 34 10Q17 29 0 10Z" fill="currentColor"/><circle cx="17" cy="10" r="7" fill="var(--paper)"/><circle cx="19" cy="9" r="4.7" fill="currentColor"/></svg></header>
+<h1>哪家工厂更靠谱？</h1>
+<div id="scene">
+<section id="question">
+<figure aria-hidden="true"><svg viewBox="0 0 400 334" id="factory" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round"></svg></figure>
+<div class="info"><span>上批订单合格率</span><span>两厂各接了 100 单</span></div>
+<div class="pair numline">
+<div><div class="label">甲厂</div><div class="value">87<span>%</span></div></div>
+<div><div class="label">乙厂</div><div class="value">73<span>%</span></div></div>
+</div>
+<p class="ask">下批订单难易各半，你会选谁？</p>
+<div class="pair">
+<button class="white" data-choice="甲">选甲厂<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></button>
+<button data-choice="乙">选乙厂<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></button>
+</div>
+</section>
+<section id="result" hidden>
+<div class="lead" aria-live="polite"><h2 id="lead"></h2><span id="chosen"></span></div>
+<div class="pair numline">
+<div><div class="label">甲厂</div><div class="value" id="a">87<span>%</span></div></div>
+<div><div class="label">乙厂</div><div class="value" id="b">73<span>%</span></div></div>
+</div>
+<div class="chart">
+<div class="legend"><span><i></i>易单</span><span><i></i>难单</span><span>每箱代表 10 单</span></div>
+<div class="bars">
+<div><div class="rowtext"><b>甲厂</b><span id="amountA"></span></div><div class="track" aria-hidden="true" id="trackA"></div></div>
+<div><div class="rowtext"><b>乙厂</b><span id="amountB"></span></div><div class="track" aria-hidden="true" id="trackB"></div></div>
+</div>
+</div>
+<div class="proof" id="proof" aria-label="分组合格率"></div>
+<div class="explain" aria-live="polite" id="explain"></div>
+<div class="actions"><button class="wide" id="align"><span id="actionText">两厂都改为难易各半</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></button>
+<button class="restart white" id="retry" aria-label="重新选择" title="重新选择"><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="2.3" fill="none"><path d="M3 4v7h7M3.3 10.5A9 9 0 1 1 4 16"/></svg></button></div>
+</section>
+</div>
+<footer id="note">虚构订单数据</footer>
+</article>
+</main>
+<script>
+'use strict';
+const $=s=>document.getElementById(s);
+const I='#191813',W='#fff5df',R='#ff5737';
+function draw(){
+let h='';
+const set=v=>h+=v;
+const p=(x,y,z=0)=> [200+x-y,119+(x+y)*.5-z];
+const points=q=>q.map(c=>p(...c).map(v=>Math.round(v*100)/100).join(',')).join(' ');
+const shape=(q,c,s=I,t=1.65)=>set('<polygon points="'+points(q)+'" fill="'+c+'" stroke="'+s+'" stroke-width="'+t+'"/>');
+const line=(q,c=I,t=1.5)=>set('<polyline points="'+points(q)+'" fill="none" stroke="'+c+'" stroke-width="'+t+'"/>');
+const front=(x,y,z,w,d,c,s=I,t=1.6)=>shape([[x,y,z],[x+w,y,z],[x+w,y,z+d],[x,y,z+d]],c,s,t);
+const side=(x,y,z,w,d,c,s=I,t=1.6)=>shape([[x,y,z],[x,y+w,z],[x,y+w,z+d],[x,y,z+d]],c,s,t);
+const flat=(x,y,z,w,d,c,s=I,t=1.6)=>shape([[x,y,z],[x+w,y,z],[x+w,y+d,z],[x,y+d,z]],c,s,t);
+function block(x,y,z,w,d,b,c1=W,c2=I,c3=W,t=1.65){
+ front(x,y+d,z,w,b,c2,I,t);side(x+w,y,z,d,b,c3,I,t);flat(x,y,z+b,w,d,c1,I,t)
+}
+function text(x,y,z,str,size,c){
+ const [l,b]=p(x,y,z);
+ set('<text transform="matrix(1 .5 0 1 '+l+' '+b+')" fill="'+c+'" font-size="'+size+'" font-weight="1000" stroke="'+c+'" stroke-width=".8" text-anchor="middle">'+str+'</text>')
+}
+function cylinder(x,y,z,r,b,col){
+ const [u,v]=p(x,y,z);
+ set('<path d="M'+(u-r)+' '+v+'v-'+b+'h'+(r*2)+'v'+b+'a'+r+' '+r*.39+' 0 0 1 '+(-2*r)+' 0Z" fill="'+col+'" stroke="'+I+'" stroke-width="1.6"/><ellipse cx="'+u+'" cy="'+(v-b)+'" rx="'+r+'" ry="'+r*.39+'" fill="'+W+'" stroke="'+I+'" stroke-width="1.6"/>')
+}
+function stack(x,y,z,b,r){
+ const [u,v]=p(x,y,z);
+ cylinder(x,y,z,r,b,W);
+ for(let n=1;n<=3;n++) {
+ const top=v-b+n*14-8;
+ set('<path d="M'+(u-r)+' '+top+'a'+r+' '+r*.39+' 0 0 0 '+(r*2)+' 0v8a'+r+' '+r*.39+' 0 0 1 '+(-2*r)+' 0Z" fill="'+I+'"/>')
+ }
+ set('<path d="M'+(u+r*.57)+' '+(v-b+5)+'v'+(b-5)+'" stroke="'+I+'" stroke-width="2.6"/><ellipse cx="'+u+'" cy="'+(v-b)+'" rx="'+r*.69+'" ry="'+r*.23+'" fill="'+I+'"/>');
+}
+function carton(x,y,z,d,c=W){
+ block(x,y,z,d,d,d*.91,c,c,I,1.4);flat(x+d*.39,y,z+d*.91,d*.22,d,c===W?R:W,'none');front(x+d*.39,y+d,z+d*.58,d*.22,d*.34,c===W?R:W,'none');
+ for(let t=2;t<d*.43;t+=2)line([[x+t,y+d,z+2],[x+t,y+d,z+5]],I,.86);
+ line([[x+d,y+2,z+d*.63],[x+d,y+d*.55,z+d*.63]],W,1)
+}
+
+// Sky, graphic half-sun and steam plumes
+set('<defs><clipPath id="sun"><circle cx="264" cy="86" r="62"/></clipPath></defs><g clip-path="url(#sun)" fill="'+W+'"><rect x="196" y="20" width="136" height="58"/>');
+for(let y=79,i=0;y<149;y+=8,i++) set('<rect x="199" y="'+y+'" width="134" height="'+Math.max(1,6-i*.62)+'"/>');
+set('</g><g class="fume"><path fill="'+W+'" stroke="'+I+'" stroke-width="1.8" d="M152 41q-9-12-29-10Q106 10 88 24Q69 21 61 33Q47 31 42 41H103Q123 35 146 45Z"/><path d="M64 49h46m-58 7h21m-45-8h7" fill="none" stroke="'+I+'" stroke-width="1.8"/></g><path d="M331 56q7-3 12 3q1-7 10-10M349 69q5-2 9 2q1-5 7-7" fill="none" stroke="'+I+'" stroke-width="2.3"/>');
+for(let i=0;i<3;i++)set('<path class="spark" style="animation-delay:-'+(.6*i)+'s" d="M'+(92+i*7)+' '+(79+i%2*5)+'h3" stroke="'+W+'" stroke-width="4"/>');
+// Isometric base and yard markings
+flat(3,2,-16,180,180,I);
+block(0,0,-10,180,180,10,W,I,W,2.6);
+flat(3,3,.1,174,174,R,I,1.4);
+for(let k=5;k<177;k+=7)side(180,k,-9,2.5,7.7,I,'none');
+flat(4,136,.2,172,35,I);
+for(let x=6;x<172;x+=13)line([[x,154,.6],[x+6,154,.6]],W,1.7);
+line([[5,139,1],[175,139,1]],W,1.1);line([[5,168,1],[175,168,1]],W,1.1);
+for(let x=109;x<=128;x+=4)flat(x,142,1,2.5,23,W,'none');
+for(let x=7;x<172;x+=10)flat(x,174,.5,4,2,I,'none');
+block(20,9,0,43,42,32,W,R,I);
+for(let n=0;n<2;n++)cylinder(33+n*19,26,32,10,18,I);
+stack(8,95,0,94,8);
+stack(34,84,0,132,11);
+// 乙厂. Rooftop vents and safety railings
+block(80,10,0,84,71,81,W,I,R,2.25);
+side(164,10,67,71,5,I);
+for(let j=0;j<4;j++){
+ for(let i=0;i<7;i++)side(164,14+i*9,54-j*13,7,8,I,I,1);
+ for(let i=0;i<7;i++)side(164,14+i*9,55-j*13,4.5,4.3,W,'none');
+}
+block(78,8,80,88,75,4,W,R,I,1.75);
+flat(82,12,84,80,67,R,I,1.2);
+for(let i=0;i<4;i++)line([[85,18+i*13,84],[160,18+i*13,84]],I,.65);
+block(90,18,84,39,19,12,W,I,W,1.5);
+for(let i=0;i<8;i++)line([[93+i*4,20,96.1],[93+i*4,34,96.1]],I,1.8);
+for(let i=0;i<2;i++){
+ cylinder(137,31+i*23,84,11,7,W);
+ const [q,v]=p(137,31+i*23,91);
+ set('<ellipse cx="'+q+'" cy="'+v+'" rx="8.8" ry="3.35" fill="'+I+'"/><path stroke="'+W+'" stroke-width="1.3" d="M'+(q-5)+' '+(v-2)+'l10 4m-10 0 10-4"/>')
+}
+for(let i=0;i<8;i++)line([[87+i*5,61,84],[87+i*5,61,92]],I,1.4);
+line([[87,61,92],[122,61,92]],I,1.65);
+text(133,81,33,'乙',27,W);
+for(let n=0;n<3;n++){
+ front(84+17*n,81,1,14,18,I,W,1.1);
+ for(let j=4;j<19;j+=3)line([[85+17*n,81,j],[97+17*n,81,j]],W,.68);
+}
+for(let j=0;j<10;j++)line([[149,81,8+6*j],[156,81,8+6*j]],W,1);
+for(let j=0;j<2;j++)line([[149+7*j,81,5],[149+7*j,81,67]],W,1.2);
+front(156,81,3,5,8,R,R,1);
+// 甲厂. Three clerestory roof bays
+block(8,55,0,85,73,49,W,W,I,2.2);
+for(let i=0;i<3;i++){
+ const x=8+28.33*i;
+ shape([[x,128,49],[x+28.33,128,49],[x+28.33,128,71]],W,I,2);
+ side(x+28.33,55,49,73,22,I);
+ for(let j=0;j<8;j++)side(x+28.33,58+j*8.55,52,6.6,14,R,'none');
+ shape([[x,128,49],[x,55,49],[x+28.33,55,71],[x+28.33,128,71]],W,I,2);
+ for(let j=1;j<6;j++)line([[x+j*4.7,57,49+3.65*j],[x+j*4.7,126,49+3.65*j]],I,.72);
+}
+text(31,128,14,'甲',31,I);
+for(let i=0;i<4;i++)front(53+i*9,128,33,6.4,11,I,'none');
+front(54,128,0,30,25,I);
+for(let i=0;i<6;i++)line([[56,128,6+i*3],[82,128,6+i*3]],W,1);
+for(let i=0;i<3;i++)for(let j=0;j<4;j++)side(93,60+j*8.7,31-i*11,6,8,W,'none');
+side(93,99,0,23,30,R,W,1.5);
+side(93,102,0,20,27,I,'none');
+// Raised conveyor
+for(let i=98;i<169;i+=22)block(i,106,0,4,17,10,I,I,W);
+block(93,100,9,79,24,5,I,I,W,1.7);
+for(let i=94;i<172;i+=5)line([[i,102,14],[i,122,14]],W,1.8);
+for(let i=0;i<3;i++)carton(98+i*25,103,14,17,i==1?R:W);
+carton(140,82,0,14);carton(155,82,0,14,R);carton(148,82,13,14);
+// Outbound moving van, striped side and shadow
+flat(36,146,1,54,17,I);
+for(let i=0;i<2;i++){
+ const [q,v]=p(48+i*29,165,6);
+ set('<ellipse cx="'+q+'" cy="'+v+'" rx="5.7" ry="6.9" fill="'+I+'" stroke="'+W+'" stroke-width="1.25"/><ellipse cx="'+q+'" cy="'+v+'" rx="2.2" ry="2.7" fill="'+W+'"/>')
+}
+block(38,146,7,35,19,20,W,W,R);
+for(let i=0;i<3;i++)front(42+i*6,165,12,3,10,I,'none');
+front(64,165,11,6,11,R,'none');
+block(73,146,7,15,19,13,R,R,W);
+block(73,146,20,11,19,4,W,I,I);
+front(76,165,15,9,7,I,'none');
+side(88,148,14,15,5,I);
+line([[88,147,10],[88,163,10]],I,2.1);
+set('<g fill="none" stroke="'+I+'" stroke-width="2.05"><path d="M29 250l56 28m-30-5 9 4m228 10 45-23m-33 7 63-32"/><path d="M64 94v17m-8.5-8.5h17M362 130v10m-5-5h10"/></g>');
+$('factory').innerHTML=h;
+}
+draw();
+const reduce=window.matchMedia('(prefers-reduced-motion:reduce)');
+let flat=false,anim=0;
+const boxMarkup='<div class="crate"><div class="tile" style="color:var(--paper)"><svg viewBox="0 0 30 33"><use href="#box"/></svg></div><div class="tile" style="color:var(--ink)"><svg viewBox="0 0 30 33"><use href="#box"/></svg></div></div>';
+for(const key of ['A','B'])for(let i=0;i<10;i++){
+ const item=document.createElement('div');
+ item.className='parcel';
+ item.innerHTML=boxMarkup;
+ item.style.setProperty('--lag',Math.abs(i-4.5)*.051+'s');
+ $('track'+key).append(item)
+}
+function update(animate){
+ const data=[[flat?50:90,90,60],[flat?50:10,100,70]];
+ const scores=data.map(([e,er,dr])=>(e*er+(100-e)*dr)/100);
+ const before=[$('a'),$('b')].map(n=>parseFloat(n.textContent));
+ let grid='<div class="th">合格单数</div><div class="th">甲厂</div><div class="th">乙厂</div>';
+ for(let j=0;j<2;j++){
+  grid+='<div>'+(j?'难单':'易单')+'</div>';
+  for(let [e,er,dr] of data){
+   const q=j?100-e:e,r=j?dr:er;
+   grid+='<div><small>'+q*r/100+'/'+q+'</small>'+r+'%</div>';
+  }
+ }
+ $('proof').innerHTML=grid;
+ for(const [i,key] of ['A','B'].entries()){
+  const e=data[i][0];
+  $('amount'+key).textContent='易单 '+e+'　难单 '+(100-e);
+  [...$('track'+key).children].forEach((parcel,n)=>parcel.classList.toggle('difficult',n>=e/10));
+ }
+ $('lead').textContent=flat?'难易各半，乙厂领先':'分开看，乙厂两项都赢';
+ $('explain').innerHTML=flat?'订单难度相同，乙厂预计多通过 <strong>10 单</strong>。分组与汇总排名相反，叫<strong>辛普森悖论</strong>。':'易单占甲厂订单的<strong>九成</strong>，却只占乙厂的<strong>一成</strong>。易单多，拉高了甲厂的总合格率。';
+ $('actionText').textContent=flat?'回看原来的订单':'两厂都改为难易各半';
+ $('note').textContent=flat?'模拟推算 · 假设各组合格率不变':'虚构订单数据 · 每厂各 100 单';
+ cancelAnimationFrame(anim);
+ const start=performance.now();
+ function tick(now){
+  const t=!animate||reduce.matches?1:Math.min(1,Math.max(0,(now-start)/715));
+  ['a','b'].forEach((key,i)=>$(key).firstChild.textContent=Math.round(before[i]+(scores[i]-before[i])*(1-(1-t)**3)));
+  if(t<1)anim=requestAnimationFrame(tick)
+ }
+ tick(start);
+}
+let picked;
+document.querySelectorAll('[data-choice]').forEach(el=>el.addEventListener('click',()=>{
+ picked=el;
+ flat=false;
+ $('chosen').textContent='你选了'+el.dataset.choice+'厂';
+ update(false);
+ $('question').hidden=true;
+ $('result').hidden=false;
+ $('align').focus({preventScroll:true})
+}));
+$('align').addEventListener('click',()=>{flat=!flat;update(true)});
+$('retry').addEventListener('click',()=>{
+ cancelAnimationFrame(anim);
+ $('question').hidden=false;
+ $('result').hidden=true;
+ $('note').textContent='虚构订单数据';
+ picked.focus({preventScroll:true});
+});
+</script>
+</body>
+</html>
+
+

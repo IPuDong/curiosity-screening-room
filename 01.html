@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>换一颗月亮 · 视野之外</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101929;color:#fffaf1;font-family:"Microsoft YaHei UI","PingFang SC","Noto Sans SC",sans-serif;display:grid;place-items:center;min-height:100vh;min-height:100dvh}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;border:0;background:none;padding:0;-webkit-tap-highlight-color:transparent}button:focus-visible{outline:2px solid #ffd492;outline-offset:2px}
+#scene{position:relative;width:min(100vw,67vh);width:min(100vw,67dvh);height:min(100vh,220vw);height:min(100dvh,220vw);container-type:size;overflow:hidden;background:#081323;isolation:isolate}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+#compare{position:absolute;left:0;right:0;top:22%;bottom:25%;touch-action:pan-y;user-select:none;-webkit-touch-callout:none;cursor:crosshair}#compare:focus-visible{outline-offset:-3px}.head{position:absolute;top:5.65cqw;left:6.4cqw;right:6.4cqw;pointer-events:none}
+.stamp{display:flex;gap:2.6cqw;align-items:center;font-size:clamp(12px,3.6cqw,16px);font-weight:700;letter-spacing:1px;line-height:1.35}
+.stamp b{font:600 1em/1 Arial,sans-serif;letter-spacing:.07em}.stamp i{font-style:normal;font-weight:400;opacity:.65}
+#info{z-index:1;position:absolute;right:3.1cqw;top:2.4cqw;width:max(32px,11cqw);height:max(32px,11cqw);border-radius:50%;display:grid;place-items:center}
+#info svg{width:5.8cqw;height:5.8cqw}
+#info:hover{background:#fff1}
+h1{font-size:8.25cqw;line-height:1.18;letter-spacing:-.035em;margin:4.1cqw 0 2cqw;font-weight:900}
+.head p{margin:0;font-size:clamp(11px,3.64cqw,17px);color:#d1dceb;letter-spacing:.01em}
+.shelf{position:absolute;bottom:5.2cqw;left:6.4cqw;right:6.4cqw}
+#stat{display:flex;align-items:flex-end;justify-content:space-between;line-height:1.15;gap:1cqw;margin-bottom:3.6cqw}
+#stat h2{font-size:5.9cqw;margin:0;letter-spacing:.03em}#stat span{font-size:clamp(10px,3.35cqw,17px);color:#dfdfdc;font-weight:400;display:block}
+#stat em{font:500 6.2cqw/1 Georgia,serif;font-variant-numeric:tabular-nums;color:#ffe2a6;font-style:normal;letter-spacing:-.03em;margin:0 .6cqw}
+#choose{display:flex;gap:1.5cqw;align-items:center}
+#choose button{width:25%;border:1px solid #eef3ff30;background:#c8ddff08;border-radius:3.1cqw;font-size:clamp(11px,3.55cqw,16px);font-weight:600;min-height:max(40px,15cqw);padding:1.9cqw .3cqw;display:grid;gap:1.1cqw;place-items:center}
+#choose button:hover{background:#ffffff15}
+#choose button[aria-pressed=true]{border-color:#f4d393;color:#ffdf9f;background:#f3bf771e}
+.gem{display:block;width:5.3cqw;height:5.3cqw;border-radius:50%;box-shadow:inset -1.1cqw -.24cqw 1.5cqw #0009,inset .28cqw .3cqw .6cqw #fff6;position:relative;transform:rotate(-22deg)}
+#choose button:nth-child(1) .gem{background:radial-gradient(circle at 34% 44%,#959595 10%,transparent 14%),radial-gradient(circle at 70% 60%,#777 21%,transparent 24%),#e5e2d8}
+#choose button:nth-child(2) .gem{background:linear-gradient(#d1f6ff,#618ab6 45%,#aac6ff 56%,#477ea6)}
+#choose button:nth-child(3) .gem{background:linear-gradient(#e1bb89,#fff1d7,#e3ae6b 65%,#f2cf8a)}
+#choose button:nth-child(3) .gem:after{position:absolute;content:"";border:0.58cqw solid #fbe4bb;top:32%;bottom:17%;left:-46%;right:-46%;border-radius:100%;border-top-color:transparent;transform:rotate(-3deg)}
+#choose button:nth-child(4) .gem{background:linear-gradient(#f8e8d0,#c99c7e 19%,#ffebbd 32%,#ae5c31 38%,#ffecd5 44% 58%,#b8754d 63% 72%,#ebd1b7 75%)}
+.foot{font-size:clamp(10px,3cqw,15px);margin:3.2cqw 0 0;text-align:center;color:#a4b4c9;letter-spacing:.04em}
+dialog{background:#102037;color:#f5efdd;border:1px solid #a9bde344;max-width:min(90vw,55vh);max-height:90dvh;border-radius:20px;padding:6cqw;box-shadow:0 20px 70px #0006}
+dialog::backdrop{background:#040b16bb}
+dialog h2{font-size:clamp(18px,5.6cqw,25px);margin:0}
+dialog p{font-size:clamp(13px,3.7cqw,19px);line-height:1.65;color:#e2e6ef}
+dialog button{padding:10px;width:100%;color:#12263d;background:#f5dbad;font-weight:700;border-radius:10px}
+@container(max-aspect-ratio:1/2){.shelf{bottom:7cqw}#choose button{min-height:18cqw}.head{top:7cqw}}
+@container(min-aspect-ratio:3/5){.shelf{bottom:3.4cqw}.foot{margin-top:2.2cqw}#stat{margin-bottom:2.4cqw}#choose button{min-height:12cqw;padding:1.2cqw}.head p{font-size:3.45cqw}h1{margin-top:3cqw}}
+</style>
+</head>
+<body>
+<main id="scene">
+<canvas id="sky" aria-hidden="true"></canvas><button id="compare" aria-label="按住星空对照月球，松开还原"></button>
+<div class="head"><div class="stamp"><b>01</b><i>/</i>视野之外</div><h1>换一颗月亮</h1><p>都放在 38.44 万公里外，看起来有多大？</p></div>
+<button id="info" title="查看比例和原理" aria-label="查看比例和原理"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55"><circle cx="12" cy="12" r="9.4"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r=".65" fill="currentColor"/></svg></button>
+<section class="shelf">
+<div id="stat" aria-live="polite"><h2 id="planet">土星</h2><span id="ratio"></span></div>
+<div id="choose" role="group" aria-label="选择天体"><button><i class="gem"></i>月球</button><button><i class="gem"></i>海王星</button><button><i class="gem"></i>土星</button><button><i class="gem"></i>木星</button></div>
+<p class="foot">按住星空对照月球 · 不计星环</p>
+</section>
+<dialog id="about"><h2>同一片天空，同一把尺</h2><p id="math"></p><p>想象从同一点观测，球心都距你 384,400 公里。视直径是球体在眼中张开的角度，按平均半径计算，比较时不计星环。</p><p>画面按这个角度等比缩放球体。颜色、光照和星环为艺术示意，未模拟引力影响。数据来自 NASA 与 JPL。</p><button type="button" id="return">回到夜空</button></dialog>
+</main>
+<script>
+const $=s=>document.querySelector(s), board=$('#scene'), c=$('#sky'),g=c.getContext('2d',{alpha:false}), all=[...document.querySelectorAll('#choose button')];
+const R=[1737.4,24622,58232,69911],D=384400,angle=i=>360/Math.PI*Math.asin(R[i]/D),factor=i=>angle(i)/angle(0);
+let selected=2,W,H,S,cache={},back,front,seed=1;
+function rnd(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
+const PI=Math.PI,TAU=2*PI,clamp=x=>Math.max(0,Math.min(1,x)),mix=(a,b,t)=>a+(b-a)*t;
+function panel(w,h){let a=document.createElement('canvas');a.width=w;a.height=h;return a}
+function grad(t,y1,y2,colors){let a=t.createLinearGradient(0,y1,0,y2);for(let [stop,v] of colors)a.addColorStop(stop,v);t.fillStyle=a;t.fillRect(0,y1,W,y2-y1)}
+function glow(t,x,y,r,stops){let a=t.createRadialGradient(x,y,0,x,y,r);for(let [stop,v]of stops)a.addColorStop(stop,v);t.fillStyle=a;t.fillRect(x-r,y-r,2*r,2*r)}
+function hash(x,y){let v=Math.imul(x,374761393)+Math.imul(y,668265263)|0;v=Math.imul(v^(v>>>13),1274126177);return ((v^(v>>>16))>>>0)/4294967296}
+function noise(x,y){let u=Math.floor(x),v=Math.floor(y),a=x-u,b=y-v;a=a*a*(3-2*a);b=b*b*(3-2*b);return mix(mix(hash(u,v),hash(u+1,v),a),mix(hash(u,v+1),hash(u+1,v+1),a),b)}
+function cloud(x,y){return .52*noise(x,y)+.27*noise(2.05*x,2.1*y)+.14*noise(4.04*x,4.01*y)+.07*noise(9*x,9*y)}
+function world(i,rad){
+ if(cache[i])return cache[i];
+ let rr=Math.max(34,Math.min(350,Math.round(rad))),b=Math.ceil(rr*(i===2?2.40:1.08)),w=b*2+1, cv=panel(w,w),t=cv.getContext('2d'),im=t.createImageData(w,w),p=im.data;
+ let ti=[0,.21,.397,-.104][i],ca=Math.cos(ti),sa=Math.sin(ti),ob=.31,cy=Math.sqrt(1-ob*ob),light=[-.69,-.46,.56];
+ const color=[[202,209,213],[95,159,227],[244,208,149],[247,221,196]][i];
+ let bands=Array.from({length:1700},(_,n)=>{let v=n/1700;return .56*noise(v*12,9)+.18*noise(v*34,3)+.12*noise(v*94,5)+.085*noise(v*300,1)+.055*noise(v*700,2)});
+ for(let y=-b;y<=b;y++)for(let x=-b;x<=b;x++){
+  let a=(x*ca-y*sa)/rr, q=(y*ca+x*sa)/rr, d=a*a+q*q, u=4*((y+b)*w+x+b),f=Math.sqrt(Math.max(0,1-d)),rd=Math.hypot(a,q/ob);
+  let onRing=i===2&&rd>1.13&&rd<2.32&&(d>1||q>0);
+  if(onRing){
+   let fr=rd+0.001*noise(a*100,q*180), b1=fr<1.52?.24:fr<1.935?.96:fr<1.99?.14:fr<2.25?.7:fr<2.29?.23:.64;
+   let k=(.58+.27*noise(78*fr,8)+.28*noise(366*fr,2)+.18*noise(fr*770,12))*b1;
+   k*=.95+.11*Math.sin(fr*122);
+   let z=q*cy/ob,v=a*light[0]+q*light[1]+z*light[2];
+   if(v<0&&rd*rd-v*v<1)k*=.23;
+   p[u]=245*k+21;p[u+1]=212*k+17;p[u+2]=168*k+15;p[u+3]=255*Math.min(1,b1*1.35+.07);continue;
+  }
+  if(d>1)continue;
+  let lat=cy*q+ob*f;
+  let dot=a*light[0]+q*light[1]+f*light[2],diff=Math.pow(clamp(dot+.015),.53);
+  let stripe=lat+(noise(a*8,lat*57)-.5)*(i===3?.034:.004)+.002*Math.sin(a*18+lat*41),bd=bands[Math.round((stripe+1)*836)]||.5;
+  let sheen=1+.56*(bd-.52)+.017*(hash(x,y)-.5);
+  let [r,m,h]=color;
+  if(i===2){
+   let s=Math.exp(-(((stripe-.05)*7)**2));m+=s*10;h+=s*31;r+=s*5;
+   let shade=(lat>-.07&&lat<-.047);if(shade)sheen*=.76;
+   h+=18*Math.sin(lat*11)+32*Math.pow(Math.abs(lat),4);m+=5*Math.sin(lat*11);
+  }else if(i===1){
+   sheen+=.15*Math.sin(lat*12)+.045*Math.cos(lat*15)+.045*noise(a*7,q*97);h+=30;
+   if(Math.hypot((a-.22)*3,(lat-.2)*9)<.45)sheen*=.61;
+  }else if(i===3){
+   let z=clamp(.12+.63*Math.exp(-(((stripe-.39)*11)**2))+.55*Math.exp(-(((stripe+.13)*10)**2))+.23*Math.sin(stripe*26)+.95*(.5-bd));
+   let spot=Math.hypot((a+.12)*6,(lat-.468)*12);if(spot<1){z=.84+.13*Math.cos(spot*10);r+=23}
+   r-=z*65;m-=z*128;h-=z*152;sheen+=.16*(noise(a*18,stripe*42)-.5);
+  }else{sheen=.35+.78*cloud(a*5,q*5)+.31*noise(x*.38,y*.38)}
+  let k=diff*sheen,edge=Math.pow(1-f,3.6)*(.2+.8*diff);
+  p[u]=r*k+15+edge*77;p[u+1]=m*k+19+edge*99;p[u+2]=h*k+29+edge*122;
+  p[u+3]=255*clamp((1-d)*rr*.55);
+ }
+ t.putImageData(im,0,0);return cache[i]={cv,size:w/rr}
+}
+function range(t,pts,fg,lit,salt){
+ let lo=Infinity,Y=[],i=1;
+ for(let x=0;x<W;x++){
+  let f=x/W;while(pts[i][0]<f)i++;
+  let [l,b]=pts[i-1],[r,e]=pts[i];
+  Y.push(Math.floor(H*mix(b,e,(f-l)/(r-l))+W*((noise(f*36,salt)-.5)*.036+(noise(f*110,salt)-.5)*.016+(noise(f*340,salt)-.5)*.007)));lo=Math.min(lo,Y[x])
+ }
+ let top=Math.max(0,lo), h=Math.ceil(H*.668)-top;if(h<=0)return;
+ let im=t.getImageData(0,top,W,h),p=im.data
+ for(let x=0;x<W;x++){
+  for(let k=Y[x]-top;k<h;k++){
+   let y=top+k,dx=x/W,dy=(y-Y[x])/W;
+   let line=noise(dx*57+y/W*24,salt+y/W*18),edge=noise(dx*230+y/W*62,y/W*55),j=(Y[Math.min(W-1,Math.max(0,x+Math.round(W*dy*-.51)))]-Y[x])/W;
+   let ridge=clamp((line*.54+edge*.18+.35*noise(dx*22+y/W*7,salt*2)-.57-dy*2-j*5)*5);
+   let id=4*(k*W+x);let fog=clamp((y/H-.52)*6),q=hash(x,y)*4-2;
+   for(let m=0;m<3;m++)p[id+m]=mix(fg[m],lit[m],ridge)+q+fog*[11,9,8][m];p[id+3]=255
+  }
+ }t.putImageData(im,0,top)
+}
+function pine(t,x,y,h,color){
+ t.fillStyle=color;t.beginPath();t.moveTo(x,y-h);
+ for(let s of [1,-1]){
+  if(s===-1){t.lineTo(x,y);t.lineTo(x,y-h)}
+  for(let j=1;j<20;j++){
+   let k=j/20,w=(.35+.75*rnd())*h*.22*k;
+   t.lineTo(x+s*w*.45,y-h*(1-k));t.lineTo(x+s*w,y-h*(1-k-.08*rnd()))
+  }
+  t.lineTo(x,y);
+ } t.fill()
+}
+function build(){
+ let ratio=Math.min(window.devicePixelRatio||1.5,2.15);
+ W=c.width=Math.min(1100,Math.ceil(board.clientWidth*Math.max(1.55,ratio)));H=c.height=Math.round(W*board.clientHeight/board.clientWidth);S=W/600;seed=239;cache={};
+ back=panel(W,H);front=panel(W,H);
+ let t=back.getContext('2d');
+ grad(t,0,H,[[0,'#050d20'],[.24,'#0d2342'],[.44,'#284770'],[.53,'#b3726c'],[.60,'#ffc379'],[.7,'#222c40'],[1,'#060d18']]);
+ glow(t,W*.25,H*.61,.47*W,[[0,'#ffde9bcc'],[.45,'#ffab5035'],[1,'#ffd28000']]);
+ for(let i=0;i<1400;i++){
+  let x=rnd()*W,y=rnd()*H*.56,r=(.16+rnd()**7*1.15)*S;t.fillStyle='rgba(255,239,215,'+(.17+.8*rnd())+')';t.beginPath();t.arc(x,y,r,0,TAU);t.fill()
+  if(i%88===0)glow(t,x,y,5*S,[[0,'#ffecd2bb'],[1,'#cfdcfe00']]);
+ }
+ for(let i=0;i<52;i++){
+  let x=rnd()*W,y=(.50+.11*rnd())*H;
+  t.fillStyle='rgba(255,202,153,.09)';t.beginPath();t.ellipse(x,y,rnd()*W*.27,.003*W*rnd(),-.057,0,TAU);t.fill()
+ }
+ t=front.getContext('2d');
+ range(t,[[0,.59],[.27,.565],[.35,.605],[.52,.557],[.6,.594],[.69,.56],[.85,.6],[1,.53]],[106,79,93],[247,174,123],4);
+ range(t,[[0,.51],[.11,.55],[.18,.559],[.23,.591],[.33,.574],[.47,.633],[.58,.605],[.63,.574],[.67,.567],[.77,.507],[.84,.558],[.87,.552],[1,.49]],[37,48,77],[241,160,133],14);
+ range(t,[[0,.562],[.13,.61],[.21,.613],[.33,.646],[.43,.63],[.52,.654],[.6,.636],[.78,.613],[.856,.602],[1,.55]],[15,28,49],[92,88,107],21);
+ let lake=H*.661;
+ for(let i=0;i<540;i++){
+  let f=rnd(),x=W*f,y=lake-(.35+.65*rnd())*Math.abs(f-.46)**2*W*.39;pine(t,x,y,(4+rnd()*13)*S,'#0c1929')
+ }
+ t.fillStyle='#0a1725';t.fillRect(0,lake-7*S,W,9*S);
+ for(let i=0;i<50;i++){
+  let x=(rnd()*.53+.16)*W,y=lake-(4+rnd()*8)*S;glow(t,x,y,4*S,[[0,'#ffd473'],[1,'#ff842c00']])
+ }
+ t.save();t.translate(.695*W,lake-5*S);t.scale(S,S);
+ let poly=(arr,col)=>{t.fillStyle=col;t.beginPath();for(let [x,y] of arr)t.lineTo(x,y);t.closePath();t.fill()};
+ poly([[-26,0],[-26,-21],[-2,-39],[27,-37],[51,-15],[51,0]],'#201824');
+ poly([[-33,-16],[-1,-43],[28,-42],[57,-16],[22,-16],[-2,-34],[-24,-14]],'#0c1221');
+ poly([[-32,-17],[-1,-44],[27,-43],[29,-41],[0,-41]],'#bda396');
+ for(let x of [-19,-10,0,10,31,41]){t.fillStyle='#ffc773';t.fillRect(x,-14,5,9);glow(t,x+2,-9,12,[[0,'#ffb650ad'],[1,'#ff702300']])}
+ t.fillStyle='#ffdb8e';t.fillRect(-6,-26,7,6);t.restore();
+ for(let i=0;i<100;i++){
+  let s=rnd()<.5?rnd()*.211:1-rnd()*.18;
+  pine(t,W*s,lake, (17+rnd()*(Math.abs(s-.51)**3)*680)*S,'#07101e')
+ }
+}
+function draw(i){
+ g.drawImage(back,0,0);
+ let rad=W*.278*angle(i)/angle(2),px=W*.49,py=H*.398+W*.023;
+ let {cv,size}=world(i,rad);
+ glow(g,px,py,Math.max(rad*1.48,20*S),[[0,i===0?'#ffefc7ce':'#fad8aa77'],[.65,i===0?'#fffce319':'#fdc27422'],[1,'#fff3cf00']]);
+ g.drawImage(cv,px-rad*size/2,py-rad*size/2,rad*size,rad*size);
+ if(i===0){
+  g.save();g.strokeStyle='#ffefccaf';g.lineWidth=1*S;g.translate(px,py);
+  for(let n=0;n<4;n++){g.rotate(PI/2);g.beginPath();g.moveTo(S*16,0);g.lineTo(S*26,0);g.stroke()}
+  g.restore()
+ }
+ let edge=Math.round(.661*H);
+ g.drawImage(front,0,0);
+ g.save();g.beginPath();g.rect(0,edge,W,H-edge);g.clip();g.fillStyle='#101a2a';g.fillRect(0,edge,W,H-edge);
+ g.globalAlpha=.7;seed=449;
+ for(let y=0;y<H*.17;y++){
+  let s=Math.floor(y*1.75),dx=(rnd()-.5)*S*(2+Math.pow(y/W,1.25)*275);g.drawImage(c,0,edge-1-s,W,1,dx,edge+y,W,1);
+ }
+ g.globalAlpha=1;
+ grad(g,edge,H,[[0,'#21345225'],[.18,'#0b192799'],[.39,'#07131bf1'],[.58,'#06101b'],[1,'#050d18']]);
+ for(let n=0;n<65;n++){g.fillStyle='rgba(255,201,107,'+rnd()*.52+')';g.fillRect(.706*W+(rnd()-.5)*S*66,edge+(rnd()**1.5)*W*.12,2+rnd()*5*S,S*.75)}
+ g.restore();
+}
+function pick(i){
+ let old=selected;selected=i;comparing=false;all.forEach((b,n)=>b.setAttribute('aria-pressed',i===n));
+ let s=all[i].textContent.trim();
+ const cue='按住星空对照'+(i===0?'土星':'月球');$('.foot').textContent=cue+' · 不计星环';pad.setAttribute('aria-label',cue+'，松开还原');
+ $('#planet').textContent=s;$('#ratio').innerHTML=i===0?'视直径约 <em>0.52°</em>':'视直径约为月球的 <em>'+factor(i).toFixed(1)+'</em> 倍';
+ $('#math').textContent=s+'平均半径 '+R[i].toLocaleString('en-US')+' 公里，视直径约 '+angle(i).toFixed(2)+'°。月球的视直径约 0.52°。';
+ draw(i);
+ if(old!==i&&!matchMedia('(prefers-reduced-motion: reduce)').matches)c.animate([{opacity:.66},{opacity:1}],{duration:300,easing:'ease-out'})
+}
+all.forEach((b,i)=>b.onclick=()=>pick(i));
+$('#info').onclick=()=>$('#about').showModal();
+$('#return').onclick=()=>$('#about').close();
+let comparing=false;
+function compare(){
+ if(comparing)return;comparing=true;
+ const compareTo=selected===0?2:0;draw(compareTo);
+ const r=W*.278*angle(selected)/angle(2),x=W*.49,y=H*.398+W*.023;
+ g.save();g.strokeStyle='#fff6d5d6';g.lineWidth=1.8*S;g.beginPath();g.setLineDash([5*S,5*S]);g.arc(x,y,r,0,TAU);g.stroke();g.restore();
+ $('#planet').textContent=all[compareTo].textContent.trim();
+ $('.foot').textContent='松开恢复 · 不计星环';
+ $('#ratio').textContent='虚线为'+all[selected].textContent.trim()+'的轮廓';
+}
+function endCompare(){if(!comparing)return;comparing=false;pick(selected)}
+let pad=$('#compare');
+pad.onpointerdown=e=>{if(!e.isPrimary||e.button!==0)return;pad.setPointerCapture(e.pointerId);compare()};
+pad.onpointercancel=pad.onpointerup=pad.onlostpointercapture=pad.onblur=endCompare;
+pad.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();compare()}};
+pad.onkeyup=endCompare;
+pad.onclick=e=>{if(!e.detail&&!comparing){compare();setTimeout(endCompare,1300)}};
+pad.oncontextmenu=e=>e.preventDefault();
+document.addEventListener('visibilitychange',endCompare);
+window.addEventListener('blur',endCompare);
+let lastW=0,lastH=0;
+function fit(){if(!board.clientWidth||!board.clientHeight)return;if(lastW!==board.clientWidth||lastH!==board.clientHeight){lastW=board.clientWidth;lastH=board.clientHeight;build();pick(selected)}}
+new ResizeObserver(fit).observe(board);fit();
+</script></body></html>

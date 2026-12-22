@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>日用巧思 · 柜子能立起来吗？</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6eacf;color:#17223a;font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;display:grid;place-items:center;height:100vh;height:100dvh}
+main{width:min(100vw,66.667vh);height:min(100vh,216vw);width:min(100vw,66.667dvh);height:min(100dvh,216vw);container-type:size}
+#card{height:100%;display:flex;flex-direction:column;background:#fff4da;overflow:hidden}
+header{position:relative;padding:5.7cqw 6.4cqw 3cqw;background:linear-gradient(125deg,#fff3cf,#fcf0cf 72%,#f7e9c6)}
+strong{font-size:clamp(11px,3.4cqw,16px);font-weight:760;letter-spacing:1px;line-height:1.25;display:block}
+h1{font-size:8.2cqw;letter-spacing:-.029em;line-height:1.16;font-weight:950;margin:4cqw 0 0}
+button,input{color:inherit;border:0;appearance:none;background:none;font:inherit;padding:0;cursor:pointer}button{touch-action:manipulation}
+button:focus-visible,input:focus-visible{outline:2px solid #dc4f24;outline-offset:2px}
+#reset{position:absolute;top:3.2cqw;right:4.2cqw;width:10.5cqw;height:10.5cqw;display:grid;place-items:center}
+#reset svg{width:5.6cqw}
+#scene{flex:1 1 auto;min-height:0;position:relative;isolation:isolate;background:#f5e3b9}
+#scene>svg{position:absolute;width:100%;height:100%;inset:0;display:block}
+footer{padding:4.1cqw 6.4cqw 4cqw;background:linear-gradient(#fff7e4,#fff4da);position:relative}
+#readout{font-size:clamp(12px,4.3cqw,21px);font-weight:800;line-height:1.35;letter-spacing:-.015em;margin:0;min-height:5.8cqw;display:flex;align-items:center;justify-content:space-between}
+#readout b{font-size:max(10px,3.2cqw);line-height:1.35;letter-spacing:0;color:#686454;font-weight:550}
+#readout.fail span{color:#b63413}#readout.pass span{color:#006949}
+#fields{display:flex;gap:2cqw;margin:3.2cqw 0 4cqw}
+label{flex:1;min-width:0;text-align:center;position:relative;font-size:clamp(11px,3.2cqw,16px);font-weight:620;line-height:1.4;color:#574e3e}
+label small{font-size:.94em;font-weight:500;color:#726854}
+input{display:block;width:100%;margin-top:1.1cqw;border:1px solid #cfc3a8;border-radius:2.5cqw;background:#fffcf4;text-align:center;font:700 max(16px,5.8cqw)/1.3 Arial,sans-serif;color:#12243a;cursor:text;height:11.2cqw;min-height:32px;appearance:textfield}
+input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{appearance:none}
+input:invalid{border-color:#bb3e13}
+#go{height:12.8cqw;min-height:36px;width:100%;display:flex;align-items:center;justify-content:center;gap:2cqw;background:#153bd4;color:#fff;border-radius:100px;font-size:max(14px,4.4cqw);font-weight:760;letter-spacing:.04em}
+#go:active{background:#0829a8}#go:disabled{background:#6b707a;cursor:default}
+#go svg{width:5.1cqw}
+#note{font-size:max(10px,3.05cqw);text-align:center;line-height:1.25;margin:2.55cqw -4cqw 0;color:#6f6148}
+@container (max-aspect-ratio: 1/2){footer{padding-block:5.3cqw} #fields{margin:4.6cqw 0} input{height:12.6cqw}}
+@container (min-aspect-ratio: 3/5){footer{padding-block:2.5cqw} #fields{margin:1.9cqw 0 2.25cqw}#note{margin-top:1.65cqw}header{padding-bottom:1.6cqw}}
+</style>
+<main>
+<article id="card">
+<header>
+<strong>04 &nbsp;/&nbsp; 日用巧思</strong>
+<button id="reset" aria-label="恢复示例尺寸" title="恢复示例尺寸"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M4 10a8 8 0 1 1 .4 5.5M4 4.5V10h5.5"/></svg></button>
+<h1>柜子能立起来吗？</h1></header>
+<div id="scene">
+<svg id="room" viewBox="0 0 400 400" role="img" aria-label="蓝色双门柜绕底边旋转，橙色轨迹标出顶角经过的高度" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="wall" x1="0" x2=".94" y1="0" y2=".7"><stop stop-color="#ffecb9"/><stop offset=".48" stop-color="#f7dca1"/><stop offset="1" stop-color="#dbb47c"/></linearGradient>
+ <linearGradient id="window" x1="0" x2=".97" y1="0" y2=".76"><stop stop-color="#fffee3"/><stop offset="1" stop-color="#ffefc5"/></linearGradient>
+ <linearGradient id="roof" x2="0" y2="1"><stop stop-color="#b68546" stop-opacity=".39"/><stop offset="1" stop-color="#b88847" stop-opacity="0"/></linearGradient>
+ <linearGradient id="wood" x1="0" x2=".87" y1="0" y2=".45"><stop stop-color="#fae1ad"/><stop offset=".4" stop-color="#e5b676"/><stop offset="1" stop-color="#c98a4c"/></linearGradient>
+ <linearGradient id="paint" x2=".97" y2=".5"><stop stop-color="#518bf9"/><stop offset=".21" stop-color="#3168f7"/><stop offset=".77" stop-color="#143ddd"/><stop offset="1" stop-color="#0a2cbb"/></linearGradient>
+ <linearGradient id="side" x1="0" y1="0" x2="1" y2=".36"><stop stop-color="#1d44be"/><stop offset=".54" stop-color="#0c27a8"/><stop offset="1" stop-color="#061d80"/></linearGradient>
+ <linearGradient id="cut" x1="0" x2=".8" y1="0" y2=".82"><stop stop-color="#000f64"/><stop offset=".45" stop-color="#183cc7"/><stop offset="1" stop-color="#2657e8"/></linearGradient>
+ <linearGradient id="metal" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#37241b"/><stop offset=".35" stop-color="#f9d88c"/><stop offset=".7" stop-color="#bb702d"/><stop offset="1" stop-color="#533510"/></linearGradient>
+ <pattern id="flute" width="4.4" height="12" patternUnits="userSpaceOnUse"><rect width="4.4" height="12" fill="#173dd5"/><path d="M1 0V12" stroke="#092895" stroke-width="2"/><path d="M2.3 0V12" stroke="#5482f5" stroke-width=".85"/></pattern>
+ <pattern id="grain" width="53" height="59" patternUnits="userSpaceOnUse"><path d="M1 6h32m-6 1h18M5 10h17M35 23h11m-23 1h16M2 22h12M7 36h42M6 37h20M5 53h31M18 55h30" stroke="#82470d" stroke-opacity=".16" stroke-width=".64"/></pattern>
+ <filter id="blur"><feGaussianBlur stdDeviation="6"/></filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="1.7"/></filter>
+ <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".86" numOctaves="2" stitchTiles="stitch"/></filter>
+ <g id="door">
+   <rect width="53" height="254" rx="1" fill="url(#paint)" stroke="#00146d"/>
+   <path d="M1 251V1H52" fill="none" stroke="#7faaFF" stroke-width="1"/>
+   <path d="M2 253H52V1" fill="none" stroke="#061d85" stroke-width="1.5"/>
+   <path d="M6 173V24A18 18 0 0 1 42 24V173Z" fill="url(#flute)" stroke="#092189" stroke-width="2"/>
+   <path d="M5 174H43V24" fill="none" stroke="#75a0ff" stroke-width="1"/>
+   <rect x="6" y="181" width="36" height="65" rx="1" fill="url(#cut)" stroke="#0f2998" stroke-width="2"/>
+   <path d="M5 247H43V181" fill="none" stroke="#6792f4"/>
+   <rect x="45.5" y="132" width="5.1" height="30" rx="2.2" fill="#041050"/>
+   <rect x="45" y="129" width="4.4" height="30.5" rx="1.9" fill="url(#metal)" stroke="#493e1c" stroke-width=".65"/>
+   <path d="M46 132V156" stroke="#fff7bd" stroke-width="1"/>
+ </g>
+ <g id="face">
+   <rect width="112" height="280" rx="1.2" fill="#001d91"/>
+   <path d="M0 0H112V7H0zM0 261H112V267H0z" fill="url(#paint)"/>
+   <path d="M0 1H112M0 263H112M.8 1V267" stroke="#75b1ff" stroke-width="1" fill="none"/>
+   <use href="#door" x="2.4" y="7"/><use href="#door" transform="translate(109.6 7) scale(-1 1)"/>
+   <path d="M0 45L112 3V63L0 116ZM0 129L112 77V90L0 146Z" fill="#cbe8ff" opacity=".105"/>
+   <path d="M1 267H111V279H1z" fill="#09248d"/>
+   <path d="M0 276H112V280H0z" fill="#1136bf"/>
+   <path d="M0 276H112" stroke="#4a79fa"/>
+ </g>
+ <g id="end">
+   <rect width="60" height="280" fill="url(#side)" stroke="#092186" stroke-width=".6"/>
+   <path d="M0 0H60V5H0zM0 263H60V267H0zM0 276H60V280H0z" fill="#11309f"/>
+   <path d="M0 1H60M0 263H60M0 276H60M1.5 0V267" stroke="#4870e4" stroke-width=".9" fill="none"/>
+   <path d="M0 6H60M0 267H60M0 275H60M4 0V263M58 0V280" fill="none" stroke="#071b78" stroke-width="1"/>
+   <rect x="9" y="14" width="44" height="241" stroke="#062091" fill="none" stroke-width="1.2"/>
+   <path d="M9.6 255H53.6V14M10 253V15H52" fill="none" stroke="#3760d7" stroke-width=".62"/>
+   <path d="M0 0H60V60L0 142Z" fill="#81bfff" opacity=".05"/>
+ </g>
+</defs>
+<g id="environment"></g>
+<g id="motion"></g>
+<g id="annotations"></g>
+</svg>
+</div>
+<footer>
+ <div id="readout" role="status" aria-live="polite"><span> </span><b></b></div>
+ <div id="fields">
+  <label>柜高 <small>厘米</small><input id="tall" type="number" min="10" max="999" step="0.1" value="240" inputmode="decimal" required></label>
+  <label>柜深 <small>厘米</small><input id="deep" type="number" min="10" max="999" step="0.1" value="60" inputmode="decimal" required></label>
+  <label>净高 <small>厘米</small><input id="clearance" type="number" min="10" max="999" step="0.1" value="245" inputmode="decimal" required></label>
+ </div>
+ <button id="go"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17C3 7 11 2 20 6M15 2l5 4-5 4M4 21H21"/></svg><span>试着立起来</span></button>
+ <p id="note">仅估算理想净空，未计操作余量和障碍物</p>
+</footer>
+</article>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const room=$('room'),scene=$('scene'),reset=$('reset'),go=$('go'),out=$('readout'),fields=Array.from(document.querySelectorAll('input'));
+const rad=Math.PI/180, arcColor='#b83a15', text='#252b3b';
+let H=240,D=60,C=245,R=0,peak=0,angle=0,w=400,h=400,y,s,skew,raf=0,done=false,busy=false,valid=true;
+const show=(a,b='',k='')=>{out.children[0].textContent=a;out.children[1].textContent=b;out.className=k};
+function prepare(){
+ h=400*scene.clientHeight/Math.max(1,scene.clientWidth);
+ room.setAttribute('viewBox','0 0 400 '+h);
+ y=h*.888;s=(y-31)/Math.max(C,R);
+ skew=Math.min(.77,236/(s*R));
+ const edge=y-C*s,board=y-22;
+ let lines='';
+ for(let i=-200;i<580;i+=67)lines+='<path d="M'+i+' '+board+'l'+((i-180)*.43)+' '+(h-board)+'" />';
+ $('environment').innerHTML='<rect width="400" height="'+h+'" fill="url(#wall)"/>'+
+ '<path fill="url(#window)" d="M-10 40L145 -10H258L-10 124ZM-10 139L280 -10H450L-10 225ZM-10 247L400 42V104L-10 311Z" opacity=".66" filter="url(#soft)"/>'+
+ '<path fill="#ffecc0" d="M0 0H400V'+edge+'H0Z"/>'+
+ '<path d="M0 '+edge+'H400" stroke="#cb995b" stroke-width="1.6"/>'+
+ '<rect width="400" y="'+edge+'" height="26" fill="url(#roof)"/>'+
+ '<path fill="#fff3d4" d="M0 '+(board-14)+'H400v15H0Z"/><path d="M0 '+(board-13)+'H400M0 '+(board-4)+'H400" stroke="#d4ae75" stroke-width="1.8"/>'+
+ '<rect y="'+board+'" width="400" height="'+(h-board)+'" fill="url(#wood)"/>'+
+ '<rect y="'+board+'" width="400" height="'+(h-board)+'" fill="url(#grain)"/>'+
+ '<g stroke="#93541a" stroke-width=".9" opacity=".56"><path d="M0 '+board+'H400M0 '+(board+13)+'H400M0 '+(board+35)+'H400M0 '+(board+65)+'H400"/><g id="floorJoints">'+lines+'</g></g>'+
+ '<path fill="#ffefc0" d="M0 '+board+'H127L230 '+h+'H0Z" opacity=".58" filter="url(#soft)"/>'+
+ '<rect width="400" height="'+h+'" filter="url(#paper)" opacity=".085"/>';
+}
+function draw(a){
+ angle=a;
+ const c=Math.cos(a),m=Math.sin(a),u=s*skew,wx=u*H*c,wy=-s*H*m,dx=-u*D*m,dy=-s*D*c;
+ const width=Math.max(10,Math.min(117,H*s*.366));
+ const x=182-(wx+dx-width)/2;
+ const tx=x+wx+dx,ty=y+wy+dy,edge=y-C*s;
+ const matrix=(X,Y,XX,YY,Ox,Oy)=>'matrix('+[X,Y,XX,YY,Ox,Oy].join(' ')+')';
+ const side=matrix(-dx/60,-dy/60,-wx/280,-wy/280,tx,ty);
+ const front=matrix(width/112,0,-wx/280,-wy/280,tx-width,ty);
+ const hit=ty<edge+.01;
+ const shadowX=(tx+x-width)/2;
+ const alpha=Math.min(1,Math.pow(m,2)*.8+.15);
+ $('floorJoints').setAttribute('transform','translate('+(x-182)+' 0)');
+ $('motion').innerHTML='<ellipse cx="'+(shadowX+43)+'" cy="'+(y+3)+'" rx="'+(width*.86+wx*.28)+'" ry="10" fill="#482813" opacity=".42" filter="url(#blur)"/>'+
+ '<path d="M'+(x-width)+' '+y+'l'+width+' 0 '+(wx+90)+' -15 -'+width+' 0Z" fill="#7c4b1c" opacity=".28" filter="url(#soft)"/>'+
+ '<path fill="#071857" d="M'+x+' '+y+'h-'+width+'l'+dx+' '+dy+'h'+width+'Z"/>'+
+ '<use href="#face" transform="'+front+'"/><use href="#end" transform="'+side+'"/>'+
+ '<path d="M'+(x-width)+' '+(y+.5)+'H'+x+'" stroke="#422918" stroke-opacity="'+alpha+'" stroke-width="1.8"/>';
+ const extra=Math.min(14*rad,Math.atan2(D,H));
+ const arcA=Math.min(peak,a),arcB=done&&a>peak?a:Math.min(Math.PI/2,peak+extra);
+ const point=t=>[x+u*R*Math.cos(t+Math.atan2(D,H)),y-s*R*Math.sin(t+Math.atan2(D,H))].join(' ');
+ const dim='M356 '+edge+'H376M366 '+edge+'V'+y+'M356 '+y+'H376';
+ const cy=Math.min((edge+y)/2,h-53);
+ const mark=hit&&done?'#e3320d':arcColor;
+ const labelY=Math.max(16,Math.min(y-12,y-R*s-11));
+ const dash=done?'<path d="M'+(Math.max(8,x-58))+' '+(y-s*R)+'H'+(Math.min(349,x+58))+'" stroke="'+mark+'" stroke-width="2" stroke-dasharray="4 3"/>':'';
+ $('annotations').innerHTML='<path d="M'+point(arcA)+'A '+u*R+' '+s*R+' 0 0 0 '+point(arcB)+'" fill="none" stroke="'+arcColor+'" stroke-width="2" stroke-dasharray="5 5"/>'+
+ '<path d="M'+x+' '+y+'L'+tx+' '+ty+'" stroke="#d5f5ff" stroke-width="1.5" stroke-dasharray="4 4" opacity=".97"/>'+
+ '<circle cx="'+x+'" cy="'+y+'" r="4.5" fill="#243469" stroke="#fffded" stroke-width="2"/>'+dash+
+ '<circle cx="'+tx+'" cy="'+ty+'" r="'+(hit?'11':'7')+'" fill="'+mark+'" opacity=".25"/>'+
+ '<circle cx="'+tx+'" cy="'+ty+'" r="5.3" fill="#ef5429" stroke="#fff7d8" stroke-width="2.1"/>'+
+ '<g fill="none" stroke="'+text+'" stroke-width="1.5"><path d="'+dim+'"/></g>'+
+ '<g transform="translate(366 '+cy+') rotate(-90)"><rect x="-49" y="-13" width="98" height="26" rx="13" fill="#fff2ce"/><text y="5" font-size="15" fill="'+text+'" font-weight="700" text-anchor="middle">净高 '+C+'</text></g>'+
+ (done?'<g transform="translate('+Math.max(99,Math.min(x,281))+' '+labelY+')"><text font-size="15" text-anchor="middle" fill="'+mark+'" font-weight="800">旋转需约 '+R.toFixed(1)+' 厘米</text></g>':'')+
+ '<g transform="translate(18 '+(h-10)+')"><text fill="#533317" font-size="14" font-weight="650">倾角 '+Math.round(a/rad)+'°</text></g>';
+}
+function render(){
+ cancelAnimationFrame(raf);busy=done=false;
+ valid=fields.every(f=>f.validity.valid);
+ go.disabled=!valid;go.lastElementChild.textContent='试着立起来';
+ if(!valid){show('请输入 10–999 厘米','最多一位小数','fail');return}
+ [H,D,C]=fields.map(f=>f.valueAsNumber);
+ R=Math.hypot(H,D);peak=Math.atan2(H,D);
+ const margin=Math.round((C-H)*10)/10;
+ show(margin===0?'柜高与净高相等':margin>0?'直立时还剩 '+margin+' 厘米':'柜子比净高多 '+(-margin)+' 厘米','点数字可改');
+ prepare();draw(Math.min(49*rad,peak*.71,C>D?Math.max(0,Math.asin(Math.min(C/R,1))-Math.atan2(D,H))*.82:0));
+}
+function finish(){
+ cancelAnimationFrame(raf);done=true;busy=false;
+ const diff=C-R,miss=diff< -1e-7;
+ const finalA=miss?Math.max(0,Math.asin(C/R)-Math.atan2(D,H)):Math.abs(diff)<1e-7?peak:Math.PI/2;
+ draw(finalA);go.lastElementChild.textContent='再试一次';
+ const num=Math.abs(diff)<.05?'不足 0.1':Math.abs(diff).toFixed(1);
+ if(Math.abs(diff)<1e-7)show('刚好触顶','余量为 0','fail');
+ else if(C<D)show('平放就已超高','柜深超过净高','fail');
+ else if(miss)show('会卡住，差 '+num+' 厘米',Math.round(finalA/rad)+'° 时触顶','fail');
+ else show('能立起，余 '+num+' 厘米','理想净空','pass');
+}
+function lift(){
+ if(!valid)return;
+ if(busy||matchMedia('(prefers-reduced-motion: reduce)').matches||C<=D){finish();return}
+ busy=true;done=false;go.lastElementChild.textContent='直接看结果';show('看橙色顶角的轨迹','侧面旋转');
+ const t0=performance.now(),end=Math.abs(C-R)<1e-7?peak:C<R?Math.asin(C/R)-Math.atan2(D,H):Math.PI/2;
+ function tick(t){
+  let p=Math.min(1,Math.max(0,(t-t0)/1950));
+  if(p===1){finish();return}
+  draw(end*(1-Math.cos(Math.PI*p))/2);raf=requestAnimationFrame(tick);
+ }
+ draw(0);raf=requestAnimationFrame(tick);
+}
+fields.forEach(f=>{f.addEventListener('input',render);f.addEventListener('focus',()=>f.select());f.addEventListener('keydown',e=>{if(e.key==='Enter'){f.blur();lift()}})});
+reset.onclick=()=>{fields.forEach(f=>f.value=f.defaultValue);render()};
+go.onclick=lift;
+new ResizeObserver(()=>{prepare();draw(angle)}).observe(scene);
+render();
+})();
+</script>
+</html>
