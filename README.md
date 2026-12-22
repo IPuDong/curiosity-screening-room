@@ -1,8 +1,8 @@
-# 好奇心放映室 · 上线候选版
+# 格物志 · 上线候选版
 
 **[终审说明](./final/README.md)　·　[下载四卡待发布包](./release.zip?raw=true)　·　[05 前后对照与实测](./final/QA.md)　·　[文件校验](./final/hashes.json)**
 
-本轮只调整 05 的腰带三星距离、倒带、短屏适配与凭证编号。01～04 与 [994238f](https://github.com/IPuDong/curiosity-screening-room/tree/994238f7682d740f50807ae739ab65394ccac67d) 完全相同。尚未提交抖音。
+系列定名《格物志》，首页和星光凭证已同步更名。相较五卡合审版，另调整了 05 的腰带三星距离、倒带、短屏适配与凭证编号。01～04 与 [994238f](https://github.com/IPuDong/curiosity-screening-room/tree/994238f7682d740f50807ae739ab65394ccac67d) 完全相同。尚未提交抖音。
 
 | 排期 | 独立文件 | 终审重点 |
 | --- | --- | --- |

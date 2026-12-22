@@ -169,7 +169,7 @@
       "w": 375,
       "h": 667,
       "reduce": false,
-      "readyMs": 277,
+      "readyMs": 565,
       "test": "猜 12、揭晓、重猜"
     },
     {
@@ -217,9 +217,9 @@
       "h": 667,
       "reduce": false,
       "jumpMs": 313,
-      "pausedValue": "50",
+      "pausedValue": "48",
       "drag": "约 760",
-      "autoMs": 6004
+      "autoMs": 6001
     },
     {
       "id": "05",
@@ -234,7 +234,7 @@
       "w": 390,
       "h": 844,
       "reduce": false,
-      "readyMs": 95,
+      "readyMs": 128,
       "test": "猜 12、揭晓、重猜"
     },
     {
@@ -281,10 +281,10 @@
       "w": 390,
       "h": 844,
       "reduce": false,
-      "jumpMs": 307,
-      "pausedValue": "49",
+      "jumpMs": 325,
+      "pausedValue": "51",
       "drag": "约 760",
-      "autoMs": 6006
+      "autoMs": 6001
     },
     {
       "id": "05",
@@ -299,7 +299,7 @@
       "w": 1292,
       "h": 938,
       "reduce": false,
-      "readyMs": 98,
+      "readyMs": 177,
       "test": "猜 12、揭晓、重猜"
     },
     {
@@ -346,10 +346,10 @@
       "w": 1292,
       "h": 938,
       "reduce": false,
-      "jumpMs": 304,
-      "pausedValue": "47",
+      "jumpMs": 325,
+      "pausedValue": "49",
       "drag": "约 760",
-      "autoMs": 6007
+      "autoMs": 6005
     },
     {
       "id": "05",

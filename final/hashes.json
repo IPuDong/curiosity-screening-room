@@ -27,13 +27,13 @@
     },
     "05.html": {
       "baseline": "ece9cb2d97fcfad7c9d777f5c9e43246b8e0a1d01bf86ba1d398e9da6ad1631b",
-      "candidate": "d0e7514a360a765002a1ce31fdfc3083b9e6162a7d6c8f0a89fd6a0a89d08052",
+      "candidate": "440a1098d2d59eb4e1ab1a570b75118ab020b508ae4ea8c167cf4733e923aac0",
       "identical": false,
-      "embedded": "d0e7514a360a765002a1ce31fdfc3083b9e6162a7d6c8f0a89fd6a0a89d08052"
+      "embedded": "440a1098d2d59eb4e1ab1a570b75118ab020b508ae4ea8c167cf4733e923aac0"
     },
     "index.html": {
       "baseline": "5db066c204d0b2151a4c3b49326d36e2686770a5a5e216b519091f0db0d0b7eb",
-      "candidate": "06b869d2ab0395ea71a3d989f5808b611481be35819f51bf8e375fbc16867b0b",
+      "candidate": "68ab6dd354ac3ed32975da9b1cbf758bf80320aad68b63534484dcc6da368183",
       "identical": false
     }
   }
