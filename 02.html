@@ -1,135 +1,139 @@
 <!doctype html>
-<html lang="zh-CN">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>哪家工厂更靠谱？｜直觉盲区</title>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>哪个外卖站更准时？｜直觉盲区</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;height:100%;background:#ff5737}body{color:#191813;display:grid;place-items:center;font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;font-variant-numeric:tabular-nums}
-main{width:min(100vw,66.67svh,520px);height:min(100svh,215vw,1118px);container-type:size;position:relative;--ink:#191813;--paper:#fff5df;--red:#ff5737}
-article{position:absolute;inset:0;padding:5.7cqw 6.4cqw 4.3cqw;display:flex;flex-direction:column}
-header{display:flex;align-items:center;justify-content:space-between;font-size:clamp(11px,3.4cqw,15px);font-weight:800;line-height:1.25;letter-spacing:1px;white-space:pre}
-.eye{width:7.1cqw;height:4.4cqw;overflow:visible}
-h1,h2,p,figure{margin:0}h1{margin:4cqw 0 0;font-size:8.32cqw;white-space:nowrap;letter-spacing:-.31cqw;line-height:1.25;font-weight:1000;-webkit-text-stroke:.12cqw}
-#scene{display:flex;flex-direction:column;min-height:0;flex:1}section{display:flex;flex-direction:column;min-height:0;flex:1}section[hidden],button[hidden]{display:none}
-figure{display:flex;justify-content:center;align-items:center;min-height:0;flex:1;margin:0 -6.4cqw}figure svg{height:100%;width:100%;overflow:visible;max-height:91cqw}
-.info{display:flex;justify-content:space-between;align-items:center;border-bottom:.48cqw solid;font-size:clamp(10px,3.38cqw,18px);font-weight:800;padding-bottom:1.55cqw;line-height:1.4}
-.info span:last-child{font-weight:600}
-.pair{display:grid;grid-template-columns:1fr 1fr;position:relative;gap:3.2cqw}
-.pair>div{display:flex;flex-direction:column;align-items:flex-start}
-.numline{padding-top:2.9cqw;padding-bottom:1.25cqw}
-.numline::before{content:'';position:absolute;left:50%;top:16%;bottom:9%;border-left:.35cqw solid var(--ink)}
-.numline>div+div{padding-left:2.3cqw}
-.label{font-size:clamp(11px,3.9cqw,21px);font-weight:850;line-height:1.25}
-.value{font:900 16.1cqw/.99 Arial,sans-serif;letter-spacing:-1.1cqw;display:flex;align-items:baseline;text-indent:-.7cqw}
-.value span{font-size:8.95cqw;letter-spacing:-.6cqw;margin-left:1.07cqw}
-.ask{font-size:clamp(11px,4.25cqw,22px);font-weight:800;margin:2.7cqh 0 1.75cqh;line-height:1.45;letter-spacing:-.08cqw}
-button{appearance:none;border:0;cursor:pointer;background:var(--ink);color:var(--paper);line-height:1.2;font-family:inherit;font-weight:800;font-size:clamp(13px,4.3cqw,23px);min-height:max(42px,13.2cqw);padding:0 4.7cqw;display:flex;gap:1.7cqw;align-items:center;justify-content:space-between;touch-action:manipulation;transition:transform .15s ease;border-radius:1.45cqw}
-button.white{background:var(--paper);color:var(--ink)}button svg{width:5.3cqw;height:5.3cqw;flex:none}
-button:active{transform:scale(.97)}button:focus-visible{outline:.68cqw solid var(--paper);outline-offset:.9cqw}button.white:focus-visible{outline-color:var(--ink)}
-footer{font-size:clamp(10px,2.82cqw,15px);font-weight:600;letter-spacing:.02em;text-align:center;line-height:1.35;margin-top:2.6cqw}
-#result{padding-top:3.7cqh;justify-content:space-between}
-.lead{display:flex;align-items:center;justify-content:space-between;gap:1.5cqw;padding-bottom:1.9cqw;border-bottom:.5cqw solid}
-.lead h2{margin:0;font-size:clamp(14px,5.35cqw,29px);letter-spacing:-.14cqw;line-height:1.25;font-weight:950}
-#chosen{font-weight:700;font-size:clamp(10px,3.25cqw,18px)}
-#result .numline{padding-top:2cqw}
-#result .value{font-size:13.8cqw}
-#result .value span{font-size:8cqw}
-.chart{display:flex;flex-direction:column;gap:2.7cqh}
-.bars{display:flex;gap:3.2cqw;flex-direction:column}
-.track{display:grid;grid-template-columns:repeat(10,1fr);gap:.82cqw;align-items:end}
-.parcel{aspect-ratio:1/1.24;perspective:15cqw;min-width:0;border-radius:.45cqw}
-.crate{display:block;position:relative;transform-style:preserve-3d;height:100%;transition:transform .6s cubic-bezier(.22,.85,.24,1) var(--lag)}
-.tile{position:absolute;inset:0;backface-visibility:hidden}
-.tile svg{width:100%;height:100%;display:block}
-.difficult .crate,.tile:last-child{transform:rotateY(180deg)}
-.legend{display:flex;gap:4cqw;align-items:center;font-weight:700;font-size:clamp(10px,3.3cqw,18px)}
-.legend i{height:2.65cqw;width:2.65cqw;background:var(--ink);display:inline-block;margin-right:1.25cqw}
+*{box-sizing:border-box}
+:root{--ink:#1c1914;--red:#ff5837;--paper:#fff5df}
+html,body{margin:0;height:100%;background:var(--red)}
+body{color:var(--ink);display:grid;place-items:center;font-family:"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(100%,65dvh,536px);height:100dvh;container-type:size;position:relative}
+article{position:absolute;inset:0;padding:1.6cqh 5.5cqw 1.8cqh;display:flex;flex-direction:column;font-size:clamp(12px,4cqw,18px)}
+button,input{appearance:none;min-height:44px;min-width:44px;cursor:pointer;touch-action:manipulation;outline-offset:2px;font:inherit;color:inherit;margin:0;padding:0;background:none;border:none}
+:focus-visible{outline:2px solid var(--paper)}
+h1,h2,p,figure{margin:0}
+header,.line,.legend,.stat,.actions,.row,.toolbar{display:flex;align-items:center;justify-content:space-between;gap:6px}
+header{font-size:clamp(12px,3.9cqw,17px);font-weight:750;letter-spacing:.05em;height:44px}
+#eye{display:grid;place-items:center;flex:none}
+.eye{width:28px;height:20px}
+h1{line-height:1.21;font-weight:900;font-size:min(8.9cqw,5.25cqh);letter-spacing:-.03em}
+section{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:space-evenly}
+[hidden]{display:none!important}
+figure{flex:1;min-height:0;padding-block:1cqh}
+figure svg{width:100%;height:100%;display:block}
+.line,.legend,footer{font-size:clamp(12px,3.52cqw,16px);font-weight:600}
+.line{padding-bottom:1.1cqh;border-bottom:1px solid}
+.stat{padding:1.7cqh 0;align-items:stretch;gap:0}
+.stat>div{width:50%;font-weight:bold;display:flex;flex-direction:column;gap:.5cqh}
+.stat>div+div{padding-left:4cqw;border-left:1px solid}
+strong{font:900 min(16cqw,9.8cqh)/.99 Arial,sans-serif;letter-spacing:-.06em}
+strong span{font-size:.57em;letter-spacing:-.04em}
+.ask{font-weight:750;margin-bottom:1.9cqh}
+.actions{gap:2.1cqw}
+.actions button,.solid{background:var(--ink);color:var(--paper);padding-inline:3.4cqw;border-radius:8px;font-weight:750;display:flex;align-items:center;justify-content:space-between;gap:4px;height:clamp(44px,7.25cqh,62px);flex:1}
+.actions .paper{background:var(--paper);color:var(--ink)}
+.actions svg{width:20px;height:20px}
+.actions .square{min-width:44px;flex:0 0 44px;justify-content:center;padding:0}
+footer{text-align:center;margin-top:1.55cqh;line-height:1.45}
+#lead{font-size:clamp(16px,5.55cqw,26px);line-height:1.3;letter-spacing:-.03em;margin-top:.6cqh}
+#result .stat{border-top:1px solid;padding:1cqh 0}
+#result strong{font-size:min(12.1cqw,6.55cqh);letter-spacing:-.058em}
+#result .stat b{font-size:clamp(12px,3.48cqw,16px);font-weight:700}
+.legend{justify-content:flex-start;gap:1.8cqw;line-height:1.3}
+.legend i{width:10px;height:10px;background:var(--ink);display:inline-block;margin-right:4px}
 .legend span:first-child i{background:var(--paper)}
-.legend span:last-child{margin-left:auto}
-.rowtext{display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:clamp(11px,3.78cqw,19px);margin:0 0 1cqw;line-height:1.4}
-.rowtext b{font-weight:900}
-.proof{display:grid;grid-template-columns:1fr 1.5fr 1.5fr;border-bottom:.37cqw solid var(--ink);align-items:center}
-.proof>*{padding:1.07cqw 0;border-top:.29cqw solid;text-align:right;line-height:1.33;font-size:clamp(11px,3.77cqw,20px);font-weight:800;white-space:nowrap}
-.proof .th{font-size:clamp(10px,3.15cqw,17px);font-weight:600}
-.proof>*:nth-child(3n+1){text-align:left}
-.proof small{font-size:clamp(10px,3.12cqw,16px);font-weight:500;margin-right:1.2cqw}
-.explain{font-size:clamp(11px,3.85cqw,20px);line-height:1.54;letter-spacing:-.04cqw;font-weight:600}
-.explain strong{font-weight:950}
-.actions{display:flex;gap:2cqw}
-.actions .wide{flex:1;white-space:nowrap;padding:0 3.8cqw}
-.actions .restart{padding:0;justify-content:center;width:max(42px,13.2cqw)}
-#result .restart svg{height:6cqw;width:6cqw}
-defs{pointer-events:none}
-@keyframes enter{from{transform:translateY(2cqw);opacity:.3}}
-@keyframes breathe{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
-@keyframes climb{0%{transform:translate(0,0);opacity:0}23%{opacity:1}78%{opacity:1}100%{transform:translate(-8px,-15px);opacity:0}}
-section[id="result"]:not([hidden]){animation:enter .31s both}
-.fume{animation:breathe 4.5s ease-in-out infinite}.spark{animation:climb 2.5s linear infinite}
-@media(prefers-reduced-motion:reduce){*,section:not([hidden]),.fume,.spark{transition:none!important;animation:none!important}}
-@container (aspect-ratio > 5/9){
- #result{padding-top:2.7cqh}.chart{gap:1.65cqh}.bars{gap:2.2cqw}
- .numline .value{font-size:14cqw}#result .numline .value{font-size:11.25cqw}
- .parcel{aspect-ratio:1/1.06}.proof>*{padding:.85cqw 0}
- .ask{margin:1.5cqh 0 1.2cqh}
- .bars>div{display:grid;grid-template-columns:10cqw 1fr;gap:1.5cqw;align-items:center}
- .bars .rowtext span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
- .bars .rowtext{margin:0}
- .explain{line-height:1.36}
- #result{padding-top:1.6cqh}
- .legend{line-height:1.2}
- footer{margin-top:1.9cqw;line-height:1.24}
- #result .numline{padding:1cqw 0}
- .proof>*{padding:.67cqw 0}
- .lead{padding-bottom:1.08cqw}
+.legend b{margin-left:auto;font-weight:500}
+.row{font-size:clamp(12px,3.8cqw,17px);line-height:1.4;margin:.5cqh 0}
+.track{display:grid;grid-template-columns:repeat(10,1fr);gap:.7cqw}
+.parcel{position:relative;height:min(8.9cqw,5.1cqh);perspective:120px}
+.crate{position:relative;height:100%;transform-style:preserve-3d;transition:transform .34s cubic-bezier(.22,.85,.24,1) var(--lag)}
+.tile,.part{display:block;position:absolute;inset:0;backface-visibility:hidden}
+.tile svg,.part svg{width:100%;height:100%;display:block}
+.tile:last-child,.difficult .crate{transform:rotateY(180deg)}
+.part{clip-path:inset(0 0 0 var(--slice,100%));color:var(--ink)}
+.mix{display:flex;flex-direction:column;padding:1.2cqh 3.6cqw .9cqh;background:var(--paper);border-radius:11px;line-height:1.4}
+.mix .line{border:0;padding:0}.line output{font:bold 1.19em Arial,sans-serif}
+input[type=range]{width:100%;height:44px;--pos:100%;background:transparent;accent-color:var(--ink);border-radius:4px;touch-action:pan-y}
+input::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:linear-gradient(to right,var(--ink) var(--pos),#d7c9ac var(--pos))}
+input::-webkit-slider-thumb{appearance:none;width:23px;height:23px;border-radius:50%;background:var(--red);border:2px solid var(--ink);margin-top:-9px}
+input::-moz-range-thumb{width:21px;height:21px;background:var(--red);border:2px solid;border-radius:50%}
+input::-moz-range-track{height:5px;background:#bba}
+#hint{font-size:clamp(12px,3.58cqw,16px);font-weight:600}
+#proof{width:100%;border-collapse:collapse;line-height:1.45;font-size:clamp(12px,3.55cqw,17px);margin-top:.65cqh}
+td,th{border-top:1px solid #cdbea4;padding:.36cqh 0;text-align:right;white-space:nowrap}
+td:first-child,th:first-child{text-align:left}
+#detail{flex:0 0 auto;min-width:65px;padding:0 8px;justify-content:center}
+#align{font-size:clamp(12px,3.64cqw,17px);padding-inline:4px;justify-content:center;white-space:nowrap;border-radius:25px}
+#take{font-size:clamp(13px,4.3cqw,19px);font-weight:800;letter-spacing:-.025em;line-height:1.35}
+#result:not([hidden])+footer{margin-top:0}
+dialog{color:var(--ink);background:var(--paper);max-width:min(92vw,440px);border:1px solid;border-radius:14px;padding:20px;line-height:1.65;font-size:clamp(14px,4cqw,18px)}
+dialog h2{font-size:1.22em}dialog p{margin:12px 0 18px}dialog button{width:100%;justify-content:center!important}
+dialog::backdrop{background:#21160f94}
+@keyframes turn{0%{background:var(--paper)}100%{background:transparent}}
+.cross strong{animation:turn .55s ease-out}
+@container (width > 420px){#detail{display:none}}
+@container (height < 630px){
+ article{padding-block:4px 6px;font-size:clamp(12px,3.9cqw,15px)}
+ #result{justify-content:space-evenly}
+ #result .stat{padding:.65cqh 0}
+ #result .stat>div{flex-direction:row;align-items:center;gap:2cqw}
+ #result .stat strong{font-size:5.55cqh}
+ #result .stat>div+div{padding-left:2.5cqw}
+ .mix{padding-block:5px}.row{margin:0}.parcel{height:4.6cqh}
+ #proof{line-height:1.25;margin-top:2px}td,th{padding:1px 0}
+ .actions{gap:5px}
+ #result #lead{margin-top:1px}
 }
-</style>
-</head>
-<body>
-<main>
+@container (width < 328px){#detail{min-width:46px;padding:0 4px}.actions{gap:5px}#align{padding:0;letter-spacing:-.02em}}
+@container (height < 590px){article:has(#proof:not([hidden])) h1{font-size:4.3cqh}.mix{line-height:1.24}#hint{font-size:12px}}
+@media (min-width:380px) and (max-width:420px) and (min-height:790px){
+ body{place-items:start;position:relative}
+ main{width:calc(100% - 54px);height:calc(100dvh - 120px)}
+ body:after{content:"02    /    近单与远单";position:absolute;right:20px;top:40%;writing-mode:vertical-rl;letter-spacing:.19em;font-size:12px;font-weight:bold;border-top:1px solid;padding-top:15px}
+ dialog{margin:auto auto 28vh 12px;width:calc(100vw - 82px)}
+}
+.paused *{animation-play-state:paused!important;transition:none!important}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important;transition:none!important}}
+</style></head><body><main>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0" xmlns="http://www.w3.org/2000/svg"><defs>
 <path id="arrow" d="M3 12h18m-8-8 8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.5"/>
 <g id="box" stroke="var(--ink)" stroke-width="1.3" stroke-linejoin="round"><path d="M1.2 6.4 15 1l13.8 5.4v20L15 32 1.2 26.4Z" fill="currentColor"/><path d="m1.2 6.4 13.8 5.5 13.8-5.5M15 11.9V32" fill="none" stroke="var(--red)"/><path d="m5.5 4.8 4-1.6 13.7 5.5v7.5l-3.9 1.6v-7.6Z" fill="var(--red)" stroke="none"/><path stroke="var(--red)" d="m4.2 20 7 2.8m-7 .4 5 2"/></g>
 </defs></svg>
 <article>
-<header><span>02  /  直觉盲区</span><svg class="eye" viewBox="0 0 34 20" aria-hidden="true"><path d="M0 10Q17 -9 34 10Q17 29 0 10Z" fill="currentColor"/><circle cx="17" cy="10" r="7" fill="var(--paper)"/><circle cx="19" cy="9" r="4.7" fill="currentColor"/></svg></header>
-<h1>哪家工厂更靠谱？</h1>
-<div id="scene">
+<header><span>02　/　直觉盲区</span><button id="eye" aria-label="什么是辛普森悖论"><svg class="eye" viewBox="0 0 34 20" aria-hidden="true"><path d="M0 10Q17 -9 34 10Q17 29 0 10Z" fill="currentColor"/><circle cx="17" cy="10" r="7" fill="var(--paper)"/><circle cx="19" cy="9" r="4.7" fill="currentColor"/></svg></button></header>
+<h1>哪个外卖站更准时？</h1>
 <section id="question">
-<figure aria-hidden="true"><svg viewBox="0 0 400 334" id="factory" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round"></svg></figure>
-<div class="info"><span>上批订单合格率</span><span>两厂各接了 100 单</span></div>
-<div class="pair numline">
-<div><div class="label">甲厂</div><div class="value">87<span>%</span></div></div>
-<div><div class="label">乙厂</div><div class="value">73<span>%</span></div></div>
-</div>
-<p class="ask">下批订单难易各半，你会选谁？</p>
-<div class="pair">
-<button class="white" data-choice="甲">选甲厂<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></button>
-<button data-choice="乙">选乙厂<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></button>
-</div>
+<figure aria-hidden="true"><svg viewBox="0 0 400 320" id="station" xmlns="http://www.w3.org/2000/svg" stroke-linejoin="round" stroke-linecap="round"></svg></figure>
+<div class="line"><span>上周准时率</span><span>每站各送 100 单</span></div>
+<div class="stat"><div>甲站<strong>87<span>%</span></strong></div><div>乙站<strong>73<span>%</span></strong></div></div>
+<p class="ask">午饭要送到同一栋楼，你选哪站？</p>
+<div class="actions">
+<button class="paper" data-choice="甲">选甲站<svg viewBox="0 0 24 24"><use href="#arrow"/></svg></button>
+<button data-choice="乙">选乙站<svg viewBox="0 0 24 24"><use href="#arrow"/></svg></button></div>
 </section>
 <section id="result" hidden>
-<div class="lead" aria-live="polite"><h2 id="lead"></h2><span id="chosen"></span></div>
-<div class="pair numline">
-<div><div class="label">甲厂</div><div class="value" id="a">87<span>%</span></div></div>
-<div><div class="label">乙厂</div><div class="value" id="b">73<span>%</span></div></div>
-</div>
-<div class="chart">
-<div class="legend"><span><i></i>易单</span><span><i></i>难单</span><span>每箱代表 10 单</span></div>
+<h2 id="lead" aria-live="polite"></h2>
+<div class="stat" id="scores"><div><b>甲站</b><strong id="a">87.0<span>%</span></strong></div><div><b>乙站</b><strong id="b">73.0<span>%</span></strong></div></div>
 <div class="bars">
-<div><div class="rowtext"><b>甲厂</b><span id="amountA"></span></div><div class="track" aria-hidden="true" id="trackA"></div></div>
-<div><div class="rowtext"><b>乙厂</b><span id="amountB"></span></div><div class="track" aria-hidden="true" id="trackB"></div></div>
+<div class="legend"><span><i></i>近单</span><span><i></i>远单</span><b>每箱占 10%</b></div>
+<div class="row"><b>甲站</b><span id="amountA"></span></div><div class="track" id="trackA" aria-hidden="true"></div>
+<div class="row"><b>乙站</b><span id="amountB"></span></div><div class="track" id="trackB" aria-hidden="true"></div>
 </div>
+<div class="mix">
+<div class="line">乙站远单占比　← 向左拖动<output id="ratio" for="share">90%</output></div>
+<input type="range" id="share" min="10" max="90" step="1" value="90" aria-label="乙站远单占比">
+<p id="hint"></p>
+<table id="proof" hidden aria-label="上周分组准时单数与准时率"><thead><tr><th>原始单量</th><th>甲站</th><th>乙站</th></tr></thead><tbody>
+<tr><td>近单</td><td>81/90　90%</td><td>10/10　100%</td></tr>
+<tr><td>远单</td><td>6/10　60%</td><td>63/90　70%</td></tr></tbody></table>
 </div>
-<div class="proof" id="proof" aria-label="分组合格率"></div>
-<div class="explain" aria-live="polite" id="explain"></div>
-<div class="actions"><button class="wide" id="align"><span id="actionText">两厂都改为难易各半</span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></button>
-<button class="restart white" id="retry" aria-label="重新选择" title="重新选择"><svg viewBox="0 0 24 24" aria-hidden="true" stroke="currentColor" stroke-width="2.3" fill="none"><path d="M3 4v7h7M3.3 10.5A9 9 0 1 1 4 16"/></svg></button></div>
+<div class="actions"><button id="align">两站接单结构一样（各半）</button><button id="detail" class="paper" aria-controls="proof" aria-expanded="false">看明细</button>
+<button id="retry" class="square paper" aria-label="重新选择"><svg stroke="currentColor" fill="none" stroke-width="2.2" viewBox="0 0 24 24"><path d="M3 4v7h7M3.3 10.5A9 9 0 1 1 4 16"/></svg></button></div>
+<p id="take">看到一个总数，先问里面混了什么。</p>
 </section>
-</div>
-<footer id="note">虚构订单数据</footer>
+<footer>演示数据，用于说明辛普森悖论</footer>
 </article>
-</main>
+<dialog id="about"><h2>什么是辛普森悖论？</h2><p>分组看，乙站在近单和远单上都更准时。合起来看，甲站却因近单多而领先，这种反转叫辛普森悖论。滑块假设各组准时率不变，一般只调乙站，按「各半」才同时改两站。</p><button class="solid" id="close">关闭</button></dialog></main>
 <script>
 'use strict';
 const $=s=>document.getElementById(s);
@@ -147,34 +151,10 @@ const flat=(x,y,z,w,d,c,s=I,t=1.6)=>shape([[x,y,z],[x+w,y,z],[x+w,y+d,z],[x,y+d,
 function block(x,y,z,w,d,b,c1=W,c2=I,c3=W,t=1.65){
  front(x,y+d,z,w,b,c2,I,t);side(x+w,y,z,d,b,c3,I,t);flat(x,y,z+b,w,d,c1,I,t)
 }
-function text(x,y,z,str,size,c){
- const [l,b]=p(x,y,z);
- set('<text transform="matrix(1 .5 0 1 '+l+' '+b+')" fill="'+c+'" font-size="'+size+'" font-weight="1000" stroke="'+c+'" stroke-width=".8" text-anchor="middle">'+str+'</text>')
-}
-function cylinder(x,y,z,r,b,col){
- const [u,v]=p(x,y,z);
- set('<path d="M'+(u-r)+' '+v+'v-'+b+'h'+(r*2)+'v'+b+'a'+r+' '+r*.39+' 0 0 1 '+(-2*r)+' 0Z" fill="'+col+'" stroke="'+I+'" stroke-width="1.6"/><ellipse cx="'+u+'" cy="'+(v-b)+'" rx="'+r+'" ry="'+r*.39+'" fill="'+W+'" stroke="'+I+'" stroke-width="1.6"/>')
-}
-function stack(x,y,z,b,r){
- const [u,v]=p(x,y,z);
- cylinder(x,y,z,r,b,W);
- for(let n=1;n<=3;n++) {
- const top=v-b+n*14-8;
- set('<path d="M'+(u-r)+' '+top+'a'+r+' '+r*.39+' 0 0 0 '+(r*2)+' 0v8a'+r+' '+r*.39+' 0 0 1 '+(-2*r)+' 0Z" fill="'+I+'"/>')
- }
- set('<path d="M'+(u+r*.57)+' '+(v-b+5)+'v'+(b-5)+'" stroke="'+I+'" stroke-width="2.6"/><ellipse cx="'+u+'" cy="'+(v-b)+'" rx="'+r*.69+'" ry="'+r*.23+'" fill="'+I+'"/>');
-}
-function carton(x,y,z,d,c=W){
- block(x,y,z,d,d,d*.91,c,c,I,1.4);flat(x+d*.39,y,z+d*.91,d*.22,d,c===W?R:W,'none');front(x+d*.39,y+d,z+d*.58,d*.22,d*.34,c===W?R:W,'none');
- for(let t=2;t<d*.43;t+=2)line([[x+t,y+d,z+2],[x+t,y+d,z+5]],I,.86);
- line([[x+d,y+2,z+d*.63],[x+d,y+d*.55,z+d*.63]],W,1)
-}
-
 // Sky, graphic half-sun and steam plumes
 set('<defs><clipPath id="sun"><circle cx="264" cy="86" r="62"/></clipPath></defs><g clip-path="url(#sun)" fill="'+W+'"><rect x="196" y="20" width="136" height="58"/>');
 for(let y=79,i=0;y<149;y+=8,i++) set('<rect x="199" y="'+y+'" width="134" height="'+Math.max(1,6-i*.62)+'"/>');
 set('</g><g class="fume"><path fill="'+W+'" stroke="'+I+'" stroke-width="1.8" d="M152 41q-9-12-29-10Q106 10 88 24Q69 21 61 33Q47 31 42 41H103Q123 35 146 45Z"/><path d="M64 49h46m-58 7h21m-45-8h7" fill="none" stroke="'+I+'" stroke-width="1.8"/></g><path d="M331 56q7-3 12 3q1-7 10-10M349 69q5-2 9 2q1-5 7-7" fill="none" stroke="'+I+'" stroke-width="2.3"/>');
-for(let i=0;i<3;i++)set('<path class="spark" style="animation-delay:-'+(.6*i)+'s" d="M'+(92+i*7)+' '+(79+i%2*5)+'h3" stroke="'+W+'" stroke-width="4"/>');
 // Isometric base and yard markings
 flat(3,2,-16,180,180,I);
 block(0,0,-10,180,180,10,W,I,W,2.6);
@@ -185,139 +165,96 @@ for(let x=6;x<172;x+=13)line([[x,154,.6],[x+6,154,.6]],W,1.7);
 line([[5,139,1],[175,139,1]],W,1.1);line([[5,168,1],[175,168,1]],W,1.1);
 for(let x=109;x<=128;x+=4)flat(x,142,1,2.5,23,W,'none');
 for(let x=7;x<172;x+=10)flat(x,174,.5,4,2,I,'none');
-block(20,9,0,43,42,32,W,R,I);
-for(let n=0;n<2;n++)cylinder(33+n*19,26,32,10,18,I);
-stack(8,95,0,94,8);
-stack(34,84,0,132,11);
-// 乙厂. Rooftop vents and safety railings
-block(80,10,0,84,71,81,W,I,R,2.25);
-side(164,10,67,71,5,I);
-for(let j=0;j<4;j++){
- for(let i=0;i<7;i++)side(164,14+i*9,54-j*13,7,8,I,I,1);
- for(let i=0;i<7;i++)side(164,14+i*9,55-j*13,4.5,4.3,W,'none');
+
+function shop(x,y,w,d,h,label){
+ block(x,y,0,w,d,h,W,W,I,2.5);
+ const f=y+d;
+ for(let j=0;j<4;j++)side(x+w,y+6+j*(d-8)/4,h*.44,(d-10)/5,h*.37,R,W,1.3)
+ for(let j=0;j<5;j++)line([[x+w,y+3,4+j*3],[x+w,f-5,4+j*3]],W,.75)
+ block(x-3,y-3,h,w+6,d+6,6,W,I,R,1.9)
+ flat(x+2,y+2,h+6,w-4,d-4,R);
+ front(x+5,f,2,w-10,h-25,I)
+ for(let j=0;j<3;j++){front(x+8+j*(w-14)/3,f,19,(w-19)/3,h-45,W);line([[x+10+j*(w-14)/3,f,21],[x+20+j*(w-14)/3,f,h-29]],I,1.2)}
+ for(let j=0;j<8;j++){
+  let a=x-2+(w+4)*j/8,q=(w+4)/8,col=j%2?R:W;
+  shape([[a,f,h-6],[a+q,f,h-6],[a+q,f+10,h-18],[a,f+10,h-18]],col);
+  front(a,f+10,h-23,q,5,col);
+ }
+ front(x+7,f,14,w-14,4,R);
+ for(let j=0;j<5;j++)front(x+6+j*6,f,4,2.2,7,W,'none')
+ let [X,Y]=p(x+w/2,f-12,h+27);
+ set('<g transform="translate('+X+' '+Y+')"><path d="M0 21C-8 12-22-3-22-15a22 22 0 0 1 44 0C22-3 8 12 0 21Z" fill="'+I+'" stroke="'+I+'" stroke-width="2"/><circle cy="-15" r="18" fill="'+W+'"/><text y="-7" font-size="23" font-weight="900" text-anchor="middle" fill="'+I+'">'+label+'</text></g>');
 }
-block(78,8,80,88,75,4,W,R,I,1.75);
-flat(82,12,84,80,67,R,I,1.2);
-for(let i=0;i<4;i++)line([[85,18+i*13,84],[160,18+i*13,84]],I,.65);
-block(90,18,84,39,19,12,W,I,W,1.5);
-for(let i=0;i<8;i++)line([[93+i*4,20,96.1],[93+i*4,34,96.1]],I,1.8);
-for(let i=0;i<2;i++){
- cylinder(137,31+i*23,84,11,7,W);
- const [q,v]=p(137,31+i*23,91);
- set('<ellipse cx="'+q+'" cy="'+v+'" rx="8.8" ry="3.35" fill="'+I+'"/><path stroke="'+W+'" stroke-width="1.3" d="M'+(q-5)+' '+(v-2)+'l10 4m-10 0 10-4"/>')
+shop(79,7,87,64,73,'乙');shop(7,46,86,64,61,'甲');
+for(let n=0;n<4;n++){
+ let x=105+n*16,y=91;block(x,y,1,14,12,19,W,n%2?R:W,I);
+ let [X,Y]=p(x+7,y+8,20);set('<path d="M'+(X-4)+' '+Y+'q0-14 8 3" fill="none" stroke="'+I+'" stroke-width="2"/>');
 }
-for(let i=0;i<8;i++)line([[87+i*5,61,84],[87+i*5,61,92]],I,1.4);
-line([[87,61,92],[122,61,92]],I,1.65);
-text(133,81,33,'乙',27,W);
-for(let n=0;n<3;n++){
- front(84+17*n,81,1,14,18,I,W,1.1);
- for(let j=4;j<19;j+=3)line([[85+17*n,81,j],[97+17*n,81,j]],W,.68);
-}
-for(let j=0;j<10;j++)line([[149,81,8+6*j],[156,81,8+6*j]],W,1);
-for(let j=0;j<2;j++)line([[149+7*j,81,5],[149+7*j,81,67]],W,1.2);
-front(156,81,3,5,8,R,R,1);
-// 甲厂. Three clerestory roof bays
-block(8,55,0,85,73,49,W,W,I,2.2);
-for(let i=0;i<3;i++){
- const x=8+28.33*i;
- shape([[x,128,49],[x+28.33,128,49],[x+28.33,128,71]],W,I,2);
- side(x+28.33,55,49,73,22,I);
- for(let j=0;j<8;j++)side(x+28.33,58+j*8.55,52,6.6,14,R,'none');
- shape([[x,128,49],[x,55,49],[x+28.33,55,71],[x+28.33,128,71]],W,I,2);
- for(let j=1;j<6;j++)line([[x+j*4.7,57,49+3.65*j],[x+j*4.7,126,49+3.65*j]],I,.72);
-}
-text(31,128,14,'甲',31,I);
-for(let i=0;i<4;i++)front(53+i*9,128,33,6.4,11,I,'none');
-front(54,128,0,30,25,I);
-for(let i=0;i<6;i++)line([[56,128,6+i*3],[82,128,6+i*3]],W,1);
-for(let i=0;i<3;i++)for(let j=0;j<4;j++)side(93,60+j*8.7,31-i*11,6,8,W,'none');
-side(93,99,0,23,30,R,W,1.5);
-side(93,102,0,20,27,I,'none');
-// Raised conveyor
-for(let i=98;i<169;i+=22)block(i,106,0,4,17,10,I,I,W);
-block(93,100,9,79,24,5,I,I,W,1.7);
-for(let i=94;i<172;i+=5)line([[i,102,14],[i,122,14]],W,1.8);
-for(let i=0;i<3;i++)carton(98+i*25,103,14,17,i==1?R:W);
-carton(140,82,0,14);carton(155,82,0,14,R);carton(148,82,13,14);
-// Outbound moving van, striped side and shadow
-flat(36,146,1,54,17,I);
-for(let i=0;i<2;i++){
- const [q,v]=p(48+i*29,165,6);
- set('<ellipse cx="'+q+'" cy="'+v+'" rx="5.7" ry="6.9" fill="'+I+'" stroke="'+W+'" stroke-width="1.25"/><ellipse cx="'+q+'" cy="'+v+'" rx="2.2" ry="2.7" fill="'+W+'"/>')
-}
-block(38,146,7,35,19,20,W,W,R);
-for(let i=0;i<3;i++)front(42+i*6,165,12,3,10,I,'none');
-front(64,165,11,6,11,R,'none');
-block(73,146,7,15,19,13,R,R,W);
-block(73,146,20,11,19,4,W,I,I);
-front(76,165,15,9,7,I,'none');
-side(88,148,14,15,5,I);
-line([[88,147,10],[88,163,10]],I,2.1);
-set('<g fill="none" stroke="'+I+'" stroke-width="2.05"><path d="M29 250l56 28m-30-5 9 4m228 10 45-23m-33 7 63-32"/><path d="M64 94v17m-8.5-8.5h17M362 130v10m-5-5h10"/></g>');
-$('factory').innerHTML=h;
+set('<g transform="translate(116 203) skewY(22)" stroke="'+I+'" stroke-width="2.6"><ellipse cx="63" cy="33" rx="68" ry="6" fill="'+I+'"/>'+
+[23,108].map(x=>'<g transform="translate('+x+' 22)"><circle r="15" fill="'+I+'" stroke="'+W+'"/><circle r="8" fill="'+W+'"/><circle r="4" fill="'+R+'"/></g>').join('')+
+'<path d="M3 18Q4 0 26-4H52L62 13H78L89-24H105L99 9Q87 6 84 21H58Q49 6 32 6L15 18Z" fill="'+W+'"/><path d="M97-19L108 22M98-23H82M54 0h-29" fill="none"/><rect x="22" y="-11" rx="4" width="38" height="9" fill="'+I+'"/><rect x="2" y="-41" width="33" height="32" rx="3" fill="'+R+'"/><path fill="'+W+'" d="M2-37H35V-32H2Z M19-31L11-20H18L16-12L27-24H20Z"/><path d="M86 11Q101-4 118 7L123 10L117 14Q104 7 89 16Z" fill="'+R+'"/><circle cx="105" cy="-23" r="6" fill="'+W+'"/><path d="M-4 4H-32M-9 10H-19M-9-18H-39" fill="none"/></g>');
+set('<path d="M30 230l56 28m-30-5 9 4m228 20 45-23m-26 2 54-27M52 94v17m-8.5-8.5h17M362 130v10m-5-5h10" fill="none" stroke="'+I+'" stroke-width="2"/>');
+$('station').innerHTML=h;
 }
 draw();
-const reduce=window.matchMedia('(prefers-reduced-motion:reduce)');
-let flat=false,anim=0;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let paused=false,af=0,flat=false,picked,leader,detail=false;
 const boxMarkup='<div class="crate"><div class="tile" style="color:var(--paper)"><svg viewBox="0 0 30 33"><use href="#box"/></svg></div><div class="tile" style="color:var(--ink)"><svg viewBox="0 0 30 33"><use href="#box"/></svg></div></div>';
 for(const key of ['A','B'])for(let i=0;i<10;i++){
  const item=document.createElement('div');
  item.className='parcel';
- item.innerHTML=boxMarkup;
- item.style.setProperty('--lag',Math.abs(i-4.5)*.051+'s');
+ item.innerHTML=boxMarkup+'<div class="part"><svg viewBox="0 0 30 33"><use href="#box"/></svg></div>';
+ item.style.setProperty('--lag',Math.abs(i-4.5)*.018+'s');
  $('track'+key).append(item)
 }
-function update(animate){
- const data=[[flat?50:90,90,60],[flat?50:10,100,70]];
- const scores=data.map(([e,er,dr])=>(e*er+(100-e)*dr)/100);
- const before=[$('a'),$('b')].map(n=>parseFloat(n.textContent));
- let grid='<div class="th">合格单数</div><div class="th">甲厂</div><div class="th">乙厂</div>';
- for(let j=0;j<2;j++){
-  grid+='<div>'+(j?'难单':'易单')+'</div>';
-  for(let [e,er,dr] of data){
-   const q=j?100-e:e,r=j?dr:er;
-   grid+='<div><small>'+q*r/100+'/'+q+'</small>'+r+'%</div>';
-  }
- }
- $('proof').innerHTML=grid;
- for(const [i,key] of ['A','B'].entries()){
-  const e=data[i][0];
-  $('amount'+key).textContent='易单 '+e+'　难单 '+(100-e);
-  [...$('track'+key).children].forEach((parcel,n)=>parcel.classList.toggle('difficult',n>=e/10));
- }
- $('lead').textContent=flat?'难易各半，乙厂领先':'分开看，乙厂两项都赢';
- $('explain').innerHTML=flat?'订单难度相同，乙厂预计多通过 <strong>10 单</strong>。分组与汇总排名相反，叫<strong>辛普森悖论</strong>。':'易单占甲厂订单的<strong>九成</strong>，却只占乙厂的<strong>一成</strong>。易单多，拉高了甲厂的总合格率。';
- $('actionText').textContent=flat?'回看原来的订单':'两厂都改为难易各半';
- $('note').textContent=flat?'模拟推算 · 假设各组合格率不变':'虚构订单数据 · 每厂各 100 单';
- cancelAnimationFrame(anim);
- const start=performance.now();
- function tick(now){
-  const t=!animate||reduce.matches?1:Math.min(1,Math.max(0,(now-start)/715));
-  ['a','b'].forEach((key,i)=>$(key).firstChild.textContent=Math.round(before[i]+(scores[i]-before[i])*(1-(1-t)**3)));
-  if(t<1)anim=requestAnimationFrame(tick)
- }
- tick(start);
+
+function proof(){
+ const open=document.querySelector('main').clientWidth>420||detail;
+ $('proof').hidden=!open;$('detail').textContent=open?'收起':'看明细';
+ $('detail').setAttribute('aria-expanded',String(open))
 }
-let picked;
-document.querySelectorAll('[data-choice]').forEach(el=>el.addEventListener('click',()=>{
- picked=el;
- flat=false;
- $('chosen').textContent='你选了'+el.dataset.choice+'厂';
- update(false);
- $('question').hidden=true;
- $('result').hidden=false;
- $('align').focus({preventScroll:true})
-}));
-$('align').addEventListener('click',()=>{flat=!flat;update(true)});
-$('retry').addEventListener('click',()=>{
- cancelAnimationFrame(anim);
- $('question').hidden=false;
- $('result').hidden=true;
- $('note').textContent='虚构订单数据';
- picked.focus({preventScroll:true});
+new ResizeObserver(proof).observe(document.querySelector('main'));
+function refresh(ease=true){
+ const x=Number($('share').value),xa=flat?50:10;
+ $('ratio').value=x+'%';
+ $('share').style.setProperty('--pos',((x-10)*1.25)+'%');
+ const target=[90-.3*xa,100-.3*x];
+ for(const [key,m] of [['A',xa],['B',x]]){
+  $('amount'+key).textContent='近单 '+(100-m)+'%　远单 '+m+'%';
+  [...$('track'+key).children].forEach((item,n)=>{
+   let amount=Math.max(0,Math.min(10,m-90+n*10));item.classList.toggle('difficult',amount===10);
+   item.style.setProperty('--slice',(amount===10?100:100-10*amount)+'%')
+  });
+ }
+ const win=target[0]>target[1]?'甲':'乙';
+ if(ease&&leader&&win!==leader&&!reduce.matches&&!paused){
+   $('scores').classList.remove('cross');void $('scores').offsetWidth;$('scores').classList.add('cross')
+ }
+ leader=win;
+ $('hint').textContent=flat?'两站远近单各半，乙站领先 10 个百分点。':x===90?'乙站近单、远单都更准时，但远单占了九成。':'甲站远单固定 10%。乙站低于约 43.3% 即反超。';
+ $('align').textContent=flat?'还原两站接单结构':'两站接单结构一样（各半）';
+ $('align').setAttribute('aria-pressed',String(flat));
+ const nodes=[$('a'),$('b')],before=nodes.map(n=>parseFloat(n.textContent)),t0=performance.now();
+ cancelAnimationFrame(af);
+ function frame(t){
+  const k=(!ease||paused||reduce.matches)?1:Math.min(1,Math.max(0,(t-t0)/(flat?330:155)));
+  nodes.forEach((n,i)=>n.firstChild.nodeValue=(before[i]+(target[i]-before[i])*(1-(1-k)**3)).toFixed(1));
+  if(k<1)af=requestAnimationFrame(frame)
+ }
+ frame(t0)
+}
+document.querySelectorAll('[data-choice]').forEach(el=>el.onclick=()=>{
+ picked=el;flat=false;detail=false;leader=null;
+ $('lead').textContent=el.dataset.choice==='甲'?'直觉中招：87% 骗过你了':'眼光毒辣：你没被总数带偏';
+ $('share').value=90;$('question').hidden=true;$('result').hidden=false;
+ proof();refresh(false);$('share').focus({preventScroll:true})
 });
-</script>
-</body>
-</html>
-
-
+$('share').oninput=()=>{flat=false;refresh()};
+$('align').onclick=()=>{flat=!flat;$('share').value=flat?50:90;refresh()};
+$('detail').onclick=()=>{detail=!detail;proof()};
+$('retry').onclick=()=>{cancelAnimationFrame(af);$('question').hidden=false;$('result').hidden=true;picked.focus({preventScroll:true})};
+$('eye').onclick=()=>$('about').showModal();$('close').onclick=()=>$('about').close();
+function pause(v){paused=v;document.body.classList.toggle('paused',v);if(v){cancelAnimationFrame(af);if(!$('result').hidden)refresh(false)}}
+addEventListener('message',e=>{if(e.data?.type==='pudong-pause')pause(true);if(e.data?.type==='pudong-resume')pause(false)});
+document.addEventListener('visibilitychange',()=>pause(document.hidden));
+</script></body></html>
