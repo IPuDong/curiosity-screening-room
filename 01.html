@@ -8,11 +8,11 @@
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;border:0;background:none;padding:0;-webkit-tap-highlight-color:transparent;min-height:44px;min-width:44px}
 button:focus-visible{outline:2px solid #ffd492;outline-offset:2px}
 main{position:relative;width:min(100%,63dvh,540px);--ball:min(19.6cqw,11.248cqh);--center:34.506cqh;height:100dvh;container-type:size;background:#06101b;isolation:isolate;--gold:#ffe1ac}
-.planet,#ball,#ring{pointer-events:none;position:absolute;left:50%;top:var(--center);transform:translate(-50%,-50%);width:calc(var(--ball) * var(--factor));aspect-ratio:1;-webkit-touch-callout:none;user-select:none}
+.planet,#ball,#ring{pointer-events:none;position:absolute;left:var(--cx);top:var(--center);transform:translate(-50%,-50%);width:calc(var(--ball) * var(--factor));aspect-ratio:1;-webkit-touch-callout:none;user-select:none}
 #ball,#ring{border:1px dashed #fff3d6e0;border-radius:50%}
 #ring{height:calc(var(--ball) * 1.482);width:calc(var(--ball) * 4.786);border-color:#ffc771;transform:translate(-50%,-50%) rotate(-22.75deg)}
-#core{left:48%;top:calc(var(--center) - var(--ball) - 10px)}
-#span{left:22%;top:calc(var(--center) + var(--ball) * .49)}
+#core{left:var(--cx);top:calc(var(--center) - var(--ball) - 10px)}
+#span{left:calc(var(--cx) - var(--ball) * 1.31);top:calc(var(--center) + var(--ball) * .49)}
 #peaks{position:absolute;left:0;top:37.35%;height:17.23%;width:100%;pointer-events:none}#land{position:absolute;top:0;left:0;width:100%;height:83%;pointer-events:none;user-select:none}
 #sky,#compare{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;position:absolute;touch-action:pan-y;left:0;width:100%;top:16%;height:38%}
 #compare{cursor:crosshair;z-index:1}
@@ -20,7 +20,7 @@ main{position:relative;width:min(100%,63dvh,540px);--ball:min(19.6cqw,11.248cqh)
 .head{position:absolute;top:1.2cqh;left:5.5cqw;right:5.5cqw}
 .stamp{display:flex;gap:2.4cqw;align-items:center;font-size:clamp(12px,3.7cqw,16px);font-weight:700;letter-spacing:.05em;height:44px}
 .stamp b{font:600 1em/1 Arial,sans-serif}.stamp i{font-style:normal;opacity:.7}
-#info{margin-left:auto;border-radius:50%;display:grid;place-items:center}
+#info{position:absolute;top:5px;right:8px;z-index:2;width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
 #info svg{width:22px;height:22px}
 #info:hover{background:#fff1}
 h1{font-size:min(8.6cqw,5.4cqh);line-height:1.16;letter-spacing:-.035em;margin:.35cqh 0 .9cqh;font-weight:900}
@@ -50,7 +50,7 @@ dialog::backdrop{background:#040b16bb}
 dialog h2{font-size:clamp(18px,5.6cqw,25px);margin:0}
 dialog p{font-size:clamp(13px,3.7cqw,18px);line-height:1.6;color:#e2e6ef}
 dialog button{padding:10px;width:100%;color:#12263d;background:#f5dbad;font-weight:700;border-radius:10px}
-#beacon{position:absolute;left:calc(50% - 12px);top:calc(34.5% - 12px);width:24px;height:24px;pointer-events:none}
+#beacon{position:absolute;left:calc(var(--cx) - 12px);top:calc(var(--center) - 12px);width:24px;height:24px;pointer-events:none}
 #beacon i{position:absolute;inset:0;border-radius:50%;border:1px solid var(--gold)}
 #beacon span,.tag{position:absolute;color:#ffe6bc;background:#12233ee0;font-size:clamp(12px,3.5cqw,16px);line-height:1.4;font-weight:600;padding:2px 6px;border-radius:6px;white-space:nowrap}
 #beacon span{left:28px;top:0}
@@ -76,16 +76,26 @@ dialog button{padding:10px;width:100%;color:#12263d;background:#f5dbad;font-weig
 }
 
 [hidden],#toggle[hidden]{display:none!important}
-#scene{--cx:50%;--limit:100%;--reach:43}
+#scene{--cx:50%;--limit:100%}
 #sky,#compare{touch-action:pan-y;top:18%;height:35%;width:var(--limit)}
 #compare{cursor:ew-resize}
 #scene:not(.guess) #compare{cursor:pointer}
 #scene.guess .shelf,#scene.guess #actions,#scene.guess #beacon,#scene:not(.guess) #challenge,#scene:not(.guess) #estimate{display:none}
 #scene.guess #planet{visibility:hidden}
-#estimate{position:absolute;pointer-events:none;left:50%;top:var(--center);width:calc(var(--ball) * var(--k));aspect-ratio:1;transform:translate(-50%,-50%);border:1.5px dashed #ffe2a7;border-radius:50%;background:#f6d0900d}
-#estimate::before,#estimate::after{content:"";position:absolute;width:9px;height:9px;border:1px solid #382716;border-radius:50%;background:#ffe3b1;top:50%;transform:translate(-50%,-50%)}
+#estimate{position:absolute;pointer-events:none;left:var(--cx);top:var(--center);width:max(11px,calc(var(--ball) * var(--k)));aspect-ratio:1;transform:translate(-50%,-50%);border:1.5px dashed #ffe2a7;border-radius:50%;background:#f6d0900d}
+#estimate:not(.small)::before,#estimate:not(.small)::after{content:"";position:absolute;width:9px;height:9px;border:1px solid #382716;border-radius:50%;background:#ffe3b1;top:50%;transform:translate(-50%,-50%)}
 #estimate::before{left:0}#estimate::after{left:100%}
-#estimate b{position:absolute;left:50%;top:50%;transform:translate(-50%,11px);color:#fff6d3;font-size:clamp(12px,3.4cqw,17px);font-weight:500;white-space:nowrap;text-shadow:0 1px 4px #000}
+#estimate b{position:absolute;left:50%;bottom:calc(100% + 7px);transform:translateX(-50%);color:#ffe1ac;font-size:clamp(12px,3.6cqw,17px);font-weight:600;white-space:nowrap;text-shadow:0 1px 5px #020817,0 0 6px #07102a;line-height:1.25}
+#estimate.small b{bottom:calc(100% + 12px)}
+#moonPoint{position:absolute;inset:50% auto auto 50%;height:7px;width:7px;border-radius:50%;transform:translate(-50%,-50%);background:#fffef0;box-shadow:0 0 4px #fff6e3,0 0 13px 3px #d6edff94}
+#moonPoint span{position:absolute;left:24px;top:13px;white-space:nowrap;line-height:1.3;color:#fff;font-size:clamp(12px,3.4cqw,16px);text-shadow:0 1px 4px #000,0 0 6px #061938}
+#moonPoint span::before{content:"";height:1px;width:16px;background:#edf4ffbd;position:absolute;right:calc(100% + 2px);top:36%;transform-origin:100% 50%;transform:rotate(36deg)}
+#estimate:not(.small) #moonPoint span{background:#0d233cba;border-radius:4px;padding:1px 4px}
+.guess #orbs{visibility:hidden}
+@container (height < 641px){
+ #orbs,#ball,#ring,.tag,#estimate,#beacon{--ball:min(19.6cqw,10.1cqh);--center:37.2cqh}
+}
+@container (height < 510px){#orbs,#ball,#ring,.tag,#estimate,#beacon{--center:38cqh}}
 #challenge,.shelf{left:5.5cqw;right:5.5cqw}
 #challenge{position:absolute;top:56%;bottom:3%;display:flex;flex-direction:column;justify-content:space-evenly}
 #hint{color:#ffe5bb;font-size:clamp(13px,3.85cqw,18px);font-weight:600;display:flex;gap:8px;align-items:center;line-height:1.5;margin:0}
@@ -108,7 +118,10 @@ dialog button{padding:10px;width:100%;color:#12263d;background:#f5dbad;font-weig
 .controls button{width:50%;background:#f7e6c7;color:#112133}
 .controls #skip{background:transparent;border:1px solid #d8e1e959;color:#efede6}
 #guessResult{font-size:clamp(12px,3.6cqw,18px);line-height:1.4;margin:0;color:#ffe3ac}
-#guessResult b{font-weight:700;color:#fff2d6}
+#guessResult span{white-space:nowrap}
+#guessResult b{font-weight:700;color:#fff2d6;white-space:nowrap}
+#guessResult{line-height:1.32;text-wrap:balance}
+@container(height < 635px){#guessResult{font-size:12px}}
 #stat{justify-content:flex-start;gap:4cqw}
 #ratio em{font-size:clamp(15px,min(6.1cqw,4cqh),27px)}
 #scene.guess .head p{font-size:clamp(12px,3.64cqw,18px);line-height:1.4}
@@ -127,12 +140,13 @@ dialog button{padding:10px;width:100%;color:#12263d;background:#f5dbad;font-weig
  #ratio em{font-size:16px}
 }
 @media (min-width:380px) and (max-width:420px) and (min-height:790px){
- #scene{--limit:calc(100% - 64px)}
+ #scene{--limit:calc(100% - 64px);--cx:calc(50% - 32px);--ball:min(calc(20.5cqw - 13.12px),11.248cqh)}
+ #info{right:72px}
  #challenge,#actions,.shelf{left:5%;right:68px}
  #actions{justify-content:flex-start}
  #scene.guess .head p{font-size:13px}
  #beacon span{font-size:12px}
- #rings{font-size:13px}
+ #rings,#guessResult{font-size:13px}
  #stat{gap:10px}
  #ratio{font-size:13px}
 }
@@ -144,6 +158,7 @@ dialog button{padding:10px;width:100%;color:#12263d;background:#f5dbad;font-weig
 @media (min-width:1041px) and (min-height:800px){
  body{align-items:start}
  main{height:calc(100dvh - 124px);max-width:calc(62dvh - 76px)}
+ #scene{--center:37.7cqh}
 }
 @media (min-width:361px) and (max-width:440px) and (min-height:646px) and (max-height:789px){body{background:#06101b}#land,#peaks{width:100vw}}
 @container (height < 508px){
@@ -169,13 +184,14 @@ dialog button{padding:10px;width:100%;color:#12263d;background:#f5dbad;font-weig
 <canvas id="sky" aria-hidden="true" width="1" height="1"></canvas><div id="orbs"></div><i id="ball" hidden></i><i id="ring" hidden></i><img id="peaks" alt="" draggable="false"><button id="compare" aria-label="按住星空对照月球，松开还原"></button>
 <div id="beacon" hidden><i></i><span>月亮在这里</span></div>
 <span id="core" class="tag" hidden>球体</span><span id="span" class="tag" hidden>星环跨度</span>
-<div class="head"><div class="stamp"><b>01</b><i>/</i>视野之外<button id="info" title="查看比例和原理" aria-label="查看比例和原理"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55"><circle cx="12" cy="12" r="9.4"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r=".65" fill="currentColor"/></svg></button></div><h1>换一颗月亮</h1><p id="question">如果土星也在这么远，你觉得它有多大？</p></div>
+<button id="info" data-info title="查看比例和原理" aria-label="查看比例和原理"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55"><circle cx="12" cy="12" r="9.4"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r=".65" fill="currentColor"/></svg></button>
+<div class="head"><div class="stamp"><b>01</b><i>/</i>视野之外</div><h1>换一颗月亮</h1><p id="question">把土星放到月亮的位置，它有多大？</p></div>
 
-<div id="estimate"><b>月亮</b></div>
+<div id="estimate"><b>你猜的土星</b><span id="moonPoint"><span>月亮</span></span></div>
 <section id="challenge" aria-label="猜一猜土星球体的大小">
-<p id="hint"><svg aria-hidden="true" viewBox="0 0 28 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m7 3-6 6 6 6M21 3l6 6-6 6M1 9h26"/></svg>横拖夜空画圆，松手看答案</p>
-<div id="guessReadout"><div><p>土星本体直径，不含星环</p><strong>约 <output for="scale" id="myGuess">18</output> 个月亮</strong></div><img id="sample" alt="" aria-hidden="true" draggable="false"></div>
-<input type="range" min="1" max="48" step="1" value="18" id="scale" aria-label="猜土星的直径是月亮的几倍">
+<p id="hint"><svg aria-hidden="true" viewBox="0 0 28 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m7 3-6 6 6 6M21 3l6 6-6 6M1 9h26"/></svg><span id="guidance" aria-live="polite">横拖夜空画圆，松手看答案</span></p>
+<div id="guessReadout"><div><p>土星本体直径，不含星环</p><strong>约 <output for="scale" id="myGuess">1</output> 个月亮</strong></div><img id="sample" alt="" aria-hidden="true" draggable="false"></div>
+<input type="range" min="1" max="48" step="1" value="1" id="scale" aria-label="猜土星的直径是月亮的几倍">
 <div class="controls"><button id="reveal">揭晓答案</button><button id="skip">跳过，直接看</button></div>
 </section>
 <div id="actions"><button id="toggle" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h17l-4-4M21 16H4l4 4"/></svg><span>对照月亮</span></button>
@@ -186,7 +202,7 @@ dialog button{padding:10px;width:100%;color:#12263d;background:#f5dbad;font-weig
 <div id="choose" role="group" aria-label="选择天体"><button><i class="gem"></i>月球</button><button><i class="gem"></i>海王星</button><button><i class="gem"></i>土星</button><button><i class="gem"></i>木星</button></div>
 <p class="foot"></p>
 </section>
-<dialog id="about"><h2>同一片天空，同一把尺</h2><p id="math"></p><p>各球心距观测点 384,400 公里，视直径取 2 × arcsin（半径 ÷ 距离）。土星本体与 A 环外缘半径分别取 58,232 和 136,775 公里。</p><p>手势只作粗略比照。星环椭圆为示意倾角，未做精确三维投影。揭晓后，按住夜空也可对照。</p><button type="button" id="return">回到夜空</button></dialog>
+<dialog id="about"><h2>同一片天空，同一把尺</h2><p id="math"></p><p>各球心距观测点 384,400 公里，视直径取 2 × arcsin（半径 ÷ 距离）。土星本体与 A 环外缘半径分别取 58,232 和 136,775 公里。</p><p>猜测时，代表月亮的亮点已放大显示。手势只作粗略比照。星环椭圆为示意倾角，未做精确三维投影。揭晓后，按住夜空也可对照。</p><button type="button" id="return">回到夜空</button></dialog>
 </main>
 <script>
 'use strict';
@@ -236,7 +252,7 @@ async function show(){
  all.forEach((b,n)=>b.setAttribute('aria-pressed',n===i));
  if(!beacon.hidden)beacon.getAnimations().forEach(a=>a.cancel());beacon.hidden=i!==0;
  if(!guessing&&i===0&&!reduce.matches&&!paused)beacon.animate([{opacity:1},{opacity:1,offset:.68},{opacity:0}],{duration:2000,fill:'forwards'});
- $('.foot').textContent=['伸直手臂，约半个小拇指宽。','伸直手臂，比并拢的三根手指略宽。','伸直手臂，连环约两拃。张开拇指和小指，两指尖之间算一拃。','伸直手臂，约一拃，也就是张开拇指和小指的距离。'][i];
+ $('.foot').textContent=['伸直手臂，约半个小拇指宽。','伸直手臂，比三根手指宽，比拳头窄。','伸直手臂，连环约两拃。张开拇指和小指，两指尖之间算一拃。','伸直手臂，约一拃，也就是张开拇指和小指的距离。'][i];
  hint.hidden=answer===null||i!==2;
  if(!ready){ready=true;performance.mark('moon:first-ready');preheat()}
  performance.mark('moon:shown:'+names[i]);
@@ -245,15 +261,30 @@ function pick(i){holding=false;latched=i===0;if(i>0)selected=i;show()}
 all.forEach((b,i)=>b.onclick=()=>pick(i));
 toggle.onclick=()=>{holding=false;latched=!latched;show()};
 $('#info').onclick=()=>$('#about').showModal();$('#return').onclick=()=>$('#about').close();
-let drag=null,guessing=true,guessValue=18,answer=null,holdTimer=0;
+let drag=null,guessing=true,guessValue=1,answer=null,holdTimer=0;
 const dial=$('#scale'),scene=$('#scene'),disk=$('#estimate'),hint=$('#guessResult');
 function estimate(val){
  guessValue=Math.max(1,Math.min(48,Math.round(val)));dial.value=guessValue;
  dial.style.setProperty('--fill',((guessValue-1)/47*100)+'%');
  dial.setAttribute('aria-valuetext',guessValue+' 个月亮');
  $('#myGuess').textContent=guessValue;
- disk.firstElementChild.hidden=guessValue<17;disk.style.setProperty('--k',2*guessValue/factor(2));
+ disk.classList.toggle("small",guessValue<10);disk.style.setProperty('--k',2*guessValue/factor(2));
  pad.setAttribute('aria-label','左右拖动或按方向键猜土星直径，当前约 '+guessValue+' 个月亮，回车揭晓')
+}
+let guideTimer;
+const guide=$('#guidance'),normalTip=guide.textContent;
+function remind(brief){
+ clearTimeout(guideTimer);guide.textContent=brief?'拖到满意再松手':normalTip;
+ if(brief)guideTimer=setTimeout(()=>{guide.textContent=normalTip},1400)
+}
+function verdict(n){
+ const delta=n/factor(2)-1,err=Math.abs(delta);
+ if(err<=.10)return '几乎猜中';
+ const direction=delta<0?'猜小了':'猜大了';
+ // Choose a familiar fraction only if it approximates the relative error.
+ const steps=[[1/8,'八分之一'],[1/6,'六分之一'],[1/5,'五分之一'],[1/4,'四分之一'],[1/3,'三分之一'],[.4,'五分之二'],[.5,'一半'],[.6,'五分之三'],[2/3,'三分之二'],[.75,'四分之三'],[.8,'五分之四'],[.9,'九成']];
+ const [part,label]=steps.reduce((a,b)=>Math.abs(a[0]-err)<Math.abs(b[0]-err)?a:b);
+ return direction+(Math.abs(part-err)<.041?'约'+label:'约 '+Math.round(Math.abs(n-factor(2)))+' 个月亮')
 }
 function reveal(skip){
  if(!guessing||paused)return;
@@ -261,14 +292,14 @@ function reveal(skip){
  scene.classList.remove('guess');
  answer=skip?null:guessValue;
  hint.hidden=skip;
- hint.innerHTML=skip?'':'你猜了 '+answer+' 个月亮，是真实直径的 <b>'+Math.round(100*answer/factor(2))+'%</b>';
+ hint.innerHTML=skip?'':'<span>你猜 '+answer+' 个月亮，</span><span>实际约 '+Math.round(factor(2))+' 个，</span><b>'+verdict(answer)+'</b>';
  $('#question').textContent='都放在 38.44 万公里外，看起来有多大？';
  show();
 }
 function restart(){
  drag=null;holding=false;latched=false;selected=2;guessing=true;answer=null;hint.hidden=true;
- $('#question').textContent='如果土星也在这么远，你觉得它有多大？';
- scene.classList.add('guess');estimate(18);show()
+ $('#question').textContent='把土星放到月亮的位置，它有多大？';
+ remind(false);scene.classList.add('guess');estimate(1);show()
 }
 dial.oninput=()=>estimate(+dial.value);
 $('#reveal').onclick=()=>reveal(false);$('#skip').onclick=()=>reveal(true);$('#again').onclick=restart;
@@ -279,7 +310,8 @@ function release(){
 }
 pad.onpointerdown=e=>{
  if(!e.isPrimary||e.button!==0||paused)return;
- drag={id:e.pointerId,x:e.clientX,y:e.clientY,initial:guessValue,active:false};
+ if(guessing)remind(false);
+ drag={id:e.pointerId,time:e.timeStamp,x:e.clientX,y:e.clientY,initial:guessValue,active:false};
  if(!guessing)holdTimer=setTimeout(hold,220)
 };
 pad.onpointermove=e=>{
@@ -291,14 +323,20 @@ pad.onpointermove=e=>{
   g.active=true;pad.setPointerCapture(e.pointerId);
  }
  if(guessing){
-  const w=scene.clientWidth,h=scene.clientHeight,rad=Math.min(w*.196,h*.11248);
-  const side=g.x-scene.getBoundingClientRect().left < w*.5-8 ? -1:1;
-  estimate(g.initial+side*dx/(rad/factor(2)));
+  const w=pad.clientWidth,h=scene.clientHeight;
+  const rad=Math.min(w*(w<scene.clientWidth ? .205 : .196),h*(h<641 ? .101 : .11248));
+  const mid=pad.getBoundingClientRect().left+w/2;
+  const distance=g.initial===1||Math.abs(g.x-mid)<7 ? Math.abs(dx) : (g.x<mid?-dx:dx);
+  estimate(g.initial+distance*factor(2)/rad);
  }
 };
 pad.onpointerup=e=>{
- const done=drag?.active&&drag.id===e.pointerId&&guessing;
- release();if(done)reveal(false)
+ const g=drag;
+ if(!g||g.id!==e.pointerId)return;
+ release();
+ if(!guessing)return;
+ if(g.active&&Math.abs(guessValue-g.initial)>=2&&e.timeStamp-g.time>=300&&Math.abs(e.clientX-g.x)>8)reveal(false);
+ else remind(true)
 };
 pad.onpointercancel=()=>{if(drag&&guessing)estimate(drag.initial);release()};
 pad.onlostpointercapture=pad.onblur=release;
@@ -308,7 +346,7 @@ pad.onkeydown=e=>{
 };
 pad.onkeyup=release;pad.oncontextmenu=sky.oncontextmenu=e=>e.preventDefault();
 pad.onclick=e=>{if(!e.detail){if(guessing)reveal(false);else toggle.click()}};
-estimate(18);
+estimate(1);
 function stop(v){paused=v;document.body.classList.toggle('paused',v);if(v){release();beacon.getAnimations().forEach(a=>a.pause())}else{beacon.getAnimations().forEach(a=>a.play());preheat()}}
 document.addEventListener('visibilitychange',()=>stop(document.hidden));
 addEventListener('message',e=>{if(e.data?.type==='pudong-pause')stop(true);if(e.data?.type==='pudong-resume')stop(false)});

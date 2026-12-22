@@ -19,8 +19,9 @@ h1{font-size:clamp(21px,7.3vw,36px);line-height:1.1;letter-spacing:-.04em;font-w
 button,input{font:inherit;color:inherit;background:transparent;border:none;border-radius:0;padding:0;margin:0;min-width:44px;min-height:44px}
 button{cursor:pointer;touch-action:manipulation;font-weight:700}
 :focus-visible{outline:2px solid #bd641f;outline-offset:1px}
-#reset{width:44px;height:44px;position:absolute;right:0;top:0;display:grid;place-items:center}
-#reset svg{width:21px;height:21px}
+#info{width:44px;height:44px;position:absolute;right:max(8px,calc(var(--sides) + 4px));top:5px;display:grid;place-items:center;border-radius:50%;z-index:1}
+#info svg{width:22px;height:22px}
+#info:hover{background:#1e36500c}
 #scene{position:relative;isolation:isolate;flex:1;min-height:0;border-block:1px solid var(--rule);background-color:#f0e8cf;background-image:linear-gradient(#41566b12 1px,transparent 1px),linear-gradient(90deg,#41566b12 1px,transparent 1px);background-size:15px 15px}
 #room{display:block;position:absolute;inset:0;width:100%;height:100%;font-size:12px;overflow:visible}
 #invalid{position:absolute;inset:0;background:rgba(251,243,223,.60);display:grid;place-items:center;z-index:2}
@@ -35,8 +36,8 @@ input[type=number]{display:block;width:100%;margin:3px 0 0;background:#fffaf0;bo
 input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{appearance:none}
 input[aria-invalid=true]{color:var(--red);border-color:var(--red);background:#ffecdf}
 #actions{margin:7px 0;display:flex;gap:6px}
-#go,#backTo,#presets,#adjust,#closeTune{border-radius:24px;border:1px solid var(--blue);padding-inline:13px;white-space:nowrap}
-#go,#backTo,#closeTune{background:var(--blue);color:white;display:flex;align-items:center;justify-content:center;gap:6px;font-size:15px}
+#go,#backTo,#presets,#adjust,#closeTune,#closeAbout{border-radius:24px;border:1px solid var(--blue);padding-inline:13px;white-space:nowrap}
+#go,#backTo,#closeTune,#closeAbout{background:var(--blue);color:white;display:flex;align-items:center;justify-content:center;gap:6px;font-size:15px}
 #go{flex:1}
 #go svg{width:20px;height:20px}
 #go:disabled{background:#807f75;border-color:#807f75;cursor:default}
@@ -65,10 +66,17 @@ input[aria-invalid=true]{color:var(--red);border-color:var(--red);background:#ff
 #checks input:checked:before{background:var(--blue)}
 #checks input:checked:after{content:"";position:absolute;left:20px;top:16px;width:4px;height:8px;border:solid white;border-width:0 2px 2px 0;transform:rotate(45deg)}
 #checks label:has(:checked){color:var(--ok)}
-#checks,#tune{position:absolute;inset:0 var(--sides) var(--endpad) 0;padding:0 18px;background:var(--paper);display:flex;flex-direction:column;justify-content:center;z-index:10}
+#checks,#tune,#about{position:absolute;inset:0 var(--sides) var(--endpad) 0;padding:0 18px;background:var(--paper);display:flex;flex-direction:column;justify-content:center;z-index:10}
 h2{font-size:22px;line-height:1.25;margin:0}
 #checks p,#tune p{font-size:13px;margin:8px 0 14px}
 #backTo{margin-top:18px}
+#about{font-size:clamp(13px,3.5vw,15px);line-height:1.5}
+#about p{margin:8px 0}
+#about #limit{color:#594c32;background:#f0e8cf;padding:8px 9px;margin:8px 0 0;font-size:13px;text-wrap:balance}
+#about .rule{gap:6px;padding:4px 0}
+#about .rule em{min-width:3.5em}
+#about #caveat{text-wrap:balance;font-size:13px;margin:10px 0 14px;color:#594c32}
+#about #closeAbout{flex:none}
 #keys{border-top:1px solid var(--rule)}
 #keys>div{display:grid;grid-template-columns:1fr 44px 64px 44px;align-items:center;gap:4px;padding:5px 0;border-bottom:1px solid var(--rule)}
 #keys button{background:#fffaf0;border:1px solid var(--rule);border-radius:50%;font:500 24px/1 Arial;user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
@@ -81,7 +89,7 @@ h2{font-size:22px;line-height:1.25;margin:0}
 #keys button{border-radius:22px}#rail span:first-child{margin-right:3px}
 @media(max-height:710px),(max-width:325px){main{padding:7px 12px}header{gap:5px;margin-bottom:6px}#actions,#mode{margin:6px 0}}
 @media(max-height:605px),(min-width:361px) and (max-width:440px) and (min-height:646px) and (max-height:789px){header{padding-top:1px;gap:3px}h1{font-size:23px}#actions,#mode{margin:4px 0}#inspect{margin-top:4px}.rule{padding:2px 0}}
-@media(max-width:330px),(min-width:361px) and (max-width:440px) and (min-height:646px) and (max-height:789px){#fields label{font-size:12px;letter-spacing:-.04em}#mode button{font-size:12px}#mode small{margin-left:3px}#go{gap:4px;font-size:14px}#go svg{width:17px}#fields{gap:4px}#summary{letter-spacing:-.015em}#actions button{padding-inline:9px}#actions #go svg{display:none}#keys>div{gap:1px}#keys b{font-size:13px}#tune,#checks{padding:0 12px}}
+@media(max-width:330px),(min-width:361px) and (max-width:440px) and (min-height:646px) and (max-height:789px){#fields label{font-size:12px;letter-spacing:-.04em}#mode button{font-size:12px}#mode small{margin-left:3px}#go{gap:4px;font-size:14px}#go svg{width:17px}#fields{gap:4px}#summary{letter-spacing:-.015em}#actions button{padding-inline:9px}#actions #go svg{display:none}#keys>div{gap:1px}#keys b{font-size:13px}#tune,#checks,#about{padding:0 12px}}
 #room{touch-action:pan-y;user-select:none}
 #scene{touch-action:pan-y;overflow:hidden}#bodyHit{position:absolute;top:0;left:0;transform-origin:0 0;cursor:grab;touch-action:none;user-select:none}
 #corner,#pulse,#measure,#drawing text{pointer-events:none}
@@ -110,12 +118,39 @@ h2{font-size:22px;line-height:1.25;margin:0}
   html:not(.framed) main{--sides:68px;--endpad:122px;padding:5px var(--sides) var(--endpad) 9px}
   html:not(.framed) main:after{content:"";position:absolute;right:15px;width:23px;top:14px;bottom:124px;border-left:1px solid var(--rule);opacity:.6;background:repeating-linear-gradient(0deg,var(--rule) 0 1px,transparent 1px 8px) left/5px 100% no-repeat}
 }
+#note span+span,#inspect b+b{display:none}
+main.short #reverse,main.short #note span:first-child,main.short #inspect b:first-child,main.short #inspect span::after,main.short #go svg{display:none}
+main.short #note span+span,main.short #inspect b+b{display:inline}
+main.short #scene{min-height:182px}
+main.short #actions{gap:4px}
+main.short #actions button{padding-inline:6px;font-size:13px}
+main.short #actions #go{font-size:14px}
+main.short #inspect{justify-content:center;gap:4px;border:1px solid var(--blue);border-radius:24px;margin:0}
+main.short #inspect span{font-size:12px;letter-spacing:-.02em}
+main.short #inspect i{font-style:normal}
+@media(max-width:300px){main.short #inspect i{display:none}}
+main.short #note{letter-spacing:-.015em}
+main.short .rule{padding:2px 0}
+@media(max-width:320px){
+ main.short #actions{gap:3px}
+ main.short #actions button{padding-inline:4px;font-size:12px}
+ main.short #actions #go{font-size:13px}
+}
+@media(max-height:520px){
+ main.short{padding-block:4px}
+ main.short header{gap:2px;margin-bottom:4px}
+ main.short #scene{min-height:0}
+ main.short #mode,main.short #actions{margin:3px 0}
+ main.short #note{margin-top:2px}
+ main.short .rule{padding:1px 0}
+}
 </style>
 <main>
 <header>
 <strong>04 &nbsp;/&nbsp; 日用巧思</strong>
 <h1>柜子能立起来吗？</h1>
-<button id="reset" aria-label="恢复示例尺寸" title="恢复示例尺寸"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9"><path d="M4 10a8 8 0 1 1 .4 5.5M4 4.5V10h5.5"/></svg></button></header>
+</header>
+<button id="info" data-info aria-controls="about" aria-expanded="false" title="查看计算说明" aria-label="查看计算说明"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55"><circle cx="12" cy="12" r="9.4"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r=".65" fill="currentColor"/></svg></button>
 <div id="scene">
 <svg id="room" tabindex="0" role="slider" aria-valuemin="0" aria-label="柜体倾角，拖动柜体或按方向键调整，虚线表示柜顶轨迹" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -146,9 +181,9 @@ h2{font-size:22px;line-height:1.25;margin:0}
 <div id="warning"></div>
 <div id="compare"></div>
 <div id="reverse"></div>
-<p id="note" hidden>按说明拆下可拆柜脚，选高处避开灯槽。<br>定制柜可问厂家能否分段组装。</p>
+<p id="note" hidden><span>按说明拆下可拆柜脚，选高处避开灯槽。<br>定制柜可问厂家能否分段组装。</span><span>可拆柜脚按说明卸下，避开灯槽，咨询分段组装</span></p>
 </section>
-<button id="inspect" aria-controls="checks" aria-expanded="false">现场还要看这三处<span>0 / 3</span></button>
+<button id="inspect" aria-controls="checks" aria-expanded="false"><b>现场还要看这三处</b><b><i>现场</i>检查</b><span>0 / 3</span></button>
 <section id="tune" hidden role="dialog" aria-modal="true" aria-labelledby="tuneTitle">
 <h2 id="tuneTitle">微调尺寸</h2>
 <p>每次 1 厘米，长按可连续调整。</p>
@@ -157,16 +192,31 @@ h2{font-size:22px;line-height:1.25;margin:0}
 <p id="feedback" aria-live="polite"></p>
 <button id="closeTune">看模拟结果</button>
 </section>
+<section id="about" hidden role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+<h2 id="aboutTitle">旋转要留多高？</h2>
+<p>柜子绕底边立起，对角线竖直时最高。</p>
+<div><b>背面着地</b>　√(柜高² + 柜深²)</div>
+<div><b>侧面着地</b>　√(柜高² + 柜宽²)</div>
+<p id="limit" hidden></p>
+<p><b>余量</b> = 现场净高 − 旋转所需净高（厘米）</p>
+<div class="rule blocked"><em>红色</em>小于 0，空间不足</div>
+<div class="rule tight"><em>橙色</em>0 至不足 3，可能蹭顶</div>
+<div class="rule close"><em>黄色</em>3 至不足 5，余量偏紧</div>
+<div class="rule pass"><em>绿色</em>5 及以上，余量较大</div>
+<p id="caveat">只估算二维理想净空。按未取整的余量分档，仅供参考。还要留意门洞和横梁。</p>
+<button id="closeAbout">返回模拟</button>
+</section>
 <section id="checks" hidden role="dialog" aria-modal="true" aria-label="现场检查">
 <h2>现场检查</h2><p>逐项核对，勾选不会改变计算结果。</p>
 <label><input type="checkbox">吊顶、灯具、窗帘盒是否更低</label>
 <label><input type="checkbox">柜脚、底座、踢脚线是否已算进柜高</label>
-<label><input type="checkbox">地面是否平整、立起处是否有门洞或横梁</label>
+<label><input type="checkbox">立起处地面是否平整，平躺时有没有柜高那么长的空地</label>
 <button id="backTo">返回模拟</button>
 </section>
 <section id="presetMenu" hidden role="dialog" aria-modal="true" aria-labelledby="choose">
-<h2 id="choose">选择柜型</h2>
-<p>柜高 × 柜深，单位为厘米。保留当前净高。</p>
+<h2 id="choose">选择预设</h2>
+<button id="reset">恢复示例尺寸<span>净高 245 厘米</span></button>
+<p>以下柜型保留净高。高 × 深（厘米）</p>
 <button data-size="200,60,120">成品衣柜<span>200 × 60　宽 120</span></button>
 <button data-size="240,60,100">通顶定制<span>240 × 60　宽 100</span></button>
 <button data-size="220,35,80">书柜<span>220 × 35　宽 80</span></button>
@@ -343,6 +393,15 @@ function displayPanel(panel,trigger,open,first){
  else trigger.focus({preventScroll:true});
 }
 function choose(open){displayPanel($('presetMenu'),$('presets'),open,$('presetMenu').querySelector('button'))}
+function about(open){
+ if(open){
+  $('limit').textContent=$('reverse').textContent;
+  $('limit').hidden=!$('limit').textContent;
+ }
+ displayPanel($('about'),$('info'),open,$('closeAbout'));
+}
+$('info').onclick=()=>about(true);
+$('closeAbout').onclick=()=>about(false);
 function toggleChecks(open){displayPanel($('checks'),$('inspect'),open,checks[0])}
 function tune(open){displayPanel($('tune'),$('adjust'),open,$('keys').querySelector('button'))}
 function syncTune(){
@@ -389,6 +448,14 @@ function lift(duration=1580){
  function tick(t){const p=Math.min(1,Math.max(0,(t-t0)/duration));if(p===1){finish();return}draw(end*(1-Math.cos(Math.PI*p))/2);raf=requestAnimationFrame(tick)}
  draw(0);raf=requestAnimationFrame(tick);
 }
+const short=matchMedia('(max-height:700px), (min-width:361px) and (max-width:440px) and (max-height:789px)');
+function layout(){
+ root.classList.toggle('short',short.matches);
+ if(short.matches)$('actions').append($('inspect'));
+ else $('summary').after($('inspect'));
+}
+short.addEventListener('change',layout);
+layout();
 function adapt(){setup();draw(angle)}
 fields.forEach(f=>{f.addEventListener('input',render);f.addEventListener('focus',()=>f.select());f.addEventListener('keydown',e=>{if(e.key==='Enter'){f.blur();lift()}})});
 checks.forEach(c=>c.onchange=()=>{$('inspect').querySelector('span').textContent=checks.filter(k=>k.checked).length+' / 3'});
@@ -398,13 +465,18 @@ for(const btn of document.querySelectorAll('[data-size]'))btn.onclick=()=>{
  btn.dataset.size.split(',').forEach((v,i)=>fields[i].value=v);
  choose(false);render();
 };
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('presetMenu').hidden)choose(false)});
 $('inspect').onclick=()=>toggleChecks(true);
 $('backTo').onclick=()=>toggleChecks(false);
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('checks').hidden)toggleChecks(false);if(!$('tune').hidden)tune(false)}});
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Escape')return;
+ if(!$('presetMenu').hidden)choose(false);
+ else if(!$('checks').hidden)toggleChecks(false);
+ else if(!$('tune').hidden)tune(false);
+ else if(!$('about').hidden)about(false);
+});
 $('back').onclick=()=>{side=false;render()};
 $('side').onclick=()=>{side=true;render()};
-$('reset').onclick=()=>{fields.forEach(f=>f.value=f.defaultValue);side=false;checks.forEach(c=>c.checked=false);checks[0].onchange();render()};
+$('reset').onclick=()=>{choose(false);fields.forEach(f=>f.value=f.defaultValue);side=false;checks.forEach(c=>c.checked=false);checks[0].onchange();render()};
 go.onclick=()=>lift();
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 let introTimer=0,introPending=true,paused=false;

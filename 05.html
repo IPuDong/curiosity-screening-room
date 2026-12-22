@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>视野之外 · 今晚的星空，是哪一年的？</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#ece6d8;--dim:#9ea7b8;--gold:#e3bd76;--seal:#d0492f;--line:#ffffff26;--serif:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","SimSun",serif}
+html,body{height:100%}
+body{margin:0;background:#03060d;color:var(--ink);font:14px/1.5 "PingFang SC","Microsoft YaHei","Noto Sans SC",sans-serif;display:grid;place-items:center;height:100vh;height:100dvh;overflow:hidden;-webkit-text-size-adjust:100%}
+main{position:relative;isolation:isolate;display:flex;flex-direction:column;width:min(100%,480px);height:100vh;height:100dvh;max-height:980px;overflow:hidden;padding:12px 16px calc(12px + var(--pb)) 16px;--pb:0px;--pr:0px;background:radial-gradient(120% 70% at 50% 22%,#14223f 0%,#0a1326 46%,#060a15 100%)}
+@media (max-width:440px){html:not(.framed) main{--pr:56px}}
+@media (max-width:440px) and (min-height:760px){html:not(.framed) main{--pb:112px}}
+header{position:relative;padding:2px 48px 6px 0;flex:none}
+.tag{display:flex;align-items:center;gap:8px;font-size:12px;letter-spacing:.2em;color:var(--gold)}
+.tag i{width:18px;height:1px;background:currentColor;opacity:.6}
+h1{margin:6px 0 0;font:700 clamp(20px,6.1vw,30px)/1.15 var(--serif);letter-spacing:.02em;white-space:nowrap}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+#infoBtn{position:absolute;right:0;top:0;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;font:italic 600 17px Georgia,serif}
+#sky{position:relative;flex:1;min-height:200px;margin:0 -16px;touch-action:pan-y}
+#svg{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+#stamp{position:absolute;right:18px;top:4px;text-align:right;pointer-events:none;transition:opacity .4s}
+#yr{display:block;font:600 clamp(36px,11vw,54px)/1 var(--serif);letter-spacing:-.01em;color:#f4ebd7;font-variant-numeric:tabular-nums}
+#seal{display:inline-block;margin-top:6px;padding:3px 7px 2px;border:1.5px solid var(--seal);border-radius:3px;color:var(--seal);font:700 14px/1.2 var(--serif);letter-spacing:.18em;text-indent:.18em;background:#d0492f14}
+main:not([data-stage="1"]) #stamp{opacity:0}
+#chip{position:absolute;left:16px;bottom:8px;max-width:calc(100% - 32px - var(--pr));background:#0a1428ee;border:1px solid var(--line);border-radius:10px;padding:7px 12px;font-size:13px;line-height:1.45;pointer-events:none}
+#chip b{color:var(--gold)}
+#panel{flex:none;padding:10px var(--pr) 0 0}
+#panel p{margin:0}
+.q{font-size:15px;margin-bottom:10px!important}
+.q b,.res b,.cap b{color:var(--gold);font-weight:700}
+.row{display:flex;gap:8px;margin-top:10px}
+.btn{min-height:44px;padding:0 16px;border-radius:22px;border:1px solid #ffffff38;background:#ffffff0d;font-size:15px;font-weight:600;white-space:nowrap}
+.btn.pri{background:var(--gold);color:#1c1508;border-color:transparent}
+.btn[aria-pressed="true"]{border-color:var(--gold);color:var(--gold)}
+.choices .btn{flex:1;padding:0 6px}
+.choices .btn.right{background:var(--gold);color:#1c1508}
+.choices .btn.wrong{opacity:.45}
+.res{font-size:14px;color:#d9d3c5}
+.res .hit{font-weight:700;color:var(--ink)}
+.cap{font-size:15px;min-height:45px}
+.sub{font-size:12px;color:var(--dim);margin-top:2px!important}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;margin:4px 0 0;background:transparent}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,#f1dcae,#ffffff2e)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-11px;border-radius:50%;background:var(--gold);border:3px solid #0a1326;box-shadow:0 0 0 1px var(--gold)}
+input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,#f1dcae,#ffffff2e)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--gold);border:3px solid #0a1326}
+.ticks{position:relative;height:16px;font-size:12px;color:var(--dim);margin-top:-6px}
+.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap;line-height:16px}
+.birth{display:flex;align-items:center;gap:6px}
+.step{width:44px;height:44px;border-radius:50%;border:1px solid #ffffff38;background:#ffffff0d;font-size:20px;line-height:1;flex:none}
+#by{font:600 26px/1 var(--serif);min-width:66px;text-align:center;font-variant-numeric:tabular-nums}
+.birth input{flex:1;min-width:60px;margin:0}
+.ruler{position:relative;height:50px;margin:8px 0 0}
+.ruler .track{position:absolute;left:0;right:0;top:22px;height:4px;border-radius:2px;background:#ffffff1f;overflow:hidden}
+#beam{display:block;height:100%;width:0;background:linear-gradient(90deg,#fff3d6,var(--gold));box-shadow:0 0 8px var(--gold);transition:width .25s}
+.rt{position:absolute;top:18px;width:1px;height:12px;background:#ffffff70}
+.rt.me{background:var(--gold);height:16px;top:16px;width:2px}
+.rl{position:absolute;transform:translateX(-50%);font-size:12px;color:var(--dim);white-space:nowrap;line-height:16px}
+.rl.a{top:0}.rl.b{top:32px}
+.rl.me{color:var(--gold);font-weight:700}
+.rcap{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);margin-top:-2px}
+.cert{position:relative;border:1px solid #e3bd7666;border-radius:12px;padding:12px 14px 10px;background:linear-gradient(160deg,#1a2440f2,#0c1428f2)}
+.cert::after{content:"";position:absolute;inset:4px;border:1px solid #e3bd7626;border-radius:9px;pointer-events:none}
+.ch{display:flex;justify-content:space-between;font-size:12px;letter-spacing:.12em;color:var(--gold)}
+.cs{font:700 32px/1.2 var(--serif);margin:6px 0 2px;letter-spacing:.06em}
+.cl{font-size:14px;color:#ddd6c6}
+.cl b{color:var(--gold)}
+#cl1{padding-right:58px}
+.cf{font-size:12px;color:var(--dim);margin-top:6px}
+#cseal{position:absolute;right:14px;top:34px;width:46px;height:46px;border:2px solid var(--seal);border-radius:4px;color:var(--seal);display:grid;place-items:center;font:700 14px/1.15 var(--serif);text-align:center;transform:rotate(-6deg);background:#d0492f12}
+#info{position:absolute;inset:0;z-index:5;background:#050913f4;padding:16px 18px calc(16px + var(--pb));overflow:auto;font-size:13px;line-height:1.65;color:#d8d2c4}
+#info h2{font:700 18px/1.3 var(--serif);color:var(--ink);margin:4px 0 10px}
+#info p{margin:0 0 10px}
+#info b{color:var(--gold)}
+#infoClose{margin-top:6px}
+[hidden]{display:none!important}
+svg text{font-family:"PingFang SC","Microsoft YaHei",sans-serif}
+.grid path{fill:none;stroke:#7d93c21a;stroke-width:1}
+.hex path{fill:none;stroke:#e3bd7659;stroke-width:1;stroke-dasharray:3 5}
+.hex text{fill:#e3bd7699;font-size:12px}
+.ori line{stroke:#b9c8ee40;stroke-width:1}
+.st .core,.st .halo,.st .halo2{transition:opacity .35s}
+.st .halo{opacity:.12}.st .halo2{opacity:.22}
+.st.off .core{opacity:.13;animation:none}.st.off .halo,.st.off .halo2{opacity:0}
+.st .ring{fill:none;stroke-width:1.5;opacity:0;transform-box:fill-box;transform-origin:center}
+.st.flash .ring{animation:flash .9s ease-out}
+@keyframes flash{0%{opacity:.9;transform:scale(1)}100%{opacity:0;transform:scale(4)}}
+.tw{animation:tw 3.6s ease-in-out infinite}
+@keyframes tw{0%,100%{opacity:1}50%{opacity:.7}}
+.lb{fill:#f2ead8;font-size:13px;font-weight:600;paint-order:stroke;stroke:#060b17;stroke-width:3px;stroke-linejoin:round}
+.lb.sm{font-size:12px;font-weight:500;fill:#c9c3b4}
+#mark circle{fill:none;stroke:var(--gold);stroke-width:1.5}
+#mark .pulse{animation:pulse 1.8s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{0%{opacity:.9;transform:scale(.7)}100%{opacity:0;transform:scale(1.9)}}
+.paused .tw,.paused .pulse,.paused .flash .ring{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.tw,#mark .pulse,.st.flash .ring{animation:none}#beam{transition:none}}
+@media (max-height:620px){h1{font-size:20px}.q{font-size:14px}.cap{font-size:14px;min-height:42px}.cs{font-size:26px}.ruler{height:46px}}
+/* 独立手机页：星图之外的年份、帮助和底部操作也避开遮挡。 */
+@media(max-width:440px){
+ html:not(.framed) #infoBtn{right:var(--pr)}
+ html:not(.framed) #stamp{right:calc(16px + var(--pr))}
+ html:not(.framed) #info{padding-right:calc(16px + var(--pr))}
+ html:not(.framed) h1{font-size:min(5vw,22px);letter-spacing:0}
+ html:not(.framed) .btn{padding-inline:10px}
+}
+@media(min-width:350px) and (max-width:440px) and (min-height:646px) and (max-height:759px){
+ html:not(.framed) main{--pb:112px}
+ html:not(.framed) #sky{min-height:135px}
+ html:not(.framed) #panel{padding-top:5px}
+ html:not(.framed) .q,html:not(.framed) .res,html:not(.framed) .cap{font-size:14px;line-height:1.4}
+ html:not(.framed) #yr{font-size:34px}
+}
+/* 样刊内嵌时给换期按钮和短屏留出空间。 */
+.framed header{padding:0 0 4px}
+.framed #infoBtn{top:-8px;right:-8px}
+.framed .tag{letter-spacing:.04em;gap:5px;height:28px}
+.framed h1{font-size:clamp(16px,6.9vw,29px);letter-spacing:0;margin-top:6px}
+.framed #info{inset:50px 0 0}
+.framed #sky{min-height:120px}
+@media(max-width:330px){
+ .framed .tag{letter-spacing:0;gap:4px}
+ .framed .tag i{width:9px}
+ .framed .btn{padding-inline:10px;font-size:14px}
+}
+@media(max-width:275px){
+ .framed .tag span:first-child,.framed .tag i{display:none}
+ .framed .btn{padding-inline:6px;font-size:13px}
+ .framed .birth{gap:2px}
+ .framed .rl[data-id="castor"]{margin-left:6px}
+ .framed #by{min-width:54px;font-size:22px}
+ .framed #cseal{right:9px}
+ .framed .ch{letter-spacing:0}
+}
+@media(max-height:590px), (max-width:275px){
+ .framed main{padding:10px 10px 7px}
+ .framed #sky{margin-inline:-10px}
+ .framed #infoBtn{right:-4px;top:-6px}
+ .framed #panel{padding-top:4px}
+ .framed .row{margin-top:5px}
+ .framed .q{margin-bottom:5px!important}
+ .framed .q,.framed .cap,.framed .res,.framed .cl{font-size:13px;line-height:1.38}
+ .framed .cap{min-height:36px}
+ .framed .ruler{margin-top:2px}
+ .framed .cert{padding:8px 10px}
+ .framed .cs{font-size:24px;margin-top:3px}
+ .framed #cseal{top:28px;width:40px;height:40px}
+ .framed #cl1{padding-right:44px}
+ .framed #yr{font-size:34px}
+ .framed #stamp{right:10px}
+ .framed #seal{font-size:12px;margin-top:3px}
+ .framed .ticks{font-size:12px}
+}
+</style>
+</head>
+<body>
+<main id="main" data-stage="0">
+ <header>
+  <div class="tag"><span>视野之外</span><i></i><span>第 2 期</span></div>
+  <h1>今晚的星空，是哪一年的？</h1>
+  <button id="infoBtn" type="button" aria-label="数据来源与说明">i</button>
+ </header>
+
+ <section id="sky" aria-label="冬季星空：猎户座与冬季六边形">
+  <svg id="svg" role="img" aria-label="冬季星图，可点星星看它的光是哪一年出发的"></svg>
+  <div id="stamp" aria-hidden="true"><b id="yr">2026</b><span id="seal">今晚</span></div>
+  <div id="chip" hidden></div>
+ </section>
+
+ <section id="panel">
+  <div data-stage="0">
+   <p class="q">猎户座腰带最左边那颗星叫<b>参宿一</b>。今晚照进你眼里的这束光，是哪个朝代出发的？</p>
+   <div class="row choices" id="choices" style="margin-top:0">
+    <button class="btn" type="button" data-a="清">清朝</button>
+    <button class="btn" type="button" data-a="明">明朝</button>
+    <button class="btn" type="button" data-a="唐">唐朝</button>
+   </div>
+   <div id="after" hidden>
+    <p class="res" id="res" aria-live="polite" style="margin-top:10px"></p>
+    <div class="row"><button class="btn pri" type="button" id="toScrub">把整片星空倒带</button></div>
+   </div>
+  </div>
+
+  <div data-stage="1" hidden>
+   <p class="cap" id="cap" aria-live="polite"></p>
+   <p class="sub" id="sub"></p>
+   <input type="range" id="tl" min="0" max="1000" step="1" value="0" aria-label="把时间往回拨">
+   <div class="ticks" id="ticks" aria-hidden="true"></div>
+   <div class="row"><button class="btn" type="button" id="play">▶ 自动倒带</button><button class="btn pri" type="button" id="toMe">找我的那颗星</button></div>
+  </div>
+
+  <div data-stage="2" hidden>
+   <div class="birth">
+    <button class="step" type="button" id="minus" aria-label="出生年份减一">−</button>
+    <output id="by" aria-live="polite">1995</output>
+    <button class="step" type="button" id="plus" aria-label="出生年份加一">+</button>
+    <input type="range" id="brange" min="1930" max="2026" step="1" value="1995" aria-label="你的出生年份">
+   </div>
+   <p class="res" id="me1" style="margin-top:8px"></p>
+   <div class="ruler" id="ruler" aria-hidden="true"><div class="track"><i id="beam"></i></div><div id="rticks"></div></div>
+   <div class="rcap" aria-hidden="true"><span>地球</span><span>100 光年</span></div>
+   <p class="res" id="me2" style="margin-top:4px"></p>
+   <div class="row"><button class="btn pri" type="button" id="toCert">生成我的星光凭证</button></div>
+  </div>
+
+  <div data-stage="3" hidden>
+   <div class="cert" id="cert">
+    <div class="ch"><span>我的星光凭证</span><span id="cno"></span></div>
+    <div class="cs" id="cstar"></div>
+    <div id="cseal"></div>
+    <p class="cl" id="cl1"></p>
+    <p class="cl" id="cl2"></p>
+    <p class="cf" id="cf"></p>
+   </div>
+   <div class="row"><button class="btn" type="button" id="again">换个年份</button><button class="btn" type="button" id="restart">从头再看</button></div>
+  </div>
+ </section>
+
+ <div id="info" hidden role="dialog" aria-modal="true" aria-labelledby="infoT">
+  <h2 id="infoT">这张星图怎么算的</h2>
+  <p><b>年份 = 今天 − 距离（光年）。</b>光一年走一光年，所以离我们 860 光年的参宿七，今晚的光是约 860 年前出发的。</p>
+  <p><b>距离</b>取自维基百科《最亮恒星列表》（多来自依巴谷与盖亚卫星的视差测量）；昴星团取常用值约 444 光年。</p>
+  <p><b>越远越测不准。</b>参宿四约 550～720 光年，参宿三约 900～1200 光年，参宿二约 1180～2000 光年，所以它们的年份写成范围。倒带时间轴用的是列表里的中间值。</p>
+  <p><b>星位</b>按真实赤经、赤纬投影，面朝南方，东在左；星点大小按亮度示意。背景暗星只作装饰，不参与计算。</p>
+  <p><b>“你出生那年从地球出发的光”</b>指那一年从地球射向太空的光，比如灯光和电视信号，按光速每年走一光年；没有计算它到那里还剩多亮。</p>
+  <p>朝代按公元年份对应，只作时间参照。</p>
+  <button class="btn pri" type="button" id="infoClose">知道了</button>
+ </div>
+</main>
+
+<script>
+(()=>{
+'use strict';
+const $=s=>document.querySelector(s);
+const root=document.documentElement;
+try{if(window.top!==window)root.classList.add('framed')}catch(e){root.classList.add('framed')}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+
+/* 当前时刻（小数年） */
+const NOW=(()=>{const t=new Date(),y=t.getFullYear(),a=new Date(y,0,1),b=new Date(y+1,0,1);return y+(t-a)/(b-a)})();
+const THIS_YEAR=Math.floor(NOW);
+
+/* 星表：赤经/赤纬(度, J2000)、视星等、距离(光年)；lo/hi 为距离不确定范围 */
+const STARS=[
+ {id:'sirius',n:'天狼星',ra:101.287,de:-16.716,m:-1.46,d:8.6,c:'#d9e4ff'},
+ {id:'procyon',n:'南河三',ra:114.825,de:5.225,m:0.34,d:11.46,c:'#fbf8ff'},
+ {id:'pollux',n:'北河三',ra:116.329,de:28.026,m:1.14,d:33.8,c:'#ffdcb0'},
+ {id:'capella',n:'五车二',ra:79.172,de:45.998,m:0.08,d:42.9,c:'#fff1dc'},
+ {id:'castor',n:'北河二',ra:113.650,de:31.888,m:1.58,d:51,c:'#e8eeff'},
+ {id:'aldebaran',n:'毕宿五',ra:68.980,de:16.509,m:0.86,d:65.3,c:'#ffc48a'},
+ {id:'elnath',n:'五车五',ra:81.573,de:28.608,m:1.65,d:131,c:'#d8e3ff'},
+ {id:'bellatrix',n:'参宿五',ra:81.283,de:6.350,m:1.64,d:250,c:'#cddaff'},
+ {id:'pleiades',n:'昴星团',ra:56.87,de:24.105,m:1.6,d:444,c:'#d3dfff',cluster:[[57.29,24.053],[56.219,24.113],[56.457,24.368],[56.581,23.948],[56.302,24.467],[57.291,24.137]]},
+ {id:'mirzam',n:'军市一',ra:95.675,de:-17.956,m:1.98,d:500,c:'#cddaff'},
+ {id:'betelgeuse',n:'参宿四',ra:88.793,de:7.407,m:0.5,d:640,lo:550,hi:720,c:'#ffad66'},
+ {id:'saiph',n:'参宿六',ra:86.939,de:-9.670,m:2.09,d:650,c:'#cddaff'},
+ {id:'rigel',n:'参宿七',ra:78.634,de:-8.202,m:0.13,d:860,c:'#c8d7ff'},
+ {id:'mintaka',n:'参宿三',ra:83.002,de:-0.299,m:2.23,d:900,lo:900,hi:1200,c:'#cbd9ff'},
+ {id:'alnilam',n:'参宿二',ra:84.053,de:-1.202,m:1.69,d:1180,lo:1180,hi:2000,c:'#cbd9ff'},
+ {id:'alnitak',n:'参宿一',ra:85.190,de:-1.943,m:1.77,d:1300,lp:'l',c:'#c6d5ff'}
+];
+STARS.forEach((s,i)=>{s.i=i;s.dep=NOW-s.d});
+const BY=id=>STARS.find(s=>s.id===id);
+const ALN=BY('alnitak'),SIR=BY('sirius');
+const NEAR=STARS.filter(s=>s.d<100).sort((a,b)=>a.d-b.d);
+
+/* 朝代对照（公元年起始） */
+const DYN=[[25,'东汉'],[220,'三国'],[266,'晋'],[420,'南北朝'],[589,'隋'],[618,'唐'],[907,'五代'],[960,'北宋'],[1127,'南宋'],[1279,'元'],[1368,'明'],[1644,'清'],[1912,'民国'],[1949,'当代']];
+const dyn=y=>{let r='';for(const[a,n]of DYN)if(y>=a)r=n;return r};
+const r10=x=>Math.round(x/10)*10, f10=x=>Math.floor(x/10)*10;
+const fmtD=s=>s.lo?`约 ${s.lo}～${s.hi} 光年`:(s.d<100?`${+s.d.toFixed(1)} 光年`:`约 ${s.d} 光年`);
+function fmtDep(s){
+ if(s.lo){const a=NOW-s.hi,b=NOW-s.lo,da=dyn(a),db=dyn(b);return{y:`约 ${f10(a)}～${f10(b)} 年`,dy:da===db?da:`${da}～${db}`}}
+ if(s.d<100)return{y:`${Math.floor(s.dep)} 年`,dy:''};
+ return{y:`约 ${r10(s.dep)} 年`,dy:dyn(s.dep)};
+}
+
+/* 时间轴：幂次映射，近处展开、远处压缩 */
+const MAXAGO=ALN.d,GAM=2.2;
+const yearAt=v=>NOW-MAXAGO*Math.pow(v/1000,GAM);
+const valAt=y=>1000*Math.pow(Math.max(0,NOW-y)/MAXAGO,1/GAM);
+
+/* 立体投影：中心赤经 87°、赤纬 14°，面朝南方，东在左 */
+const R=Math.PI/180,A0=87*R,D0=14*R;
+function proj(ra,de){ra*=R;de*=R;const c=Math.cos(ra-A0),k=2/(1+Math.sin(D0)*Math.sin(de)+Math.cos(D0)*Math.cos(de)*c);return[-k*Math.cos(de)*Math.sin(ra-A0),-k*(Math.cos(D0)*Math.sin(de)-Math.sin(D0)*Math.cos(de)*c)]}
+
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+const svg=$('#svg'),main=$('#main'),sky=$('#sky'),chip=$('#chip');
+let P=[],RR=[],W=0,H=0,T=null,stage=0,litPrev=null,B=1995,raf=0,chipTimer=0;
+const NS='http://www.w3.org/2000/svg';
+const f1=x=>x.toFixed(1);
+
+function layout(){
+ const r=sky.getBoundingClientRect();W=Math.max(220,r.width);H=Math.max(120,r.height);
+ const pts=STARS.map(s=>proj(s.ra,s.de));
+ let x0=1/0,x1=-1/0,y0=1/0,y1=-1/0;
+ pts.forEach(([x,y])=>{x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)});
+ const pr=parseFloat(getComputedStyle(main).getPropertyValue('--pr'))||0,padX=30,padB=Math.max(36,H*.08),padT=Math.min(84,Math.max(44,H*.14));
+ const sc=Math.min((W-2*padX-pr)/(x1-x0),(H-padT-padB)/(y1-y0));
+ const ox=(W-pr-sc*(x1-x0))/2-sc*x0,oy=padT+((H-padT-padB)-sc*(y1-y0))/2-sc*y0;
+ T=(ra,de)=>{const[x,y]=proj(ra,de);return[ox+sc*x,oy+sc*y]};
+ P=STARS.map(s=>T(s.ra,s.de));
+ const k=Math.min(1.25,Math.max(.85,Math.sqrt(W/375)));
+ RR=STARS.map(s=>Math.max(1.5,3.9-.85*s.m)*k);
+ let h=`<g class="grid">`;
+ for(const de of[-20,0,20,40]){let d='';for(let ra=46;ra<=128;ra+=2){const[x,y]=T(ra,de);d+=(d?'L':'M')+f1(x)+' '+f1(y)}h+=`<path d="${d}"/>`}
+ for(const ra of[60,75,90,105,120]){let d='';for(let de=-36;de<=60;de+=2){const[x,y]=T(ra,de);d+=(d?'L':'M')+f1(x)+' '+f1(y)}h+=`<path d="${d}"/>`}
+ h+=`</g><g aria-hidden="true">`;
+ const rand=rng(20261222);
+ for(let i=0;i<150;i++){const ra=46+rand()*82,de=-34+rand()*92,[x,y]=T(ra,de);if(x<0||y<0||x>W||y>H)continue;const rr=(.45+rand()*.75)*k;h+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="${rr.toFixed(2)}" fill="#dfe6ff" opacity="${(.16+rand()*.38).toFixed(2)}"/>`}
+ h+=`</g>`;
+ const hx=['rigel','aldebaran','capella','pollux','procyon','sirius','rigel'].map(id=>P[BY(id).i]);
+ const mid=[(P[BY('capella').i][0]+P[BY('pollux').i][0])/2,(P[BY('capella').i][1]+P[BY('pollux').i][1])/2];
+ h+=`<g class="hex" aria-hidden="true"><path d="${hx.map((p,i)=>(i?'L':'M')+f1(p[0])+' '+f1(p[1])).join('')}"/><text x="${f1(mid[0]-6)}" y="${f1(mid[1]-8)}" text-anchor="end">冬季六边形</text></g>`;
+ h+=`<g class="ori" aria-hidden="true">`;
+ for(const[a,b]of[['betelgeuse','bellatrix'],['betelgeuse','alnitak'],['bellatrix','mintaka'],['mintaka','alnilam'],['alnilam','alnitak'],['alnitak','saiph'],['mintaka','rigel']]){const p=P[BY(a).i],q=P[BY(b).i];h+=`<line x1="${f1(p[0])}" y1="${f1(p[1])}" x2="${f1(q[0])}" y2="${f1(q[1])}"/>`}
+ h+=`</g><g id="stars">`;
+ STARS.forEach((s,i)=>{const[x,y]=P[i],rr=RR[i];
+  h+=`<g class="st" id="st${i}"><circle class="ring" cx="${f1(x)}" cy="${f1(y)}" r="${f1(rr+2)}" stroke="${s.c}"/><circle class="halo" cx="${f1(x)}" cy="${f1(y)}" r="${f1(rr*3.4)}" fill="${s.c}"/><circle class="halo2" cx="${f1(x)}" cy="${f1(y)}" r="${f1(rr*1.8)}" fill="${s.c}"/>`;
+  if(s.cluster){h+=`<g class="core">`;for(const[ra,de]of s.cluster){const[cx,cy]=T(ra,de);h+=`<circle cx="${f1(cx)}" cy="${f1(cy)}" r="${f1(1.3*k)}" fill="${s.c}"/>`}h+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(1.6*k)}" fill="${s.c}"/></g>`}
+  else h+=`<circle class="core tw" style="animation-delay:-${(i*.73%3.6).toFixed(2)}s" cx="${f1(x)}" cy="${f1(y)}" r="${f1(rr)}" fill="${s.c}"/>`;
+  h+=`</g>`});
+ h+=`</g><g id="mark" aria-hidden="true"></g><g id="labels" aria-hidden="true"></g>`;
+ svg.setAttribute('viewBox',`0 0 ${f1(W)} ${f1(H)}`);
+ svg.innerHTML=h;
+ litPrev=null;
+ render();
+}
+
+function label(i,txt,cls){
+ const[x,y]=P[i],rr=RR[i]+7,right=STARS[i].lp==='l'||x>W*.62;
+ const t=document.createElementNS(NS,'text');
+ t.setAttribute('class','lb'+(cls?' '+cls:''));
+ t.setAttribute('x',f1(right?x-rr:x+rr));t.setAttribute('y',f1(y+4.5));
+ t.setAttribute('text-anchor',right?'end':'start');t.textContent=txt;
+ $('#labels').append(t);
+}
+function mark(i,pulse){
+ const[x,y]=P[i],r=RR[i]+9,g=$('#mark');
+ g.innerHTML=`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}"/>`+(pulse?`<circle class="pulse" cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}"/>`:'');
+}
+function setLit(Y){
+ const lit=STARS.map(s=>s.dep<=Y+1e-6);
+ STARS.forEach((s,i)=>{const el=$('#st'+i);if(!el)return;el.classList.toggle('off',!lit[i]);
+  if(litPrev&&litPrev[i]!==lit[i]&&!reduce.matches){el.classList.remove('flash');void el.getBBox();el.classList.add('flash')}});
+ litPrev=lit;return lit;
+}
+
+/* 各阶段渲染 */
+function render(){
+ if(!T)return;
+ $('#labels').innerHTML='';$('#mark').innerHTML='';
+ if(stage===0){setLit(1e9);mark(ALN.i,true);label(ALN.i,'参宿一');}
+ else if(stage===1){scrub()}
+ else{setLit(1e9);const s=mine(B);mark(s.i,stage===2);label(s.i,s.n);}
+}
+
+function scrub(){
+ const v=+$('#tl').value,Y=yearAt(v),lit=setLit(Y);
+ $('#yr').textContent=Math.floor(Y);
+ $('#seal').textContent=v<1?'今晚':dyn(Y);
+ $('#labels').innerHTML='';$('#mark').innerHTML='';
+ const dark=STARS.filter(s=>!lit[s.i]),nl=STARS.length-dark.length;
+ const ev=dark.length?dark.reduce((a,b)=>a.dep<b.dep?a:b):null;
+ let cap,sub;
+ if(v>=1000){
+  cap=`公元 ${Math.floor(Y)} 年，${dyn(Y)}。这片星空里只有<b>参宿一</b>的光已经上路，它要走 ${ALN.d} 年，今晚才落进你的眼睛。`;
+  sub='再往前拨，这些亮星的光一束都还没出发。';
+  label(ALN.i,'参宿一');mark(ALN.i,false);
+ }else if(!ev){
+  cap=`今晚：${STARS.length} 束星光同时落进你的眼睛，出发时间却跨越了一千多年。`;
+  sub=`最年轻的一束来自天狼星，${fmtDep(SIR).y}出发。往右拖，看它们一束束“还没出发”。`;
+ }else{
+  const f=fmtDep(ev);
+  cap=ev.lo?`往前越过 ${Math.floor(ev.dep)} 年前后：<b>${ev.n}</b>的光那时才出发，所以它暗了。它的距离测不准，实际可能在${f.y}（${f.dy}）。`
+     :`往前越过${f.y}${f.dy?'（'+f.dy+'）':''}：<b>${ev.n}</b>今晚的光那时才出发，所以它暗了下去。`;
+  sub=`拨到 ${Math.floor(Y)} 年：${nl} 束光已经上路，${dark.length} 束还没出发。`;
+  label(ev.i,ev.n,'sm');
+ }
+ $('#cap').innerHTML=cap;$('#sub').textContent=sub;
+}
+
+function buildTicks(){
+ const box=$('#ticks');box.innerHTML='';
+ for(const y of[2000,1900,1700,1400,1000]){if(y>NOW||y<NOW-MAXAGO)continue;const p=valAt(y)/1000;const s=document.createElement('span');s.style.left=`calc(13px + (100% - 26px) * ${p.toFixed(4)})`;s.textContent=y;box.append(s)}
+}
+
+/* 押注 */
+$('#choices').addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||!$('#after').hidden)return;
+ const ok=b.dataset.a==='唐';
+ $('#choices').querySelectorAll('button').forEach(x=>{x.disabled=true;x.classList.add(x.dataset.a==='唐'?'right':'wrong')});
+ const f=fmtDep(ALN);
+ $('#res').innerHTML=`<span class="hit">${ok?'猜对了。':'比你想的还要早。'}</span>参宿一离我们约 1300 光年，这束光大约在公元 ${r10(ALN.dep)} 年前后出发，那时是<b>${f.dy}朝</b>。而同一片天上的天狼星，光才走了 8.6 年。`;
+ $('#after').hidden=false;$('#toScrub').focus({preventScroll:true});
+});
+
+function go(n){
+ stage=n;main.dataset.stage=n;
+ document.querySelectorAll('[data-stage]').forEach(el=>{if(el!==main)el.hidden=+el.dataset.stage!==n});
+ stopPlay();hideChip();
+ if(n===1){$('#tl').value=0;litPrev=null}
+ if(n===2)me();
+ if(n===3)cert();
+ render();
+}
+$('#toScrub').onclick=()=>{go(1);play()};
+$('#tl').addEventListener('input',()=>{stopPlay(true);scrub()});
+$('#play').onclick=()=>raf?stopPlay():play();
+$('#toMe').onclick=()=>go(2);
+$('#toCert').onclick=()=>go(3);
+$('#again').onclick=()=>go(2);
+$('#restart').onclick=()=>{
+ $('#after').hidden=true;$('#choices').querySelectorAll('button').forEach(x=>{x.disabled=false;x.classList.remove('right','wrong')});go(0);
+};
+
+function play(){
+ if(reduce.matches){$('#tl').value=1000;scrub();stopPlay();return}
+ const tl=$('#tl');let start=+tl.value;if(start>=1000){start=0;tl.value=0;litPrev=null}
+ const dur=9000*(1-start/1000),t0=performance.now();
+ $('#play').textContent='❚❚ 暂停';$('#play').setAttribute('aria-pressed','true');
+ const step=t=>{const k=Math.min(1,(t-t0)/dur);tl.value=start+(1000-start)*k;scrub();if(k<1)raf=requestAnimationFrame(step);else{raf=0;stopPlay()}};
+ raf=requestAnimationFrame(step);
+}
+function stopPlay(){
+ if(raf){cancelAnimationFrame(raf);raf=0}
+ const b=$('#play');b.setAttribute('aria-pressed','false');
+ b.textContent=+$('#tl').value>=1000?'↺ 再倒一次':'▶ 自动倒带';
+}
+
+/* 我的那颗星 */
+function mine(by){
+ const birth=by+.5;let best=NEAR[0],bd=1/0;
+ for(const s of NEAR){const d=Math.abs(s.dep-birth);if(d<bd){bd=d;best=s}}
+ return best;
+}
+function buildRuler(){
+ const box=$('#rticks');box.innerHTML='';
+ NEAR.forEach((s,j)=>{const p=s.d;
+  const t=document.createElement('i');t.className='rt';t.style.left=p+'%';t.dataset.id=s.id;box.append(t);
+  const l=document.createElement('span');l.className='rl '+(j%2?'b':'a');l.style.left=`clamp(18px, ${p}%, calc(100% - 18px))`;l.textContent=s.n;l.dataset.id=s.id;box.append(l)});
+}
+function me(){
+ B=Math.min(THIS_YEAR,Math.max(1930,B));
+ $('#by').textContent=B;$('#brange').value=B;
+ const s=mine(B),birth=B+.5,diff=Math.round(birth-s.dep);
+ const rel=diff>0?`比你大 ${diff} 岁`:diff<0?`比你小 ${-diff} 岁`:'和你同岁';
+ $('#me1').innerHTML=`今晚你看到的<b>${s.n}</b>，光是 ${Math.floor(s.dep)} 年出发的，这束光${rel}。`;
+ const N=Math.max(0,NOW-birth),passed=NEAR.filter(x=>x.d<N),next=NEAR.find(x=>x.d>=N);
+ $('#me2').innerHTML=`你出生那年从地球出发的光，已经走了 <b>${N.toFixed(1)}</b> 光年，`+
+  (passed.length?`越过了${passed.map(x=>x.n).join('、')}`:'还没到天狼星')+
+  (next?`；约 ${Math.floor(birth+next.d)} 年抵达${next.n}。`:'，这片星空里近处的亮星都已越过。');
+ $('#beam').style.width=Math.min(100,N)+'%';
+ document.querySelectorAll('#rticks [data-id]').forEach(el=>el.classList.toggle('me',el.dataset.id===s.id));
+ if(stage>=2)render();
+}
+function hold(btn,dl){
+ let t1=0,t2=0;const inc=()=>{B+=dl;me()};
+ const end=()=>{clearTimeout(t1);clearInterval(t2)};
+ btn.addEventListener('pointerdown',e=>{if(e.button)return;e.preventDefault();inc();t1=setTimeout(()=>{t2=setInterval(inc,70)},420)});
+ ['pointerup','pointerleave','pointercancel'].forEach(k=>btn.addEventListener(k,end));
+ btn.addEventListener('click',e=>{if(e.detail===0)inc()});
+}
+hold($('#minus'),-1);hold($('#plus'),1);
+$('#brange').addEventListener('input',e=>{B=+e.target.value;me()});
+
+function cert(){
+ const s=mine(B),birth=B+.5,arr=birth+s.d,diff=Math.round(birth-s.dep);
+ const rel=diff>0?`比我大 ${diff} 岁`:diff<0?`比我小 ${-diff} 岁`:'和我同岁';
+ const t=new Date();
+ $('#cno').textContent='No.'+String((B*7919)%9000+1000);
+ $('#cstar').textContent=s.n;
+ $('#cseal').textContent=String(B);
+ $('#cl1').innerHTML=`它的光走了 <b>${+s.d.toFixed(1)}</b> 年才到我眼里，${rel}。`;
+ $('#cl2').innerHTML=arr>NOW?`我出生那年从地球出发的光，将在 <b>${Math.floor(arr)}</b> 年抵达它。`:`我出生那年从地球出发的光，已在 <b>${Math.floor(arr)}</b> 年抵达它。`;
+ $('#cf').textContent=`${t.getFullYear()}.${t.getMonth()+1}.${t.getDate()} · 好奇心放映室 · 视野之外`;
+}
+
+/* 点星星看信息 */
+function hideChip(){chip.hidden=true;clearTimeout(chipTimer)}
+svg.addEventListener('click',e=>{
+ const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;
+ let bi=-1,bd=28;P.forEach(([px,py],i)=>{const d=Math.hypot(px-x,py-y);if(d<bd){bd=d;bi=i}});
+ if(bi<0){hideChip();return}
+ const s=STARS[bi],f=fmtDep(s);
+ chip.innerHTML=`<b>${s.n}</b> · ${fmtD(s)}<br>今晚的光出发于${f.y}${f.dy?' · '+f.dy:''}`;
+ chip.hidden=false;clearTimeout(chipTimer);chipTimer=setTimeout(hideChip,4500);
+});
+
+/* 说明 */
+$('#infoBtn').onclick=()=>{$('#info').hidden=false;$('#infoClose').focus()};
+$('#infoClose').onclick=()=>{$('#info').hidden=true;$('#infoBtn').focus()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#info').hidden)$('#infoClose').click()});
+
+/* 切栏暂停 */
+function pause(on){if(on)stopPlay();main.classList.toggle('paused',!!on)}
+addEventListener('message',e=>{const d=e.data,t=typeof d==='string'?d:d&&d.type;if(t==='pudong-pause')pause(true);if(t==='pudong-resume')pause(false)});
+document.addEventListener('visibilitychange',()=>pause(document.hidden));
+
+$('#brange').max=THIS_YEAR;
+buildTicks();buildRuler();
+let rz=0;new ResizeObserver(()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(layout)}).observe(sky);
+layout();
+})();
+</script>
+</body>
+</html>
