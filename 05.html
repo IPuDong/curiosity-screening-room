@@ -108,7 +108,7 @@ svg text{font-family:"PingFang SC","Microsoft YaHei",sans-serif}
 }
 @media(min-width:350px) and (max-width:440px) and (min-height:646px) and (max-height:759px){
  html:not(.framed) main{--pb:112px}
- html:not(.framed) #sky{min-height:135px}
+ html:not(.framed) #sky{min-height:150px}
  html:not(.framed) #panel{padding-top:5px}
  html:not(.framed) .q,html:not(.framed) .res,html:not(.framed) .cap{font-size:14px;line-height:1.4}
  html:not(.framed) #yr{font-size:34px}
@@ -153,6 +153,35 @@ svg text{font-family:"PingFang SC","Microsoft YaHei",sans-serif}
  .framed #seal{font-size:12px;margin-top:3px}
  .framed .ticks{font-size:12px}
 }
+.beltEnd #chip{padding:4px 8px;bottom:3px;font-size:12px}
+.beltEnd .beltStar .core{animation:none;fill:#fff5d8}
+.beltEnd .beltStar .halo2{opacity:.1}
+@media(max-height:700px){
+ .beltEnd .beltStar .core{r:1.35px}
+ .beltEnd .beltStar .halo{opacity:.06}
+}
+#belt{display:flex;gap:8px;margin-top:4px}
+#belt button{flex:1;min-height:44px;border:1px solid #e3bd7659;border-radius:22px;background:#e3bd760a;color:var(--gold);font-size:14px}
+#belt button:focus,#belt button:active{background:#e3bd7626;border-color:var(--gold)}
+@media(min-width:1000px) and (min-height:800px){
+ html:not(.framed) main{height:calc(100dvh - 120px);align-self:start}
+}
+@media(max-height:700px){
+ #info{font-size:12px;line-height:1.45;padding-top:10px}
+ #info p{margin-bottom:6px}
+ #info h2{margin:0 0 6px}
+ #infoClose{margin-top:0}
+}
+@media(max-height:590px){
+ .framed main[data-stage="2"] #sky{min-height:150px}
+ .framed .ruler{height:48px}
+ .framed .rcap{margin-top:0}
+ .framed main[data-stage="2"] .res{font-size:12.5px;line-height:1.27}
+ .framed main[data-stage="2"] #me2{margin-top:2px!important}
+ .framed main[data-stage="2"] #panel{padding-top:0}
+ .framed main[data-stage="2"] h1{margin-top:4px}
+ .framed main[data-stage="2"] #me1{margin-top:4px!important}
+}
 </style>
 </head>
 <body>
@@ -166,7 +195,7 @@ svg text{font-family:"PingFang SC","Microsoft YaHei",sans-serif}
  <section id="sky" aria-label="冬季星空：猎户座与冬季六边形">
   <svg id="svg" role="img" aria-label="冬季星图，可点星星看它的光是哪一年出发的"></svg>
   <div id="stamp" aria-hidden="true"><b id="yr">2026</b><span id="seal">今晚</span></div>
-  <div id="chip" hidden></div>
+  <div id="chip" role="status" hidden></div>
  </section>
 
  <section id="panel">
@@ -186,7 +215,8 @@ svg text{font-family:"PingFang SC","Microsoft YaHei",sans-serif}
   <div data-stage="1" hidden>
    <p class="cap" id="cap" aria-live="polite"></p>
    <p class="sub" id="sub"></p>
-   <input type="range" id="tl" min="0" max="1000" step="1" value="0" aria-label="把时间往回拨">
+   <div id="belt" hidden role="group" aria-label="点星名查看估算距离"></div>
+   <input type="range" id="tl" dir="rtl" min="0" max="1000" step="1" value="0" aria-label="把时间往回拨">
    <div class="ticks" id="ticks" aria-hidden="true"></div>
    <div class="row"><button class="btn" type="button" id="play">▶ 自动倒带</button><button class="btn pri" type="button" id="toMe">找我的那颗星</button></div>
   </div>
@@ -207,7 +237,7 @@ svg text{font-family:"PingFang SC","Microsoft YaHei",sans-serif}
 
   <div data-stage="3" hidden>
    <div class="cert" id="cert">
-    <div class="ch"><span>我的星光凭证</span><span id="cno"></span></div>
+    <div class="ch"><span>我的星光凭证</span></div>
     <div class="cs" id="cstar"></div>
     <div id="cseal"></div>
     <p class="cl" id="cl1"></p>
@@ -221,8 +251,8 @@ svg text{font-family:"PingFang SC","Microsoft YaHei",sans-serif}
  <div id="info" hidden role="dialog" aria-modal="true" aria-labelledby="infoT">
   <h2 id="infoT">这张星图怎么算的</h2>
   <p><b>年份 = 今天 − 距离（光年）。</b>光一年走一光年，所以离我们 860 光年的参宿七，今晚的光是约 860 年前出发的。</p>
-  <p><b>距离</b>取自维基百科《最亮恒星列表》（多来自依巴谷与盖亚卫星的视差测量）；昴星团取常用值约 444 光年。</p>
-  <p><b>越远越测不准。</b>参宿四约 550～720 光年，参宿三约 900～1200 光年，参宿二约 1180～2000 光年，所以它们的年份写成范围。倒带时间轴用的是列表里的中间值。</p>
+  <p><b>距离</b>参考维基百科《最亮恒星列表》，昴星团约 444 光年。距离按较新的测量取值，不同研究的结果可差几百光年。</p>
+  <p><b>测距有误差。</b>本卡采用的估算范围为参宿一 1080～1440、参宿二 1180～1340、参宿三 900～1250、参宿四 550～720 光年。腰带三星的范围重叠，倒带时一起显示。</p>
   <p><b>星位</b>按真实赤经、赤纬投影，面朝南方，东在左；星点大小按亮度示意。背景暗星只作装饰，不参与计算。</p>
   <p><b>“你出生那年从地球出发的光”</b>指那一年从地球射向太空的光，比如灯光和电视信号，按光速每年走一光年；没有计算它到那里还剩多亮。</p>
   <p>朝代按公元年份对应，只作时间参照。</p>
@@ -257,9 +287,9 @@ const STARS=[
  {id:'betelgeuse',n:'参宿四',ra:88.793,de:7.407,m:0.5,d:640,lo:550,hi:720,c:'#ffad66'},
  {id:'saiph',n:'参宿六',ra:86.939,de:-9.670,m:2.09,d:650,c:'#cddaff'},
  {id:'rigel',n:'参宿七',ra:78.634,de:-8.202,m:0.13,d:860,c:'#c8d7ff'},
- {id:'mintaka',n:'参宿三',ra:83.002,de:-0.299,m:2.23,d:900,lo:900,hi:1200,c:'#cbd9ff'},
- {id:'alnilam',n:'参宿二',ra:84.053,de:-1.202,m:1.69,d:1180,lo:1180,hi:2000,c:'#cbd9ff'},
- {id:'alnitak',n:'参宿一',ra:85.190,de:-1.943,m:1.77,d:1300,lp:'l',c:'#c6d5ff'}
+ {id:'mintaka',n:'参宿三',ra:83.002,de:-0.299,m:2.23,d:1200,lo:900,hi:1250,c:'#cbd9ff'},
+ {id:'alnilam',n:'参宿二',ra:84.053,de:-1.202,m:1.69,d:1250,lo:1180,hi:1340,c:'#cbd9ff'},
+ {id:'alnitak',n:'参宿一',ra:85.190,de:-1.943,m:1.77,d:1260,lo:1080,hi:1440,lp:'l',c:'#c6d5ff'}
 ];
 STARS.forEach((s,i)=>{s.i=i;s.dep=NOW-s.d});
 const BY=id=>STARS.find(s=>s.id===id);
@@ -279,6 +309,8 @@ function fmtDep(s){
 
 /* 时间轴：幂次映射，近处展开、远处压缩 */
 const MAXAGO=ALN.d,GAM=2.2;
+// 三星的测距区间重叠，倒带时整组保留，不按示意距离给它们排先后。
+const belt=[ALN,BY('alnilam'),BY('mintaka')];
 const yearAt=v=>NOW-MAXAGO*Math.pow(v/1000,GAM);
 const valAt=y=>1000*Math.pow(Math.max(0,NOW-y)/MAXAGO,1/GAM);
 
@@ -319,7 +351,7 @@ function layout(){
  for(const[a,b]of[['betelgeuse','bellatrix'],['betelgeuse','alnitak'],['bellatrix','mintaka'],['mintaka','alnilam'],['alnilam','alnitak'],['alnitak','saiph'],['mintaka','rigel']]){const p=P[BY(a).i],q=P[BY(b).i];h+=`<line x1="${f1(p[0])}" y1="${f1(p[1])}" x2="${f1(q[0])}" y2="${f1(q[1])}"/>`}
  h+=`</g><g id="stars">`;
  STARS.forEach((s,i)=>{const[x,y]=P[i],rr=RR[i];
-  h+=`<g class="st" id="st${i}"><circle class="ring" cx="${f1(x)}" cy="${f1(y)}" r="${f1(rr+2)}" stroke="${s.c}"/><circle class="halo" cx="${f1(x)}" cy="${f1(y)}" r="${f1(rr*3.4)}" fill="${s.c}"/><circle class="halo2" cx="${f1(x)}" cy="${f1(y)}" r="${f1(rr*1.8)}" fill="${s.c}"/>`;
+  h+=`<g class="st${belt.includes(s)?' beltStar':''}" id="st${i}"><circle class="ring" cx="${f1(x)}" cy="${f1(y)}" r="${f1(rr+2)}" stroke="${s.c}"/><circle class="halo" cx="${f1(x)}" cy="${f1(y)}" r="${f1(rr*3.4)}" fill="${s.c}"/><circle class="halo2" cx="${f1(x)}" cy="${f1(y)}" r="${f1(rr*1.8)}" fill="${s.c}"/>`;
   if(s.cluster){h+=`<g class="core">`;for(const[ra,de]of s.cluster){const[cx,cy]=T(ra,de);h+=`<circle cx="${f1(cx)}" cy="${f1(cy)}" r="${f1(1.3*k)}" fill="${s.c}"/>`}h+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(1.6*k)}" fill="${s.c}"/></g>`}
   else h+=`<circle class="core tw" style="animation-delay:-${(i*.73%3.6).toFixed(2)}s" cx="${f1(x)}" cy="${f1(y)}" r="${f1(rr)}" fill="${s.c}"/>`;
   h+=`</g>`});
@@ -343,7 +375,7 @@ function mark(i,pulse){
  g.innerHTML=`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}"/>`+(pulse?`<circle class="pulse" cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}"/>`:'');
 }
 function setLit(Y){
- const lit=STARS.map(s=>s.dep<=Y+1e-6);
+ const lit=STARS.map(s=>belt.includes(s)||s.dep<=Y+1e-6);
  STARS.forEach((s,i)=>{const el=$('#st'+i);if(!el)return;el.classList.toggle('off',!lit[i]);
   if(litPrev&&litPrev[i]!==lit[i]&&!reduce.matches){el.classList.remove('flash');void el.getBBox();el.classList.add('flash')}});
  litPrev=lit;return lit;
@@ -360,19 +392,23 @@ function render(){
 
 function scrub(){
  const v=+$('#tl').value,Y=yearAt(v),lit=setLit(Y);
- $('#yr').textContent=Math.floor(Y);
- $('#seal').textContent=v<1?'今晚':dyn(Y);
+ const end=v>=1000;
+ $('#yr').textContent=end?'约 760':Math.floor(Y);
+ main.classList.toggle('beltEnd',end);
+ $('#belt').hidden=!end;
+ $('#sub').hidden=end;
+ $('#seal').textContent=v<1?'今晚':end?'唐':dyn(Y);
  $('#labels').innerHTML='';$('#mark').innerHTML='';
  const dark=STARS.filter(s=>!lit[s.i]),nl=STARS.length-dark.length;
  const ev=dark.length?dark.reduce((a,b)=>a.dep<b.dep?a:b):null;
  let cap,sub;
- if(v>=1000){
-  cap=`公元 ${Math.floor(Y)} 年，${dyn(Y)}。这片星空里只有<b>参宿一</b>的光已经上路，它要走 ${ALN.d} 年，今晚才落进你的眼睛。`;
-  sub='再往前拨，这些亮星的光一束都还没出发。';
-  label(ALN.i,'参宿一');mark(ALN.i,false);
+ if(end){
+  cap='公元 8 世纪前后，唐朝。猎户座<b>腰带三颗星</b>的光大约在这时出发。它们都在 1200 多光年外，谁先谁后，现在还测不准。';
+  sub='';
+  label(ALN.i,'腰带三星');
  }else if(!ev){
   cap=`今晚：${STARS.length} 束星光同时落进你的眼睛，出发时间却跨越了一千多年。`;
-  sub=`最年轻的一束来自天狼星，${fmtDep(SIR).y}出发。往右拖，看它们一束束“还没出发”。`;
+  sub=`最年轻的一束来自天狼星，${fmtDep(SIR).y}出发。往左拖，看它们一束束“还没出发”。`;
  }else{
   const f=fmtDep(ev);
   cap=ev.lo?`往前越过 ${Math.floor(ev.dep)} 年前后：<b>${ev.n}</b>的光那时才出发，所以它暗了。它的距离测不准，实际可能在${f.y}（${f.dy}）。`
@@ -385,7 +421,7 @@ function scrub(){
 
 function buildTicks(){
  const box=$('#ticks');box.innerHTML='';
- for(const y of[2000,1900,1700,1400,1000]){if(y>NOW||y<NOW-MAXAGO)continue;const p=valAt(y)/1000;const s=document.createElement('span');s.style.left=`calc(13px + (100% - 26px) * ${p.toFixed(4)})`;s.textContent=y;box.append(s)}
+ for(const y of[2000,1900,1700,1400,1000]){if(y>NOW||y<NOW-MAXAGO)continue;const p=1-valAt(y)/1000;const s=document.createElement('span');s.style.left=`calc(13px + (100% - 26px) * ${p.toFixed(4)})`;s.textContent=y;box.append(s)}
 }
 
 /* 押注 */
@@ -393,13 +429,12 @@ $('#choices').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b||!$('#after').hidden)return;
  const ok=b.dataset.a==='唐';
  $('#choices').querySelectorAll('button').forEach(x=>{x.disabled=true;x.classList.add(x.dataset.a==='唐'?'right':'wrong')});
- const f=fmtDep(ALN);
- $('#res').innerHTML=`<span class="hit">${ok?'猜对了。':'比你想的还要早。'}</span>参宿一离我们约 1300 光年，这束光大约在公元 ${r10(ALN.dep)} 年前后出发，那时是<b>${f.dy}朝</b>。而同一片天上的天狼星，光才走了 8.6 年。`;
+ $('#res').innerHTML=`<span class="hit">${ok?'猜对了。':'比你想的还要早。'}</span>参宿一离我们约 1260 光年，测量误差约 ±180 光年。这束光大约在公元 8 世纪前后出发，多半落在<b>唐朝</b>。而同一片天上的天狼星，光才走了 8.6 年。`;
  $('#after').hidden=false;$('#toScrub').focus({preventScroll:true});
 });
 
 function go(n){
- stage=n;main.dataset.stage=n;
+ stage=n;main.dataset.stage=n;main.classList.remove('beltEnd');
  document.querySelectorAll('[data-stage]').forEach(el=>{if(el!==main)el.hidden=+el.dataset.stage!==n});
  stopPlay();hideChip();
  if(n===1){$('#tl').value=0;litPrev=null}
@@ -408,8 +443,8 @@ function go(n){
  render();
 }
 $('#toScrub').onclick=()=>{go(1);play()};
-$('#tl').addEventListener('input',()=>{stopPlay(true);scrub()});
-$('#play').onclick=()=>raf?stopPlay():play();
+$('#tl').addEventListener('input',()=>{stopPlay();hideChip();scrub()});
+$('#play').onclick=()=>{hideChip();raf?stopPlay():play()};
 $('#toMe').onclick=()=>go(2);
 $('#toCert').onclick=()=>go(3);
 $('#again').onclick=()=>go(2);
@@ -420,7 +455,7 @@ $('#restart').onclick=()=>{
 function play(){
  if(reduce.matches){$('#tl').value=1000;scrub();stopPlay();return}
  const tl=$('#tl');let start=+tl.value;if(start>=1000){start=0;tl.value=0;litPrev=null}
- const dur=9000*(1-start/1000),t0=performance.now();
+ const dur=6000*(1-start/1000),t0=performance.now();
  $('#play').textContent='❚❚ 暂停';$('#play').setAttribute('aria-pressed','true');
  const step=t=>{const k=Math.min(1,(t-t0)/dur);tl.value=start+(1000-start)*k;scrub();if(k<1)raf=requestAnimationFrame(step);else{raf=0;stopPlay()}};
  raf=requestAnimationFrame(step);
@@ -471,7 +506,6 @@ function cert(){
  const s=mine(B),birth=B+.5,arr=birth+s.d,diff=Math.round(birth-s.dep);
  const rel=diff>0?`比我大 ${diff} 岁`:diff<0?`比我小 ${-diff} 岁`:'和我同岁';
  const t=new Date();
- $('#cno').textContent='No.'+String((B*7919)%9000+1000);
  $('#cstar').textContent=s.n;
  $('#cseal').textContent=String(B);
  $('#cl1').innerHTML=`它的光走了 <b>${+s.d.toFixed(1)}</b> 年才到我眼里，${rel}。`;
@@ -485,10 +519,19 @@ svg.addEventListener('click',e=>{
  const r=svg.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;
  let bi=-1,bd=28;P.forEach(([px,py],i)=>{const d=Math.hypot(px-x,py-y);if(d<bd){bd=d;bi=i}});
  if(bi<0){hideChip();return}
- const s=STARS[bi],f=fmtDep(s);
- chip.innerHTML=`<b>${s.n}</b> · ${fmtD(s)}<br>今晚的光出发于${f.y}${f.dy?' · '+f.dy:''}`;
- chip.hidden=false;clearTimeout(chipTimer);chipTimer=setTimeout(hideChip,4500);
+ showStar(STARS[bi]);
 });
+function showStar(s){
+ const f=fmtDep(s);
+ chip.innerHTML=`<b>${s.n}</b> · ${fmtD(s)}<br>${belt.includes(s)?'出发于':'今晚的光出发于'}${f.y}${f.dy?' · '+f.dy:''}`;
+ chip.hidden=false;clearTimeout(chipTimer);chipTimer=setTimeout(hideChip,4500);
+}
+// 投影上三个星点过于接近，终点另给每颗星独立的触控区。
+for(const star of belt){
+ const b=document.createElement('button');
+ b.type='button';b.textContent=star.n;b.onclick=()=>showStar(star);
+ $('#belt').append(b);
+}
 
 /* 说明 */
 $('#infoBtn').onclick=()=>{$('#info').hidden=false;$('#infoClose').focus()};

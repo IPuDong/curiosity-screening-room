@@ -1,0 +1,562 @@
+{
+  "after-375-info": {
+    "size": [
+      375,
+      667
+    ],
+    "stage": "0",
+    "sky": 379.25,
+    "overflow": [
+      0,
+      0
+    ],
+    "unsafe": [],
+    "collisions": [],
+    "small": [],
+    "button": 0
+  },
+  "after-375-guess": {
+    "size": [
+      375,
+      667
+    ],
+    "stage": "0",
+    "sky": 236.875,
+    "overflow": [
+      0,
+      0
+    ],
+    "unsafe": [],
+    "collisions": [],
+    "small": [],
+    "button": 0
+  },
+  "after-375-end": {
+    "size": [
+      375,
+      667
+    ],
+    "stage": "1",
+    "sky": 248.65625,
+    "overflow": [
+      0,
+      0
+    ],
+    "unsafe": [],
+    "collisions": [],
+    "small": [],
+    "button": 0
+  },
+  "after-375-star1": {
+    "size": [
+      375,
+      667
+    ],
+    "stage": "1",
+    "sky": 248.65625,
+    "overflow": [
+      0,
+      0
+    ],
+    "unsafe": [],
+    "collisions": [],
+    "small": [],
+    "button": 0
+  },
+  "after-375-star2": {
+    "size": [
+      375,
+      667
+    ],
+    "stage": "1",
+    "sky": 248.65625,
+    "overflow": [
+      0,
+      0
+    ],
+    "unsafe": [],
+    "collisions": [],
+    "small": [],
+    "button": 0
+  },
+  "after-375-star3": {
+    "size": [
+      375,
+      667
+    ],
+    "stage": "1",
+    "sky": 248.65625,
+    "overflow": [
+      0,
+      0
+    ],
+    "unsafe": [],
+    "collisions": [],
+    "small": [],
+    "button": 0
+  },
+  "after-375-find-1995": {
+    "size": [
+      375,
+      667
+    ],
+    "stage": "2",
+    "sky": 190.46875,
+    "overflow": [
+      0,
+      0
+    ],
+    "unsafe": [],
+    "collisions": [],
+    "small": [],
+    "button": 543
+  },
+  "after-375-find-2010": {
+    "size": [
+      375,
+      667
+    ],
+    "stage": "2",
+    "sky": 190.46875,
+    "overflow": [
+      0,
+      0
+    ],
+    "unsafe": [],
+    "collisions": [],
+    "small": [],
+    "button": 543
+  },
+  "after-375-cert": {
+    "size": [
+      375,
+      667
+    ],
+    "stage": "3",
+    "sky": 228.046875,
+    "overflow": [
+      0,
+      0
+    ],
+    "unsafe": [],
+    "collisions": [],
+    "small": [],
+    "button": 0
+  },
+  "embedded-375-info": {
+    "size": [
+      302,
+      495
+    ],
+    "stage": "0",
+    "sky": 327.15625,
+    "overflow": [
+      0,
+      0
+    ],
+    "unsafe": [],
+    "collisions": [],
+    "small": [],
+    "button": 0
+  },
+  "embedded-375-end": {
+    "size": [
+      302,
+      495
+    ],
+    "stage": "1",
+    "sky": 198.21875,
+    "overflow": [
+      0,
+      0
+    ],
+    "unsafe": [],
+    "collisions": [],
+    "small": [],
+    "button": 0
+  },
+  "embedded-375-find-1995": {
+    "size": [
+      302,
+      495
+    ],
+    "stage": "2",
+    "sky": 171.65625,
+    "overflow": [
+      0,
+      0
+    ],
+    "unsafe": [],
+    "collisions": [],
+    "small": [],
+    "button": 488
+  },
+  "embedded-375-find-2010": {
+    "size": [
+      302,
+      495
+    ],
+    "stage": "2",
+    "sky": 171.65625,
+    "overflow": [
+      0,
+      0
+    ],
+    "unsafe": [],
+    "collisions": [],
+    "small": [],
+    "button": 488
+  },
+  "embedded-375-cert": {
+    "size": [
+      302,
+      495
+    ],
+    "stage": "3",
+    "sky": 203.484375,
+    "overflow": [
+      0,
+      0
+    ],
+    "unsafe": [],
+    "collisions": [],
+    "small": [],
+    "button": 0
+  },
+  "after-390-info": {
+    "size": [
+      390,
+      844
+    ],
+    "stage": "0",
+    "sky": 544.578125,
+    "overflow": [
+      0,
+      0
+    ],
+    "unsafe": [],
+    "collisions": [],
+    "small": [],
+    "button": 0
+  },
+  "after-390-1834": {
+    "size": [
+      390,
+      844
+    ],
+    "stage": "1",
+    "sky": 461.578125,
+    "overflow": [
+      0,
+      0
+    ],
+    "unsafe": [],
+    "collisions": [],
+    "small": [],
+    "button": 0
+  },
+  "after-390-end": {
+    "size": [
+      390,
+      844
+    ],
+    "stage": "1",
+    "sky": 411.078125,
+    "overflow": [
+      0,
+      0
+    ],
+    "unsafe": [],
+    "collisions": [],
+    "small": [],
+    "button": 0
+  },
+  "after-390-find-1995": {
+    "size": [
+      390,
+      844
+    ],
+    "stage": "2",
+    "sky": 354.578125,
+    "overflow": [
+      0,
+      0
+    ],
+    "unsafe": [],
+    "collisions": [],
+    "small": [],
+    "button": 720
+  },
+  "after-390-find-2010": {
+    "size": [
+      390,
+      844
+    ],
+    "stage": "2",
+    "sky": 354.578125,
+    "overflow": [
+      0,
+      0
+    ],
+    "unsafe": [],
+    "collisions": [],
+    "small": [],
+    "button": 720
+  },
+  "after-390-cert": {
+    "size": [
+      390,
+      844
+    ],
+    "stage": "3",
+    "sky": 399.1875,
+    "overflow": [
+      0,
+      0
+    ],
+    "unsafe": [],
+    "collisions": [],
+    "small": [],
+    "button": 0
+  },
+  "embedded-390-info": {
+    "size": [
+      313,
+      612
+    ],
+    "stage": "0",
+    "sky": 419.171875,
+    "overflow": [
+      0,
+      0
+    ],
+    "unsafe": [],
+    "collisions": [],
+    "small": [],
+    "button": 0
+  },
+  "embedded-390-end": {
+    "size": [
+      313,
+      612
+    ],
+    "stage": "1",
+    "sky": 287.171875,
+    "overflow": [
+      0,
+      0
+    ],
+    "unsafe": [],
+    "collisions": [],
+    "small": [],
+    "button": 0
+  },
+  "embedded-390-find-1995": {
+    "size": [
+      313,
+      612
+    ],
+    "stage": "2",
+    "sky": 230.171875,
+    "overflow": [
+      0,
+      0
+    ],
+    "unsafe": [],
+    "collisions": [],
+    "small": [],
+    "button": 600
+  },
+  "embedded-390-find-2010": {
+    "size": [
+      313,
+      612
+    ],
+    "stage": "2",
+    "sky": 230.171875,
+    "overflow": [
+      0,
+      0
+    ],
+    "unsafe": [],
+    "collisions": [],
+    "small": [],
+    "button": 600
+  },
+  "embedded-390-cert": {
+    "size": [
+      313,
+      612
+    ],
+    "stage": "3",
+    "sky": 277.984375,
+    "overflow": [
+      0,
+      0
+    ],
+    "unsafe": [],
+    "collisions": [],
+    "small": [],
+    "button": 0
+  },
+  "after-1292-info": {
+    "size": [
+      1292,
+      938
+    ],
+    "stage": "0",
+    "sky": 618.5,
+    "overflow": [
+      0,
+      0
+    ],
+    "unsafe": [],
+    "collisions": [],
+    "small": [],
+    "button": 0
+  },
+  "after-1292-end": {
+    "size": [
+      1292,
+      938
+    ],
+    "stage": "1",
+    "sky": 507.5,
+    "overflow": [
+      0,
+      0
+    ],
+    "unsafe": [],
+    "collisions": [],
+    "small": [],
+    "button": 0
+  },
+  "after-1292-find-1995": {
+    "size": [
+      1292,
+      938
+    ],
+    "stage": "2",
+    "sky": 470.5,
+    "overflow": [
+      0,
+      0
+    ],
+    "unsafe": [],
+    "collisions": [],
+    "small": [],
+    "button": 806
+  },
+  "after-1292-find-2010": {
+    "size": [
+      1292,
+      938
+    ],
+    "stage": "2",
+    "sky": 470.5,
+    "overflow": [
+      0,
+      0
+    ],
+    "unsafe": [],
+    "collisions": [],
+    "small": [],
+    "button": 806
+  },
+  "after-1292-cert": {
+    "size": [
+      1292,
+      938
+    ],
+    "stage": "3",
+    "sky": 515.109375,
+    "overflow": [
+      0,
+      0
+    ],
+    "unsafe": [],
+    "collisions": [],
+    "small": [],
+    "button": 0
+  },
+  "embedded-1292-info": {
+    "size": [
+      284,
+      650
+    ],
+    "stage": "0",
+    "sky": 433.96875,
+    "overflow": [
+      0,
+      0
+    ],
+    "unsafe": [],
+    "collisions": [],
+    "small": [],
+    "button": 0
+  },
+  "embedded-1292-end": {
+    "size": [
+      284,
+      650
+    ],
+    "stage": "1",
+    "sky": 300.46875,
+    "overflow": [
+      0,
+      0
+    ],
+    "unsafe": [],
+    "collisions": [],
+    "small": [],
+    "button": 0
+  },
+  "embedded-1292-find-1995": {
+    "size": [
+      284,
+      650
+    ],
+    "stage": "2",
+    "sky": 266.46875,
+    "overflow": [
+      0,
+      0
+    ],
+    "unsafe": [],
+    "collisions": [],
+    "small": [],
+    "button": 638
+  },
+  "embedded-1292-find-2010": {
+    "size": [
+      284,
+      650
+    ],
+    "stage": "2",
+    "sky": 266.46875,
+    "overflow": [
+      0,
+      0
+    ],
+    "unsafe": [],
+    "collisions": [],
+    "small": [],
+    "button": 638
+  },
+  "embedded-1292-cert": {
+    "size": [
+      284,
+      650
+    ],
+    "stage": "3",
+    "sky": 311.078125,
+    "overflow": [
+      0,
+      0
+    ],
+    "unsafe": [],
+    "collisions": [],
+    "small": [],
+    "button": 0
+  }
+}

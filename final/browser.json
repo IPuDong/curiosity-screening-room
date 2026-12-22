@@ -1,0 +1,74 @@
+[
+  {
+    "id": "05",
+    "w": 375,
+    "h": 667,
+    "rev": "after",
+    "errors": [],
+    "outside": [],
+    "warnings": []
+  },
+  {
+    "id": "05",
+    "w": 375,
+    "h": 667,
+    "rev": "base",
+    "errors": [],
+    "outside": [],
+    "warnings": []
+  },
+  {
+    "id": "index",
+    "w": 375,
+    "h": 667,
+    "rev": "after",
+    "errors": [],
+    "outside": [],
+    "warnings": []
+  },
+  {
+    "id": "05",
+    "w": 390,
+    "h": 844,
+    "rev": "after",
+    "errors": [],
+    "outside": [],
+    "warnings": []
+  },
+  {
+    "id": "05",
+    "w": 390,
+    "h": 844,
+    "rev": "base",
+    "errors": [],
+    "outside": [],
+    "warnings": []
+  },
+  {
+    "id": "index",
+    "w": 390,
+    "h": 844,
+    "rev": "after",
+    "errors": [],
+    "outside": [],
+    "warnings": []
+  },
+  {
+    "id": "05",
+    "w": 1292,
+    "h": 938,
+    "rev": "after",
+    "errors": [],
+    "outside": [],
+    "warnings": []
+  },
+  {
+    "id": "index",
+    "w": 1292,
+    "h": 938,
+    "rev": "after",
+    "errors": [],
+    "outside": [],
+    "warnings": []
+  }
+]
